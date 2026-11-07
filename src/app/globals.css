@@ -1,46 +1,386 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: dark;
-  --background: #08080c;
-  --surface: #101017;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --border: #23232e;
-  --accent: #8b8bf7;
-}
+/* ------------------------------------------------------------------
+   Design tokens — graphite + ice blue
+   ------------------------------------------------------------------ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  --color-void: #0b0c0f;
+  --color-abyss: #12141a;
+  --color-graphite: #252830;
+  --color-smoke: #777d88;
+  --color-silver: #c5c8ce;
+  --color-pearl: #f3f3f0;
+  --color-ice: #8cabc0;
+  --color-ice-bright: #a9c6d8;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(60rem 40rem at 50% -20%, rgba(139, 139, 247, 0.16), transparent 70%),
-    radial-gradient(40rem 30rem at 100% 10%, rgba(56, 189, 248, 0.07), transparent 70%);
-  background-repeat: no-repeat;
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-pearl);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-ice) 34%, transparent);
+    color: var(--color-pearl);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-::selection {
-  background: rgba(139, 139, 247, 0.35);
+/* ------------------------------------------------------------------
+   Reusable surfaces & type helpers
+   ------------------------------------------------------------------ */
+
+@utility glass {
+  background-image: linear-gradient(
+    152deg,
+    rgba(37, 40, 48, 0.72),
+    rgba(11, 12, 15, 0.5)
+  );
+  border: 1px solid rgba(197, 200, 206, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 243, 240, 0.06),
+    0 24px 60px -32px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+@utility hairline {
+  border-color: rgba(197, 200, 206, 0.14);
+}
+
+/* Editorial eyebrow used across sections */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-smoke);
+}
+
+/* ------------------------------------------------------------------
+   Hero scroll choreography
+   Motion is opt-in via [data-motion="on"], set only on large screens
+   with motion allowed. Without it the hero renders as a static,
+   fully-readable composition.
+   ------------------------------------------------------------------ */
+
+.hero {
+  position: relative;
+}
+
+.hero__sticky {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+}
+
+[data-motion="on"].hero {
+  height: 190vh;
+}
+
+[data-motion="on"] .hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hero__part {
+  will-change: transform, opacity;
+}
+
+[data-motion="on"] .hero__mark {
+  opacity: calc(1 - var(--p, 0) * 5);
+}
+
+[data-motion="on"] .hero__eyebrow {
+  opacity: min(1, calc(0.12 + var(--p, 0) * 3.4));
+  transform: translate3d(0, calc(16px - var(--p, 0) * 16px), 0);
+}
+
+[data-motion="on"] .hero__title {
+  transform: translate3d(0, calc(var(--p, 0) * -36px), 0);
+  opacity: calc(1 - max(0, var(--p, 0) - 0.74) * 3.2);
+}
+
+[data-motion="on"] .hero__copy {
+  opacity: calc(0.45 + var(--p, 0) * 1.1);
+  transform: translate3d(0, calc(20px - var(--p, 0) * 20px), 0);
+}
+
+[data-motion="on"] .hero__actions {
+  opacity: min(1, calc(0.2 + var(--p, 0) * 2.4));
+  transform: translate3d(0, calc(18px - var(--p, 0) * 18px), 0);
+}
+
+[data-motion="on"] .hero__visual {
+  opacity: clamp(0, calc((var(--p, 0) - 0.16) * 5), 1);
+  transform: translate3d(
+      calc(var(--p, 0) * 2vw),
+      calc(56px - var(--p, 0) * 56px),
+      0
+    )
+    scale(calc(1 - var(--p, 0) * 0.06));
+}
+
+[data-motion="on"] .hero__panel {
+  opacity: clamp(0, calc((var(--p, 0) - 0.32) * 4), 1);
+  transform: translate3d(
+    0,
+    calc((1 - min(1, calc((var(--p, 0) - 0.32) * 3))) * 26px),
+    0
+  );
+}
+
+[data-motion="on"] .hero__cue {
+  opacity: calc(1 - var(--p, 0) * 6);
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveals
+   ------------------------------------------------------------------ */
+
+/* Hidden state is gated on JavaScript being available, via the `scripting`
+   media feature — no hydration flag, no flash, and the content stays
+   readable when scripts are blocked or unsupported. */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+      opacity 900ms var(--ease-out-soft),
+      transform 900ms var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="fade"] {
+    transform: none;
+  }
+
+  /* Wipe variant. A mask is paint-only, so the element keeps its real
+     geometry and IntersectionObserver can still detect it. `clip-path`
+     cannot be used here: a fully clipped box has zero intersection area,
+     so the observer would never reveal it. */
+  [data-reveal="clip"] {
+    --wipe: 100%;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 42%,
+      transparent 76%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 42%,
+      transparent 76%
+    );
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 50% var(--wipe);
+    mask-position: 50% var(--wipe);
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 800ms var(--ease-out-soft),
+      transform 900ms var(--ease-out-soft),
+      -webkit-mask-position 1100ms var(--ease-out-soft),
+      mask-position 1100ms var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal][data-reveal-shown="true"] {
+    opacity: 1;
+    transform: none;
+    --wipe: 0%;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion primitives
+   ------------------------------------------------------------------ */
+
+.parallax {
+  transform: translate3d(0, var(--shift, 0px), 0);
+  will-change: transform;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ruleDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.06;
+  }
+  50% {
+    opacity: 0.16;
+  }
+}
+
+.motion-pulse {
+  animation: glowPulse 6.5s ease-in-out infinite;
+}
+
+.motion-float {
+  animation: floatY 7s ease-in-out infinite;
+}
+
+.motion-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+.motion-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+
+.motion-spin-slow {
+  animation: spinSlow 80s linear infinite;
+  transform-box: view-box;
+  transform-origin: 330px 360px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  [data-reveal],
+  [data-reveal="clip"] {
+    opacity: 1 !important;
+    transform: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .parallax {
+    transform: none !important;
+  }
+
+  .motion-float,
+  .motion-marquee,
+  .motion-drift,
+  .motion-pulse,
+  .motion-spin-slow {
+    animation: none !important;
+  }
+}
+
+@keyframes scrollCue {
+  0% {
+    transform: translateY(-100%);
+  }
+  55%,
+  100% {
+    transform: translateY(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion="on"].hero {
+    height: auto;
+  }
+
+  [data-motion="on"] .hero__sticky {
+    position: relative;
+    height: auto;
+    padding-block: 6rem;
+  }
+
+  [data-motion="on"] .hero__part,
+  [data-motion="on"] .hero__visual,
+  [data-motion="on"] .hero__panel {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
