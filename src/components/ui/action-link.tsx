@@ -1,50 +1,71 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "ghost" | "quiet";
-
-const base =
-  "inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-all duration-300 ease-out-soft";
-
-const variants: Record<Variant, string> = {
-  primary:
-    "bg-pearl px-6 py-3 text-void hover:bg-white hover:shadow-[0_0_40px_-12px_rgba(243,243,240,0.55)]",
-  ghost:
-    "border border-silver/20 px-6 py-3 text-pearl/85 hover:border-ice/50 hover:text-pearl",
-  quiet: "text-sm text-smoke underline-offset-4 hover:text-pearl hover:underline",
-};
-
 type ActionLinkProps = {
   href: string;
   children: ReactNode;
-  variant?: Variant;
+  variant?: "solid" | "ghost" | "line";
   className?: string;
-  external?: boolean;
-  onClick?: () => void;
 };
 
-/** Reusable link-shaped action used across the site. */
+const base =
+  "group inline-flex items-center gap-3 text-sm font-medium transition-colors duration-300";
+
+const variants = {
+  solid:
+    "h-12 rounded-full bg-pearl px-7 text-void hover:bg-ice-bright",
+  ghost:
+    "h-12 rounded-full border border-silver/25 px-7 text-pearl hover:border-ice hover:text-ice-bright",
+  line: "border-b border-silver/30 pb-1.5 text-pearl hover:border-ice hover:text-ice-bright",
+} as const;
+
+function Arrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+    </svg>
+  );
+}
+
+/**
+ * Link-as-button. Internal paths use next/link; anything else (mailto:, https:)
+ * renders a plain anchor, and https links open in a new tab safely.
+ */
 export function ActionLink({
   href,
   children,
-  variant = "primary",
+  variant = "solid",
   className = "",
-  external = false,
-  onClick,
 }: ActionLinkProps) {
   const classes = `${base} ${variants[variant]} ${className}`;
 
-  if (external) {
+  if (href.startsWith("/")) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={classes} onClick={onClick}>
+      <Link href={href} className={classes}>
         {children}
-      </a>
+        <Arrow />
+      </Link>
     );
   }
 
+  const opensNewTab = href.startsWith("https://");
   return (
-    <Link href={href} className={classes} onClick={onClick}>
+    <a
+      href={href}
+      className={classes}
+      {...(opensNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {children}
-    </Link>
+      <Arrow />
+    </a>
   );
 }

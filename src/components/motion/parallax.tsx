@@ -1,59 +1,41 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { m, useScroll, useTransform } from "motion/react";
+import { useRef, type ReactNode } from "react";
 
-type ParallaxProps = {
+type ParallaxLayerProps = {
   children: ReactNode;
-  /** Relative strength. 0.1 = subtle drift, 0.35 = pronounced. */
-  speed?: number;
   className?: string;
+  /** Vertical travel in percent of the element's own height. */
+  distance?: number;
+  /** Scale up slightly so the moving edges never show. */
+  scale?: number;
 };
 
 /**
- * Gentle scroll-linked drift. Writes a pixel offset to a CSS variable so
- * the browser can composite the transform without React re-rendering.
- * Disabled for reduced-motion users.
+ * Moves its children at a different pace from the page as it crosses the
+ * viewport. Transform-only, so it stays cheap. Disabled for reduced motion
+ * in CSS ([data-parallax] in globals.css) to avoid a server/client mismatch.
  */
-export function Parallax({ children, speed = 0.12, className = "" }: ParallaxProps) {
+export function ParallaxLayer({
+  children,
+  className,
+  distance = 8,
+  scale = 1,
+}: ParallaxLayerProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const rect = element.getBoundingClientRect();
-      const viewport = window.innerHeight || 1;
-      const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
-      element.style.setProperty(
-        "--shift",
-        `${(-progress * speed * 100).toFixed(2)}px`,
-      );
-    };
-
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [speed]);
+  const y = useTransform(scrollYProgress, [0, 1], [`${-distance}%`, `${distance}%`]);
 
   return (
-    <div ref={ref} className={`parallax ${className}`}>
-      {children}
+    <div ref={ref} className={className}>
+      <m.div data-parallax className="h-full w-full" style={{ y, scale }}>
+        {children}
+      </m.div>
     </div>
   );
 }

@@ -1,3 +1,8 @@
+/**
+ * Single source of truth for identity, navigation and contact details.
+ * Everything public-facing that might change lives here, not in components.
+ */
+
 export const site = {
   name: "V.ABHIRAM",
   role: "Creative Technologist",
@@ -13,3 +18,95 @@ export const site = {
     { label: "Contact", href: "/contact", index: "06" },
   ],
 } as const;
+
+/**
+ * ---------------------------------------------------------------------
+ * CONTACT DETAILS — fill these in, nothing else needs to change.
+ * ---------------------------------------------------------------------
+ * Leave a field empty ("") and that channel simply isn't shown.
+ * Only real, public, professional details belong here: this file ships
+ * to every visitor's browser.
+ *
+ *   email      "name@yourdomain.com"
+ *   whatsapp   digits only, with country code, e.g. "919876543210"
+ *   linkedin   full https URL of your profile
+ *   github     full https URL of your profile
+ *   instagram  full https URL of your profile
+ */
+export const contact = {
+  email: "",
+  whatsapp: "",
+  linkedin: "",
+  github: "",
+  instagram: "",
+} as const;
+
+export type ContactChannel = {
+  id: string;
+  label: string;
+  /** What is shown to the visitor. */
+  display: string;
+  href: string;
+  external: boolean;
+};
+
+// Deliberately strict: no "?", "&", "#", "%" or "," so a mistyped value can
+// never add mailto: parameters such as extra recipients.
+const EMAIL_PATTERN =
+  /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+/** Accepts only https URLs: guards against javascript: / data: values. */
+function safeHttpsUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Returns only the channels that are configured and valid. */
+export function contactChannels(): ContactChannel[] {
+  const channels: ContactChannel[] = [];
+
+  if (EMAIL_PATTERN.test(contact.email)) {
+    channels.push({
+      id: "email",
+      label: "Email",
+      display: contact.email,
+      href: `mailto:${contact.email}?subject=${encodeURIComponent("Project enquiry")}`,
+      external: true,
+    });
+  }
+
+  if (/^\d{8,15}$/.test(contact.whatsapp)) {
+    channels.push({
+      id: "whatsapp",
+      label: "WhatsApp",
+      display: `+${contact.whatsapp}`,
+      href: `https://wa.me/${contact.whatsapp}`,
+      external: true,
+    });
+  }
+
+  const social: Array<[string, string, string]> = [
+    ["linkedin", "LinkedIn", contact.linkedin],
+    ["github", "GitHub", contact.github],
+    ["instagram", "Instagram", contact.instagram],
+  ];
+
+  for (const [id, label, raw] of social) {
+    const href = raw ? safeHttpsUrl(raw) : null;
+    if (href) {
+      channels.push({
+        id,
+        label,
+        display: new URL(href).pathname.replace(/\/+$/, "") || label,
+        href,
+        external: true,
+      });
+    }
+  }
+
+  return channels;
+}

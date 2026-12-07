@@ -1,36 +1,70 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { site } from "@/lib/site";
+import { contactChannels, site } from "@/lib/site";
 
 export function SiteFooter() {
+  const channels = contactChannels();
+
   return (
-    <footer className="relative mt-auto border-t border-silver/10">
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <div className="flex items-center gap-3">
-          <Logo className="h-7 w-7" />
-          <div className="flex flex-col">
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.26em] text-pearl/85">
+    <footer className="border-t hairline">
+      <div className="wrap grid gap-14 py-16 sm:py-20 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Link href="/" className="inline-flex items-center gap-3">
+            <Logo className="size-10" />
+            <span className="font-mono text-xs tracking-[0.2em] text-pearl">
               {site.name}
             </span>
-            <span className="eyebrow mt-1 text-[0.6rem]">{site.role}</span>
-          </div>
+          </Link>
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-mist">
+            {site.role}. {site.headline}
+          </p>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {site.nav.slice(1).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-xs text-smoke transition-colors hover:text-pearl"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
+          <p className="eyebrow mb-5">Pages</p>
+          <ul className="flex flex-col gap-3 text-sm">
+            {site.nav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="link-line text-pearl">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-smoke/70">
-          © {site.name}
-        </p>
+        <div className="lg:col-span-3">
+          <p className="eyebrow mb-5">Elsewhere</p>
+          {channels.length > 0 ? (
+            <ul className="flex flex-col gap-3 text-sm">
+              {channels.map((channel) => (
+                <li key={channel.id}>
+                  <a
+                    href={channel.href}
+                    target={channel.href.startsWith("https://") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    className="link-line text-pearl"
+                  >
+                    {channel.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Link href="/contact" className="link-line text-sm text-pearl">
+              Get in touch
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <div className="border-t hairline">
+        <div className="wrap flex flex-col gap-2 py-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-smoke sm:flex-row sm:justify-between">
+          <span>
+            © 2026 {site.name}
+          </span>
+          <span>Built with Next.js &amp; Motion</span>
+        </div>
       </div>
     </footer>
   );

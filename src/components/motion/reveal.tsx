@@ -1,87 +1,71 @@
 "use client";
 
-import {
-  createElement,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ElementType,
-  type ReactNode,
-} from "react";
+import { m } from "motion/react";
+import type { ReactNode } from "react";
 
-type Variant = "up" | "fade" | "clip";
+type Variant = "up" | "fade" | "mask";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
-  /** Stagger in milliseconds. */
+  /** Stagger, in seconds. */
   delay?: number;
   variant?: Variant;
-  as?: ElementType;
+  as?: "div" | "p" | "h1" | "h2" | "h3" | "li" | "span" | "section" | "ul";
   id?: string;
 };
 
+const tags = {
+  div: m.div,
+  p: m.p,
+  h1: m.h1,
+  h2: m.h2,
+  h3: m.h3,
+  li: m.li,
+  span: m.span,
+  section: m.section,
+  ul: m.ul,
+} as const;
+
+const hidden: Record<Variant, Record<string, string | number>> = {
+  up: { opacity: 0, y: 32 },
+  fade: { opacity: 0 },
+  mask: { clipPath: "inset(0 0 100% 0)", opacity: 0.001 },
+};
+
+const shown: Record<Variant, Record<string, string | number>> = {
+  up: { opacity: 1, y: 0 },
+  fade: { opacity: 1 },
+  mask: { clipPath: "inset(0 0 0% 0)", opacity: 1 },
+};
+
 /**
- * Reveals content once it enters the viewport.
+ * Reveals its content once it scrolls into view. Runs once.
  *
- * Content is only hidden while scripts are available (`@media (scripting: enabled)`
- * in globals.css), so the page stays readable without JavaScript.
- * `prefers-reduced-motion` disables the transition in CSS.
+ * `data-motion` lets the <noscript> rule in the root layout force the
+ * content visible if JavaScript never runs, so nothing stays hidden.
  */
 export function Reveal({
   children,
-  className = "",
+  className,
   delay = 0,
   variant = "up",
   as = "div",
   id,
 }: RevealProps) {
-  const ref = useRef<HTMLElement | null>(null);
-  const [shown, setShown] = useState(false);
+  const Tag = tags[as] as typeof m.div;
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setShown(true);
-            observer.disconnect();
-          }
-        }
-      },
-      {
-        // The large top margin reveals anything the reader has already
-        // scrolled past — without it, a jump to the bottom of the page
-        // (End key, anchor link, restored scroll) skips sections and leaves
-        // them hidden forever.
-        rootMargin: "100000px 0px -10% 0px",
-        threshold: 0.12,
-      },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return createElement(
-    as,
-    {
-      ref,
-      id,
-      "data-reveal": variant,
-      "data-reveal-shown": shown,
-      className,
-      style: { "--reveal-delay": `${delay}ms` } as CSSProperties,
-    },
-    children,
+  return (
+    <Tag
+      id={id}
+      data-motion
+      className={className}
+      initial={hidden[variant]}
+      whileInView={shown[variant]}
+      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay }}
+    >
+      {children}
+    </Tag>
   );
 }
