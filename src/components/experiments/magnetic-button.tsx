@@ -1,58 +1,37 @@
 "use client";
 
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "motion/react";
-import { useRef, type PointerEvent } from "react";
+import { motion, useMotionValue, useSpring } from "motion/react";
+import type { PointerEvent, ReactNode } from "react";
 
 /**
- * A button that leans toward the cursor as it approaches.
- * Spring physics smooth the movement; the pull is capped so it never leaves
- * its stage. Nothing about the button's function depends on the effect, and
- * it is switched off entirely for reduced-motion users.
+ * Magnetic wrapper (the Framer "Magnetic" pattern): the child drifts toward
+ * the mouse while it is nearby, then springs home. Mouse only; the child
+ * stays an ordinary link or button, so keyboard and touch work as usual.
+ * Reduced-motion visitors get no drift (see [data-parallax] in globals.css).
  */
-export function MagneticButton() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-
+export function Magnetic({ children }: { children: ReactNode }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 180, damping: 14, mass: 0.4 });
-  const springY = useSpring(y, { stiffness: 180, damping: 14, mass: 0.4 });
+  const sx = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });
+  const sy = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
 
-  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (reduce || !stageRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    const dx = event.clientX - (rect.left + rect.width / 2);
-    const dy = event.clientY - (rect.top + rect.height / 2);
-    // Pull a third of the way toward the cursor, capped.
-    x.set(Math.max(-48, Math.min(48, dx * 0.33)));
-    y.set(Math.max(-32, Math.min(32, dy * 0.33)));
-  }
+  const onMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    x.set((event.clientX - (rect.left + rect.width / 2)) * 0.35);
+    y.set((event.clientY - (rect.top + rect.height / 2)) * 0.35);
+  };
 
-  function release() {
+  const reset = () => {
     x.set(0);
     y.set(0);
-  }
+  };
 
   return (
-    <div
-      ref={stageRef}
-      onPointerMove={onPointerMove}
-      onPointerLeave={release}
-      className="flex h-full min-h-72 items-center justify-center"
-    >
-      <motion.button
-        type="button"
-        style={{ x: springX, y: springY }}
-        whileTap={{ scale: 0.94 }}
-        className="h-16 cursor-pointer rounded-full bg-pearl px-10 text-sm font-medium text-void transition-colors hover:bg-ice-bright"
-      >
-        Come closer
-      </motion.button>
+    <div className="inline-block p-8" onPointerMove={onMove} onPointerLeave={reset}>
+      <motion.div data-parallax style={{ x: sx, y: sy }}>
+        {children}
+      </motion.div>
     </div>
   );
 }

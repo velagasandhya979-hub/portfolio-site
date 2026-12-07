@@ -1,37 +1,33 @@
-import { Reveal } from "@/components/motion/reveal";
 import { ScrollWords } from "@/components/motion/scroll-words";
+import { ActionLink } from "@/components/ui/action-link";
+import { Band } from "@/components/ui/band";
 import { SectionLabel } from "@/components/ui/section-label";
+import { Sticker } from "@/components/ui/sticker";
+import { site } from "@/lib/site";
 
-const statement =
-  "V.ABHIRAM is a creative technologist who designs and builds premium websites, focused landing pages and AI chatbots — where considered design meets precise engineering.";
-
+/** A big statement whose words light up as you scroll (the Framer "Text Reveal" pattern). */
 export function Intro() {
   return (
-    <section className="border-t hairline">
-      <div className="wrap py-28 sm:py-40">
-        <Reveal>
-          <SectionLabel index="01">Introduction</SectionLabel>
-        </Reveal>
-
+    <Band tone="yellow" className="overflow-hidden" aria-labelledby="intro-title">
+      <div className="wrap relative py-24 sm:py-36">
+        <h2 id="intro-title" className="sr-only">
+          About {site.name}
+        </h2>
+        <SectionLabel>Hello</SectionLabel>
         <ScrollWords
-          text={statement}
-          className="display-md mt-14 max-w-[28ch] text-pearl sm:max-w-[34ch] lg:text-[clamp(2.25rem,4.4vw,4rem)]"
+          text={site.intro}
+          className="mt-10 max-w-[22ch] font-display text-[clamp(2rem,5.4vw,5rem)] font-bold leading-[1.04] tracking-[-0.035em] sm:max-w-[26ch]"
         />
-
-        <div className="mt-20 grid gap-10 sm:grid-cols-2 lg:ml-[33.333%] lg:max-w-3xl">
-          <Reveal as="p" className="text-base leading-relaxed text-mist">
-            The work sits at the intersection of visual craft and interface
-            engineering: layouts that hold up under real content, typography
-            that carries the tone, and motion that explains rather than
-            decorates.
-          </Reveal>
-          <Reveal as="p" delay={0.1} className="text-base leading-relaxed text-mist">
-            Each project starts with clarity — who it is for, what it needs to
-            communicate, and what the visitor should do next. Everything after
-            that is detail, handled deliberately.
-          </Reveal>
+        <div className="mt-12">
+          <ActionLink href="/about" variant="solid">
+            About me
+          </ActionLink>
         </div>
+        <Sticker
+          shape="asterisk"
+          className="spin-slow pointer-events-none absolute -right-6 bottom-10 size-32 text-ink md:right-[6%] md:size-44"
+        />
       </div>
-    </section>
+    </Band>
   );
 }

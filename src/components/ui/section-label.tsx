@@ -1,20 +1,12 @@
 import type { ReactNode } from "react";
 
-/** "02 ——— Selected work": the marker that opens every section. */
-export function SectionLabel({
-  index,
-  children,
-  className = "",
-}: {
-  index: string;
-  children: ReactNode;
-  className?: string;
-}) {
+/** Small mono marker above a section heading. The dot takes the band's accent. */
+export function SectionLabel({ children, index }: { children: ReactNode; index?: string }) {
   return (
-    <div className={`flex items-center gap-4 ${className}`}>
-      <span className="font-mono text-xs text-ice">{index}</span>
-      <span className="h-px w-10 bg-silver/25" aria-hidden="true" />
-      <span className="eyebrow">{children}</span>
-    </div>
+    <p className="eyebrow flex items-center gap-3">
+      <span aria-hidden="true" className="size-2.5 rounded-full bg-[color:var(--ring)]" />
+      {index ? <span>{index}</span> : null}
+      <span>{children}</span>
+    </p>
   );
 }

@@ -1,29 +1,50 @@
 import { Reveal } from "@/components/motion/reveal";
 import { ActionLink } from "@/components/ui/action-link";
+import { Band } from "@/components/ui/band";
+import { Hl } from "@/components/ui/highlight";
 import { SectionLabel } from "@/components/ui/section-label";
+import { Sticker } from "@/components/ui/sticker";
+import { contactChannels } from "@/lib/site";
 
-export function ContactCta({ index = "05" }: { index?: string }) {
+export function ContactCta() {
+  const channels = contactChannels();
+
   return (
-    <section className="relative isolate overflow-hidden border-t hairline">
-      <div className="hero-glow absolute inset-0 -z-10 opacity-70" aria-hidden="true" />
-      <div className="wrap py-32 sm:py-48">
-        <Reveal>
-          <SectionLabel index={index}>Contact</SectionLabel>
+    <Band tone="violet" className="overflow-hidden" aria-labelledby="cta-title">
+      <div className="wrap relative py-24 sm:py-36">
+        <SectionLabel>Contact</SectionLabel>
+        <Reveal as="h2" id="cta-title" className="display-xl mt-8">
+          Got an idea?
+          <br />
+          Let&rsquo;s <Hl c="yellow">build it.</Hl>
         </Reveal>
-        <Reveal as="h2" delay={0.08} className="display-xl mt-12 max-w-[14ch] text-pearl">
-          Have a project <em className="italic text-ice-bright">in mind?</em>
-        </Reveal>
-        <Reveal as="p" delay={0.16} className="prose-copy mt-10">
-          Tell me what you&rsquo;re building and who it&rsquo;s for. A short
-          brief is enough to start the conversation.
-        </Reveal>
-        <Reveal delay={0.24} className="mt-12 flex flex-wrap items-center gap-4">
-          <ActionLink href="/contact">Start a conversation</ActionLink>
-          <ActionLink href="/work" variant="ghost">
-            See the work first
+
+        <Reveal delay={0.1} className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <ActionLink href="/contact" variant="paper">
+            Start a project
           </ActionLink>
+          {channels.slice(0, 3).map((channel) => (
+            <a
+              key={channel.id}
+              href={channel.href}
+              target={channel.href.startsWith("https://") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              className="link-line text-lg font-semibold"
+            >
+              {channel.label}
+            </a>
+          ))}
         </Reveal>
+
+        <Sticker
+          shape="burst"
+          className="spin-slow pointer-events-none absolute right-[5%] top-16 hidden size-40 text-yellow md:block xl:size-60"
+        />
+        <Sticker
+          shape="ring"
+          className="float pointer-events-none absolute bottom-16 right-[24%] hidden size-20 text-pink lg:block"
+        />
       </div>
-    </section>
+    </Band>
   );
 }

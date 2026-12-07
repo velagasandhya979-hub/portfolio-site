@@ -15,6 +15,8 @@ export type Project = {
   /** Short, accurate description for cards, metadata and the case-study cover. */
   summary: string;
   art: "silk" | "estate";
+  /** Colour theme of this project's card. */
+  tone: "red" | "cyan";
 
   /**
    * Everything below is OPTIONAL and only rendered when provided.
@@ -42,6 +44,7 @@ export const projects: Project[] = [
     summary:
       "A website for a handloom retailer, designed to present the collection with clarity and let the textiles take centre stage.",
     art: "silk",
+    tone: "red",
     overview: [
       "Sandya Silks sells handloom products from a physical store where stock changes often. The website is designed around that reality: a collection that is easy to browse by category, presented so the fabric and craft come first.",
     ],
@@ -55,6 +58,7 @@ export const projects: Project[] = [
     summary:
       "A real estate website with a calm, architectural presentation — clear typography, generous space and easy-to-follow browsing.",
     art: "estate",
+    tone: "cyan",
     overview: [
       "Chandras Estates is a real estate website. The design direction is refined and property-focused: strong imagery, clear typography and spacious layouts that make browsing straightforward.",
     ],

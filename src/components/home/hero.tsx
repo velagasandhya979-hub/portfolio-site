@@ -1,98 +1,100 @@
-import type { CSSProperties } from "react";
-import { CharacterIllustration } from "@/components/character-illustration";
-import { ParallaxLayer } from "@/components/motion/parallax";
+import type { CSSProperties, ReactNode } from "react";
 import { ActionLink } from "@/components/ui/action-link";
+import { Band } from "@/components/ui/band";
+import { Hl } from "@/components/ui/highlight";
+import { Sticker } from "@/components/ui/sticker";
 import { site } from "@/lib/site";
 
-const lines: Array<{ text: string; italic?: boolean }[]> = [
-  [{ text: "Turning Ideas" }],
-  [{ text: "Into " }, { text: "Digital", italic: true }],
-  [{ text: "Reality.", italic: true }],
+const chips = [
+  { label: "Websites", bg: "bg-green" },
+  { label: "Landing pages", bg: "bg-cyan" },
+  { label: "AI chatbots", bg: "bg-pink" },
 ];
 
-const strip = [
-  { index: "01", label: "Premium websites" },
-  { index: "02", label: "Landing pages" },
-  { index: "03", label: "AI chatbots" },
-];
+/** One headline line: masked, so it slides up from behind its own baseline. */
+function Line({ delay, children }: { delay: number; children: ReactNode }) {
+  return (
+    <span className="-mx-[0.14em] -my-[0.14em] block overflow-hidden px-[0.14em] py-[0.14em]">
+      <span className="rise-line" style={{ "--d": `${delay}ms` } as CSSProperties}>
+        {children}
+      </span>
+    </span>
+  );
+}
 
-/**
- * Opening screen. The entrance is pure CSS (`.rise*`), so the headline — the
- * largest element on the page — paints immediately and never waits on
- * JavaScript. Motion only adds the gentle parallax on the illustration.
- */
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden">
-      <div className="hero-glow absolute inset-0 -z-10" aria-hidden="true" />
+    <Band tone="paper" className="mesh overflow-hidden">
+      <div className="wrap relative pb-16 pt-32 sm:pb-24 sm:pt-40">
+        <p className="eyebrow rise flex items-center gap-3">
+          <span aria-hidden="true" className="size-2.5 rounded-full bg-red" />
+          {site.name} &mdash; {site.role}
+        </p>
 
-      <div className="wrap flex min-h-[100svh] flex-col pt-28 sm:pt-32">
-        <div className="grid flex-1 items-center gap-10 py-10 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-7">
-            <p className="rise eyebrow flex items-center gap-3" style={{ "--d": "100ms" } as CSSProperties}>
-              <span className="size-1.5 rounded-full bg-ice" aria-hidden="true" />
-              {site.name}
-              <span className="text-silver/30">/</span>
-              {site.role}
-            </p>
+        <h1 className="display-xl mt-8" aria-label={site.headline}>
+          <Line delay={80}>
+            Turning <Hl c="blue" tilt={-2}>Ideas</Hl>
+          </Line>
+          <Line delay={190}>
+            Into <Hl c="yellow">Digital</Hl>
+          </Line>
+          <Line delay={300}>
+            <Hl c="pink" tilt={1.5}>Reality.</Hl>
+          </Line>
+        </h1>
 
-            <h1 className="display-xl mt-8 text-pearl">
-              {lines.map((line, i) => (
-                <span key={i} className="block overflow-hidden pb-[0.1em]">
-                  <span
-                    className="rise-line"
-                    style={{ "--d": `${180 + i * 120}ms` } as CSSProperties}
-                  >
-                    {line.map((part, j) =>
-                      part.italic ? (
-                        <em key={j} className="italic text-ice-bright">
-                          {part.text}
-                        </em>
-                      ) : (
-                        <span key={j}>{part.text}</span>
-                      ),
-                    )}
-                  </span>{" "}
-                </span>
-              ))}
-            </h1>
-
-            <p className="prose-copy rise mt-10" style={{ "--d": "620ms" } as CSSProperties}>
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className="lead rise" style={{ "--d": "520ms" } as CSSProperties}>
               {site.intro}
             </p>
-
-            <div
-              className="rise mt-10 flex flex-wrap items-center gap-4"
-              style={{ "--d": "760ms" } as CSSProperties}
+            <ul
+              className="rise mt-7 flex flex-wrap gap-2.5"
+              style={{ "--d": "620ms" } as CSSProperties}
+              aria-label="Services"
             >
-              <ActionLink href="/work">View selected work</ActionLink>
-              <ActionLink href="/contact" variant="ghost">
-                Start a project
-              </ActionLink>
-            </div>
+              {chips.map((chip) => (
+                <li
+                  key={chip.label}
+                  className={`${chip.bg} rounded-full px-4 py-2 text-sm font-semibold`}
+                >
+                  {chip.label}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div
-            className="fade-in mx-auto w-full max-w-[26rem] lg:col-span-5 lg:max-w-none"
-            style={{ "--d": "500ms" } as CSSProperties}
+            className="rise flex flex-wrap gap-3 lg:col-span-6 lg:justify-end"
+            style={{ "--d": "720ms" } as CSSProperties}
           >
-            <ParallaxLayer className="relative aspect-[4/5]" distance={6}>
-              <CharacterIllustration className="h-full w-full" />
-            </ParallaxLayer>
+            <ActionLink href="/work" variant="solid">
+              See my work
+            </ActionLink>
+            <ActionLink href="/contact" variant="ghost">
+              Let&rsquo;s talk
+            </ActionLink>
           </div>
         </div>
 
-        <div className="rise border-t hairline" style={{ "--d": "900ms" } as CSSProperties}>
-          <ul className="grid grid-cols-3 gap-4 py-6">
-            {strip.map((item) => (
-              <li key={item.index} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-                <span className="font-mono text-xs text-ice">{item.index}</span>
-                <span className="text-xs text-mist sm:text-sm">{item.label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* Decorative stickers (hidden from assistive tech, desktop only). */}
+        <Sticker
+          shape="burst"
+          className="spin-slow pop pointer-events-none absolute right-[4%] top-24 hidden size-28 text-red md:block xl:size-48"
+        />
+        <Sticker
+          shape="flower"
+          className="float pop pointer-events-none absolute right-[18%] top-[58%] hidden size-16 text-green lg:block xl:size-24"
+        />
+        <Sticker
+          shape="squiggle"
+          className="float pointer-events-none absolute right-[7%] top-[40%] hidden w-36 text-violet xl:block"
+        />
+        <Sticker
+          shape="blob"
+          className="float pop pointer-events-none absolute right-[30%] top-24 hidden size-12 text-cyan xl:block"
+        />
       </div>
-    </section>
+    </Band>
   );
 }

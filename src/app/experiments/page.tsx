@@ -1,79 +1,137 @@
 import type { Metadata } from "next";
-import { MagneticButton } from "@/components/experiments/magnetic-button";
+import Link from "next/link";
+import { Magnetic } from "@/components/experiments/magnetic-button";
 import { ReorderList } from "@/components/experiments/reorder-list";
+import { Spotlight } from "@/components/experiments/spotlight";
 import { TiltPanel } from "@/components/experiments/tilt-panel";
-import { ContactCta } from "@/components/home/contact-cta";
 import { Reveal } from "@/components/motion/reveal";
+import { ActionLink } from "@/components/ui/action-link";
+import { Band, type Tone } from "@/components/ui/band";
+import { Hl } from "@/components/ui/highlight";
 import { PageHeader } from "@/components/ui/page-header";
+import { SectionLabel } from "@/components/ui/section-label";
+import { TextRoll } from "@/components/ui/text-roll";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "Experiments",
   description:
-    "Small interactive interface studies built with Motion: spring physics, pointer-driven depth and drag-to-reorder.",
+    "A small lab of interface experiments: magnetic buttons, rolling text, tilt cards, hover masks and drag-to-reorder lists.",
   alternates: { canonical: "/experiments" },
 };
 
-const experiments = [
-  {
-    index: "01",
-    title: "Magnetic button",
-    technique: "Spring physics",
-    text: "A control that leans toward the cursor. The pull is capped and springy, and the button works the same with or without it.",
-    demo: <MagneticButton />,
-  },
-  {
-    index: "02",
-    title: "Tilt panel",
-    technique: "Pointer-driven depth",
-    text: "A panel that rotates toward the pointer with a light that follows it. Driven by motion values, so it never re-renders React.",
-    demo: <TiltPanel />,
-  },
-  {
-    index: "03",
-    title: "Drag to reorder",
-    technique: "Gesture + keyboard",
-    text: "Drag the rows into a new order — or use the arrow buttons. Every pointer interaction has a keyboard equivalent.",
-    demo: <ReorderList />,
-  },
-];
+function Lab({
+  tone,
+  index,
+  category,
+  title,
+  note,
+  children,
+}: {
+  tone: Tone;
+  index: string;
+  category: string;
+  title: string;
+  note: string;
+  children: ReactNode;
+}) {
+  return (
+    <Band tone={tone} aria-labelledby={`lab-${index}`}>
+      <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <SectionLabel index={index}>{category}</SectionLabel>
+          <Reveal as="h2" id={`lab-${index}`} className="display-md mt-8">
+            {title}
+          </Reveal>
+          <p className="prose-copy mt-5">{note}</p>
+        </div>
+        <div className="lg:col-span-8">{children}</div>
+      </div>
+    </Band>
+  );
+}
 
 export default function ExperimentsPage() {
   return (
     <main id="main" className="flex-1">
       <PageHeader
-        index="05"
         label="Experiments"
-        title={["Small studies,", <em key="w" className="italic text-ice-bright">in motion.</em>]}
-        intro="Interface experiments built with Motion — the same library that powers the animation across this site. Try them."
+        tone="pink"
+        title={
+          <>
+            The <Hl c="blue">lab.</Hl>
+          </>
+        }
+        intro="Small interface ideas, built and kept honest: every one works with a keyboard, respects reduced motion, and never hides content behind an effect."
       />
 
-      <section aria-label="Experiments">
-        {experiments.map((item) => (
-          <article key={item.index} className="border-t hairline">
-            <div className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-4">
-                <Reveal>
-                  <p className="eyebrow">
-                    <span className="text-ice">{item.index}</span>
-                    <span className="mx-3 text-silver/30">/</span>
-                    {item.technique}
-                  </p>
-                  <h2 className="display-md mt-8 text-pearl">{item.title}</h2>
-                  <p className="mt-6 max-w-sm text-base leading-relaxed text-mist">
-                    {item.text}
-                  </p>
-                </Reveal>
-              </div>
+      <Lab
+        tone="paper"
+        index="01"
+        category="Buttons"
+        title="Magnetic button"
+        note="The button drifts toward your mouse and springs back. Keyboard and touch use it as a normal link."
+      >
+        <div className="flex min-h-64 items-center justify-center rounded-[2rem] bg-paper-deep">
+          <Magnetic>
+            <ActionLink href="/contact" variant="accent">
+              Let&rsquo;s talk
+            </ActionLink>
+          </Magnetic>
+        </div>
+      </Lab>
 
-              <Reveal delay={0.1} className="lg:col-span-8">
-                <div className="border hairline bg-abyss/60">{item.demo}</div>
-              </Reveal>
-            </div>
-          </article>
-        ))}
-      </section>
+      <Lab
+        tone="yellow"
+        index="02"
+        category="Text"
+        title="Rolling labels"
+        note="Hover or focus a link and its label rolls up while a copy slides in. Screen readers hear it once."
+      >
+        <ul className="flex flex-col border-t rule">
+          {["Websites", "Landing pages", "AI chatbots", "Say hello"].map((label) => (
+            <li key={label} className="border-b rule">
+              <Link
+                href="/contact"
+                className="roll-host flex items-center justify-between py-6 font-display text-[clamp(2rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.04em]"
+              >
+                <TextRoll>{label}</TextRoll>
+                <span aria-hidden="true" className="text-3xl">&rarr;</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Lab>
 
-      <ContactCta index="06" />
+      <Lab
+        tone="cyan"
+        index="03"
+        category="Cards"
+        title="Tilt card"
+        note="A card that leans toward the pointer, with a highlight that follows it."
+      >
+        <TiltPanel />
+      </Lab>
+
+      <Lab
+        tone="blue"
+        index="04"
+        category="Effects"
+        title="Hover mask reveal"
+        note="A second layer shows through a circle that follows your mouse. Touch and keyboard users just read the text."
+      >
+        <Spotlight />
+      </Lab>
+
+      <Lab
+        tone="green"
+        index="05"
+        category="Interactive"
+        title="Drag to reorder"
+        note="Drag a row, or use its arrow buttons. The starting order is my usual process."
+      >
+        <ReorderList initial={["Brief", "Design", "Build", "Launch"]} />
+      </Lab>
     </main>
   );
 }

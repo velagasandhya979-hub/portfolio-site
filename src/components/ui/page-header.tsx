@@ -1,43 +1,45 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Band, type Tone } from "@/components/ui/band";
 import { SectionLabel } from "@/components/ui/section-label";
+import { Sticker } from "@/components/ui/sticker";
 
 type PageHeaderProps = {
-  index: string;
   label: string;
-  /** Title lines. Wrap emphasised words in <em> for the italic accent. */
-  title: ReactNode[];
-  intro?: ReactNode;
+  title: ReactNode;
+  intro: string;
+  tone?: Tone;
 };
 
 /**
- * Shared opening for inner pages. Entrance is CSS-only (see `.rise*` in
- * globals.css) so it never depends on JavaScript.
+ * Top of every inner page. The heading uses CSS entrances so it paints
+ * immediately. Two decorative stickers sit in the bottom-right corner, clear
+ * of the heading, which can run wide on long titles.
  */
-export function PageHeader({ index, label, title, intro }: PageHeaderProps) {
+export function PageHeader({ label, title, intro, tone = "paper" }: PageHeaderProps) {
   return (
-    <header className="wrap pt-40 pb-16 sm:pt-48 sm:pb-24">
-      <SectionLabel index={index} className="rise">
-        {label}
-      </SectionLabel>
+    <Band tone={tone} className="overflow-hidden">
+      <div className="wrap relative pb-20 pt-36 sm:pb-28 sm:pt-44">
+        <div className="rise">
+          <SectionLabel>{label}</SectionLabel>
+        </div>
 
-      <h1 className="display-xl mt-10 max-w-[16ch] text-pearl">
-        {title.map((line, i) => (
-          <span key={i} className="block overflow-hidden pb-[0.1em]">
-            <span className="rise-line" style={{ "--d": `${120 + i * 110}ms` } as CSSProperties}>
-              {line}
-            </span>{" "}
-          </span>
-        ))}
-      </h1>
+        <h1 className="display-xl rise mt-8 max-w-[14ch]" style={{ "--d": "90ms" } as CSSProperties}>
+          {title}
+        </h1>
 
-      {intro ? (
-        <p
-          className="prose-copy rise mt-10"
-          style={{ "--d": `${200 + title.length * 110}ms` } as CSSProperties}
-        >
+        <p className="lead muted rise mt-10" style={{ "--d": "220ms" } as CSSProperties}>
           {intro}
         </p>
-      ) : null}
-    </header>
+
+        <Sticker
+          shape="burst"
+          className="spin-slow pop pointer-events-none absolute bottom-14 right-[5%] hidden size-28 text-[color:var(--ring)] md:block lg:size-36"
+        />
+        <Sticker
+          shape="flower"
+          className="float pointer-events-none absolute bottom-32 right-[19%] hidden size-14 text-ink/90 lg:block"
+        />
+      </div>
+    </Band>
   );
 }

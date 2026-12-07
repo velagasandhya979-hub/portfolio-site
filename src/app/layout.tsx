@@ -1,30 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, DM_Mono, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { Cursor } from "@/components/motion/cursor";
 import { MotionProvider } from "@/components/motion/providers";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 
-const sans = Inter({
+// Display: Bricolage Grotesque (heavy, characterful). Body: Instrument Sans.
+// Labels: DM Mono. All self-hosted by next/font at build time.
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-inter",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const display = Instrument_Serif({
+const sans = Instrument_Sans({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const mono = DM_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
   display: "swap",
 });
 
@@ -55,8 +58,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c0f",
-  colorScheme: "dark",
+  themeColor: "#FFFAF0",
+  colorScheme: "light",
 };
 
 // Structured data so search engines understand who and what this site is about.
@@ -74,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable} ${mono.variable} h-full`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} h-full`}
     >
       <head>
         {/* If scripts never run, don't leave animated content hidden. */}
@@ -86,13 +89,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: structuredData }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-void text-pearl">
+      <body className="flex min-h-full flex-col bg-paper text-ink">
         <MotionProvider>
           <ScrollProgress />
+          <Cursor />
           <a
             id="skip-link"
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-full focus:bg-pearl focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-void"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-paper"
           >
             Skip to content
           </a>

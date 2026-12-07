@@ -1,22 +1,82 @@
 import Image from "next/image";
-import { useId } from "react";
 import type { Project } from "@/lib/projects";
 
-/**
- * The visual for a project.
- *
- * Uses the real screenshot when `project.image` is set. Until then it draws
- * abstract, art-directed placeholder artwork (woven threads for the handloom
- * site, an architectural skyline for the real-estate site) — deliberately
- * not a fake screenshot of a UI that doesn't exist.
- */
-export function ProjectVisual({
-  project,
-  priority = false,
-}: {
+/** True while a project has no real screenshot and shows the abstract artwork. */
+export function isPlaceholder(project: Project): boolean {
+  return !project.image;
+}
+
+// Warp stripes for the handloom art: the whole spectrum, twice across, drawn
+// with fixed values (no randomness, so server and browser render identically).
+const stripeColours = ["#FF544C", "#FF8F31", "#FFD828", "#44DC6B", "#52DDF0", "#1354E6", "#7828E1", "#FF73B4"];
+const stripes = Array.from({ length: 16 }, (_, i) => ({
+  x: i * 25,
+  fill: stripeColours[i % stripeColours.length],
+}));
+const diamonds = Array.from({ length: 10 }, (_, i) => ({ x: i * 40 + 20, fill: stripeColours[(i + 3) % stripeColours.length] }));
+
+function SilkArt() {
+  return (
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="h-full w-full">
+      <rect width="400" height="300" fill="#FFFAF0" />
+      {stripes.map((stripe) => (
+        <rect key={stripe.x} x={stripe.x} y="0" width="25" height="300" fill={stripe.fill} />
+      ))}
+      {/* Woven weft lines */}
+      <g stroke="#14110F" strokeOpacity="0.12" strokeWidth="1">
+        {Array.from({ length: 15 }, (_, i) => (
+          <path key={i} d={`M0 ${i * 20 + 10}H400`} />
+        ))}
+      </g>
+      {/* Zari border */}
+      <rect y="214" width="400" height="86" fill="#14110F" />
+      <rect y="222" width="400" height="4" fill="#FFD828" />
+      <rect y="288" width="400" height="4" fill="#FFD828" />
+      {diamonds.map(({ x, fill }) => (
+        <g key={x}>
+          <path d={`M${x} 238 L${x + 14} 255 L${x} 272 L${x - 14} 255 Z`} fill={fill} />
+          <circle cx={x} cy="255" r="4" fill="#FFFAF0" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function EstateArt() {
+  return (
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="h-full w-full">
+      <rect width="400" height="300" fill="#52DDF0" />
+      <circle cx="318" cy="82" r="46" fill="#FF544C" />
+      {/* Arched towers */}
+      <path d="M40 300V150a50 50 0 0 1 100 0v150Z" fill="#FFFAF0" />
+      <path d="M150 300V104a50 50 0 0 1 100 0v196Z" fill="#1354E6" />
+      <path d="M260 300V176a50 50 0 0 1 100 0v124Z" fill="#14110F" />
+      {/* Windows */}
+      <g fill="#FFD828">
+        <rect x="76" y="156" width="28" height="44" rx="14" />
+        <rect x="76" y="220" width="28" height="44" rx="14" />
+        <rect x="186" y="112" width="28" height="44" rx="14" />
+        <rect x="186" y="176" width="28" height="44" rx="14" />
+        <rect x="186" y="240" width="28" height="44" rx="14" />
+        <rect x="296" y="184" width="28" height="44" rx="14" />
+        <rect x="296" y="248" width="28" height="36" rx="14" />
+      </g>
+      <rect y="284" width="400" height="16" fill="#14110F" />
+    </svg>
+  );
+}
+
+type ProjectVisualProps = {
   project: Project;
   priority?: boolean;
-}) {
+};
+
+/**
+ * The project's artwork. With a real screenshot (`project.image`) it renders
+ * that; otherwise an abstract, clearly-placeholder illustration in the
+ * project's colours.
+ */
+export function ProjectVisual({ project, priority = false }: ProjectVisualProps) {
   if (project.image) {
     return (
       <Image
@@ -25,165 +85,10 @@ export function ProjectVisual({
         width={project.image.width}
         height={project.image.height}
         priority={priority}
-        sizes="(min-width: 1024px) 66vw, 100vw"
         className="h-full w-full object-cover"
       />
     );
   }
 
   return project.art === "silk" ? <SilkArt /> : <EstateArt />;
-}
-
-/** True when the project is still showing placeholder artwork. */
-export function isPlaceholder(project: Project) {
-  return !project.image;
-}
-
-function SilkArt() {
-  const uid = useId();
-  const bg = `silk-bg-${uid}`;
-  const sheen = `silk-sheen-${uid}`;
-  const weft = `silk-weft-${uid}`;
-
-  // Warp threads: evenly spaced, every 6th slightly brighter.
-  const threads = Array.from({ length: 72 }, (_, i) => i);
-  // Diamond motifs running down the woven border.
-  const motifs = Array.from({ length: 15 }, (_, i) => i);
-
-  return (
-    <svg
-      viewBox="0 0 1600 1000"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      className="h-full w-full"
-    >
-      <defs>
-        <linearGradient id={bg} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1b1e26" />
-          <stop offset="1" stopColor="#0d0e12" />
-        </linearGradient>
-        <linearGradient id={sheen} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#a9c6d8" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#a9c6d8" stopOpacity="0.1" />
-          <stop offset="1" stopColor="#a9c6d8" stopOpacity="0" />
-        </linearGradient>
-        <pattern id={weft} width="6" height="6" patternUnits="userSpaceOnUse">
-          <path d="M0 3h6" stroke="#c5c8ce" strokeOpacity="0.045" />
-        </pattern>
-      </defs>
-
-      <rect width="1600" height="1000" fill={`url(#${bg})`} />
-
-      {threads.map((i) => (
-        <line
-          key={i}
-          x1={i * 22.5}
-          x2={i * 22.5}
-          y1="0"
-          y2="1000"
-          stroke="#c5c8ce"
-          strokeOpacity={i % 6 === 0 ? 0.13 : 0.055}
-        />
-      ))}
-      <rect width="1600" height="1000" fill={`url(#${weft})`} />
-
-      {/* Woven border, as on the edge of a sari. */}
-      <g>
-        <rect x="1010" width="150" height="1000" fill="#8cabc0" fillOpacity="0.07" />
-        <line x1="1010" x2="1010" y1="0" y2="1000" stroke="#a9c6d8" strokeOpacity="0.4" />
-        <line x1="1160" x2="1160" y1="0" y2="1000" stroke="#a9c6d8" strokeOpacity="0.4" />
-        <line x1="1022" x2="1022" y1="0" y2="1000" stroke="#a9c6d8" strokeOpacity="0.18" />
-        <line x1="1148" x2="1148" y1="0" y2="1000" stroke="#a9c6d8" strokeOpacity="0.18" />
-        {motifs.map((i) => (
-          <path
-            key={i}
-            d={`M1085 ${i * 70 + 12} l26 26 l-26 26 l-26 -26 z`}
-            fill="none"
-            stroke="#a9c6d8"
-            strokeOpacity="0.55"
-          />
-        ))}
-      </g>
-
-      <rect width="1600" height="1000" fill={`url(#${sheen})`} />
-    </svg>
-  );
-}
-
-function EstateArt() {
-  const uid = useId();
-  const bg = `estate-bg-${uid}`;
-  const win = `estate-win-${uid}`;
-
-  const buildings = [
-    { x: 170, w: 230, h: 380 },
-    { x: 430, w: 310, h: 560 },
-    { x: 780, w: 190, h: 320 },
-    { x: 1000, w: 350, h: 450 },
-    { x: 1380, w: 190, h: 270 },
-  ];
-  const ground = 760;
-
-  return (
-    <svg
-      viewBox="0 0 1600 1000"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      className="h-full w-full"
-    >
-      <defs>
-        <linearGradient id={bg} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0d0e12" />
-          <stop offset="0.76" stopColor="#1c2028" />
-          <stop offset="1" stopColor="#0b0c0f" />
-        </linearGradient>
-        <pattern id={win} width="26" height="34" patternUnits="userSpaceOnUse">
-          <rect x="7" y="9" width="11" height="16" fill="#a9c6d8" fillOpacity="0.1" />
-        </pattern>
-      </defs>
-
-      <rect width="1600" height="1000" fill={`url(#${bg})`} />
-
-      {/* A single pale circle: low sun / moon. */}
-      <circle cx="1180" cy="250" r="110" fill="none" stroke="#c5c8ce" strokeOpacity="0.2" />
-      <circle cx="1180" cy="250" r="64" fill="#8cabc0" fillOpacity="0.07" />
-
-      {buildings.map((b) => (
-        <g key={b.x}>
-          <rect
-            x={b.x}
-            y={ground - b.h}
-            width={b.w}
-            height={b.h}
-            fill="#252830"
-            fillOpacity="0.55"
-            stroke="#c5c8ce"
-            strokeOpacity="0.2"
-          />
-          <rect x={b.x} y={ground - b.h} width={b.w} height={b.h} fill={`url(#${win})`} />
-          <line
-            x1={b.x}
-            x2={b.x + b.w}
-            y1={ground - b.h + 14}
-            y2={ground - b.h + 14}
-            stroke="#a9c6d8"
-            strokeOpacity="0.35"
-          />
-        </g>
-      ))}
-
-      <line x1="0" x2="1600" y1={ground} y2={ground} stroke="#c5c8ce" strokeOpacity="0.3" />
-      {[1, 2, 3, 4, 5].map((n) => (
-        <line
-          key={n}
-          x1="0"
-          x2="1600"
-          y1={ground + n * n * 9}
-          y2={ground + n * n * 9}
-          stroke="#c5c8ce"
-          strokeOpacity={0.1 - n * 0.014}
-        />
-      ))}
-    </svg>
-  );
 }

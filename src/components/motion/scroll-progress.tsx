@@ -2,7 +2,7 @@
 
 import { m, useScroll, useSpring } from "motion/react";
 
-/** A one-pixel reading-progress line at the very top of the viewport. */
+/** A thin reading-progress bar at the very top of the viewport. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -14,7 +14,7 @@ export function ScrollProgress() {
   return (
     <m.div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[80] h-px origin-left bg-ice"
+      className="rainbow-bar fixed inset-x-0 top-0 z-[80] h-1.5 origin-left"
       style={{ scaleX }}
     />
   );

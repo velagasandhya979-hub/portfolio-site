@@ -4,67 +4,50 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
 import type { PointerEvent } from "react";
 
+const spring = { stiffness: 180, damping: 18, mass: 0.5 };
+
 /**
- * A panel that tilts in 3D toward the pointer, with a soft light that follows
- * it. Rotation is spring-driven; the light is a motion template, so neither
- * re-renders React while the pointer moves.
+ * 3D tilt card (the Framer "Tilt" pattern): the card leans toward the mouse
+ * and a soft highlight follows it. Decorative; the content is plain text.
  */
 export function TiltPanel() {
-  const reduce = useReducedMotion();
-
-  // Pointer position inside the panel, 0..1.
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
+  const rotateX = useSpring(useTransform(py, [0, 1], [11, -11]), spring);
+  const rotateY = useSpring(useTransform(px, [0, 1], [-13, 13]), spring);
+  const gx = useTransform(px, (v) => v * 100);
+  const gy = useTransform(py, (v) => v * 100);
+  const glare = useMotionTemplate`radial-gradient(circle at ${gx}% ${gy}%, rgba(251,246,236,0.55), transparent 55%)`;
 
-  const rotateY = useSpring(useTransform(px, [0, 1], [-12, 12]), {
-    stiffness: 160,
-    damping: 18,
-  });
-  const rotateX = useSpring(useTransform(py, [0, 1], [10, -10]), {
-    stiffness: 160,
-    damping: 18,
-  });
-
-  const lightX = useTransform(px, (v) => `${v * 100}%`);
-  const lightY = useTransform(py, (v) => `${v * 100}%`);
-  const light = useMotionTemplate`radial-gradient(240px circle at ${lightX} ${lightY}, rgba(169,198,216,0.22), transparent 70%)`;
-
-  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (reduce) return;
+  const onMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
     px.set((event.clientX - rect.left) / rect.width);
     py.set((event.clientY - rect.top) / rect.height);
-  }
+  };
 
-  function release() {
+  const reset = () => {
     px.set(0.5);
     py.set(0.5);
-  }
+  };
 
   return (
-    <div
-      onPointerMove={onPointerMove}
-      onPointerLeave={release}
-      className="flex h-full min-h-72 items-center justify-center [perspective:900px]"
-    >
+    <div className="[perspective:1000px]" onPointerMove={onMove} onPointerLeave={reset}>
       <motion.div
+        data-parallax
+        data-band="violet"
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="relative h-52 w-72 overflow-hidden border border-silver/20 bg-graphite/50 p-6"
+        className="band relative overflow-hidden rounded-[2rem] p-8 sm:p-10"
       >
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: light }}
-        />
-        <p className="eyebrow relative">Interface study</p>
-        <p className="relative mt-16 font-display text-3xl leading-tight text-pearl">
-          Depth, from a <em className="italic text-ice-bright">pointer.</em>
+        <motion.div aria-hidden="true" className="absolute inset-0" style={{ background: glare }} />
+        <p className="eyebrow relative">Hover me</p>
+        <p className="relative mt-16 font-display text-4xl font-extrabold leading-none tracking-[-0.04em] sm:text-5xl">
+          Cards that lean toward you.
         </p>
       </motion.div>
     </div>
