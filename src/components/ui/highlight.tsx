@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type Tone = "red" | "orange" | "yellow" | "green" | "cyan" | "blue" | "violet" | "pink" | "ink";
+type Tone = "indigo" | "coral" | "sun" | "lilac" | "peach" | "ink";
 
 /** A word with a colour block behind it, for headlines. */
 export function Hl({

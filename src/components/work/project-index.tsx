@@ -3,8 +3,8 @@ import Link from "next/link";
 import { projects, type Project } from "@/lib/projects";
 
 const rowColour: Record<Project["tone"], string> = {
-  red: "var(--color-red)",
-  cyan: "var(--color-cyan)",
+  coral: "var(--color-coral)",
+  indigo: "var(--color-lilac)",
 };
 
 /** Project index (the Framer "Project Index" pattern): each row floods with colour on hover. */

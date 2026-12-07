@@ -13,14 +13,14 @@ const channels = contactChannels();
 const pillLinks = site.nav.filter((item) => item.href !== "/" && item.href !== "/contact");
 
 // Each menu link gets its own hover colour: a little colour play. Only hues
-// that keep >= 3:1 contrast on the blue menu are used (large text).
+// that keep >= 3:1 contrast on the indigo menu are used (large text).
 const hoverColours = [
-  "group-hover:text-yellow",
-  "group-hover:text-green",
-  "group-hover:text-cyan",
-  "group-hover:text-yellow",
-  "group-hover:text-green",
-  "group-hover:text-cyan",
+  "group-hover:text-sun",
+  "group-hover:text-lilac",
+  "group-hover:text-peach",
+  "group-hover:text-sun",
+  "group-hover:text-lilac",
+  "group-hover:text-peach",
 ];
 
 /**
@@ -144,7 +144,7 @@ export function SiteNav() {
           <Link
             href="/contact"
             aria-current={pathname === "/contact" ? "page" : undefined}
-            className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-yellow md:inline-flex"
+            className="hidden rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-sun md:inline-flex"
           >
             Let&rsquo;s talk
           </Link>
@@ -155,7 +155,7 @@ export function SiteNav() {
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-full bg-yellow px-5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink md:hidden"
+            className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-full bg-sun px-5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink md:hidden"
           >
             <span>{open ? "Close" : "Menu"}</span>
             <span aria-hidden="true" className="relative block h-[8px] w-4">
@@ -181,7 +181,7 @@ export function SiteNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            data-band="blue"
+            data-band="indigo"
             className="band fixed inset-0 z-0 overflow-y-auto md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -215,7 +215,7 @@ export function SiteNav() {
                           <span className="font-mono text-xs muted">{item.index}</span>
                           <span
                             className={`font-display text-[clamp(2.5rem,13vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em] transition-colors duration-300 ${hoverColours[i]} ${
-                              active ? "text-yellow" : ""
+                              active ? "text-sun" : ""
                             }`}
                           >
                             {item.label}

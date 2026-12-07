@@ -56,10 +56,10 @@ export default function ExperimentsPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="Experiments"
-        tone="pink"
+        tone="lilac"
         title={
           <>
-            The <Hl c="blue">lab.</Hl>
+            The <Hl c="indigo">lab.</Hl>
           </>
         }
         intro="Small interface ideas, built and kept honest: every one works with a keyboard, respects reduced motion, and never hides content behind an effect."
@@ -82,7 +82,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="yellow"
+        tone="sun"
         index="02"
         category="Text"
         title="Rolling labels"
@@ -104,7 +104,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="cyan"
+        tone="peach"
         index="03"
         category="Cards"
         title="Tilt card"
@@ -114,7 +114,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="blue"
+        tone="indigo"
         index="04"
         category="Effects"
         title="Hover mask reveal"
@@ -124,7 +124,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="green"
+        tone="lilac"
         index="05"
         category="Interactive"
         title="Drag to reorder"

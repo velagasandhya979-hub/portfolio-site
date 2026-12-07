@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { contactChannels, site } from "@/lib/site";
 
-// The wordmark's letters walk the whole spectrum, red to pink and back to red.
+// The wordmark's letters take turns in the brand colours.
 const letterColours = [
-  "text-red",
-  "text-orange",
-  "text-yellow",
-  "text-green",
-  "text-cyan",
-  "text-blue-light",
-  "text-violet-light",
-  "text-pink",
-  "text-red",
+  "text-coral",
+  "text-sun",
+  "text-indigo-light",
+  "text-peach",
+  "text-coral",
+  "text-sun",
+  "text-indigo-light",
+  "text-peach",
+  "text-coral",
 ];
 
 export function SiteFooter() {
@@ -19,7 +19,6 @@ export function SiteFooter() {
 
   return (
     <footer data-band="ink" className="band overflow-hidden">
-      <div aria-hidden="true" className="rainbow-bar h-2" />
       <div className="wrap grid gap-14 pb-14 pt-20 sm:pt-28 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="display-md max-w-[16ch]">{site.headline}</p>

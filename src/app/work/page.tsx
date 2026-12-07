@@ -22,7 +22,7 @@ export default function WorkPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="Work"
-        tone="orange"
+        tone="coral"
         title={
           <>
             Selected <Hl c="ink">work.</Hl>

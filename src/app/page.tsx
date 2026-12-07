@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <main id="main" className="flex-1">
       <Hero />
-      <Ticker items={tickerItems} band="violet" />
+      <Ticker items={tickerItems} band="indigo" />
       <Intro />
       <SelectedWork />
       <ServicesPreview />

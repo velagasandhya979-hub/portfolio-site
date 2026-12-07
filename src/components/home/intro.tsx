@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 /** A big statement whose words light up as you scroll (the Framer "Text Reveal" pattern). */
 export function Intro() {
   return (
-    <Band tone="yellow" className="overflow-hidden" aria-labelledby="intro-title">
+    <Band tone="peach" className="overflow-hidden" aria-labelledby="intro-title">
       <div className="wrap relative py-24 sm:py-36">
         <h2 id="intro-title" className="sr-only">
           About {site.name}

@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens — a full-spectrum rainbow on a neutral base.
+   Design tokens — indigo + coral on warm paper, with soft tints.
 
-   Eight hues (red, orange, yellow, green, cyan, blue, violet, pink) were
-   tuned together in OKLCH so they share one saturation and lightness family.
-   That is what keeps a rainbow looking designed instead of loud: no single
-   colour shouts over the rest. Paper and ink stay neutral and do the 60%.
+   A deliberately small palette, built the way professional brand systems are
+   (about 60% neutral, 30% brand, 10% accent):
+
+     neutrals   paper (warm off-white) and ink (deep navy)
+     brand      indigo   — the confident, trustworthy colour
+     accent     coral    — buttons, highlights and the closing call to action
+     highlight  sun      — small touches only (pills, stars, focus on dark)
+     tints      lilac (of indigo) and peach (of coral) — soft section fills
 
    Every section is a "band" that sets its own --bg / --fg / --muted / --rule
    / --ring, so text and focus colours are always chosen for the band they sit
-   on (ink on the light hues, paper on blue and violet), never hard-coded
+   on (paper text on indigo, ink text on everything else), never hard-coded
    per component. Contrast was measured for each pairing (all >= 4.5:1).
+   Coral is a FILL colour: it is only 2.9:1 on paper, so never use it for
+   small text on paper.
    ------------------------------------------------------------------ */
 
 @theme inline {
@@ -21,39 +27,20 @@
 }
 
 @theme {
-  --color-paper: #fffaf0;
-  --color-paper-deep: #f6eedd;
-  --color-ink: #14110f;
-  --color-ink-soft: #4a463e;
+  --color-paper: #faf8f3;
+  --color-paper-deep: #f0ebe0;
+  --color-ink: #0e1230;
+  --color-ink-soft: #4b4f6b;
 
-  --color-red: #ff544c;
-  --color-orange: #ff8f31;
-  --color-yellow: #ffd828;
-  --color-green: #44dc6b;
-  --color-cyan: #52ddf0;
-  --color-blue: #1354e6;
-  --color-violet: #7828e1;
-  --color-pink: #ff73b4;
-  /* Lighter blue and violet for text and shapes on dark (ink) backgrounds. */
-  --color-blue-light: #6f96ff;
-  --color-violet-light: #b07cff;
+  --color-indigo: #4b3fef;
+  /* Lighter indigo for text and shapes on the dark (ink) band. */
+  --color-indigo-light: #a39dff;
+  --color-coral: #ff5b3f;
+  --color-sun: #ffc83d;
+  --color-lilac: #e5e2ff;
+  --color-peach: #ffe3d6;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:root {
-  /* The signature device: the whole spectrum in order. */
-  --rainbow: linear-gradient(
-    90deg,
-    var(--color-red),
-    var(--color-orange),
-    var(--color-yellow),
-    var(--color-green),
-    var(--color-cyan),
-    var(--color-blue),
-    var(--color-violet),
-    var(--color-pink)
-  );
 }
 
 /* ------------------------------------------------------------------
@@ -64,56 +51,50 @@
   --bg: var(--color-paper);
   --fg: var(--color-ink);
   --muted: var(--color-ink-soft);
-  --rule: rgba(20, 17, 15, 0.2);
-  --ring: var(--color-ink);
+  --rule: rgba(14, 18, 48, 0.18);
+  --ring: var(--color-indigo);
 }
 
 [data-band="paper"] {
   --bg: var(--color-paper);
   --fg: var(--color-ink);
   --muted: var(--color-ink-soft);
-  --rule: rgba(20, 17, 15, 0.2);
-  --ring: var(--color-blue);
+  --rule: rgba(14, 18, 48, 0.18);
+  --ring: var(--color-indigo);
 }
 
 [data-band="ink"] {
   --bg: var(--color-ink);
   --fg: var(--color-paper);
-  --muted: rgba(255, 250, 240, 0.78);
-  --rule: rgba(255, 250, 240, 0.22);
-  --ring: var(--color-yellow);
+  --muted: rgba(250, 248, 243, 0.78);
+  --rule: rgba(250, 248, 243, 0.22);
+  --ring: var(--color-sun);
 }
 
-/* Deep hues: light text. */
-[data-band="blue"],
-[data-band="violet"] {
+/* Brand colour: light text. */
+[data-band="indigo"] {
+  --bg: var(--color-indigo);
   --fg: var(--color-paper);
-  --muted: rgba(255, 250, 240, 0.9);
-  --rule: rgba(255, 250, 240, 0.34);
-  --ring: var(--color-yellow);
+  --muted: rgba(250, 248, 243, 0.9);
+  --rule: rgba(250, 248, 243, 0.34);
+  --ring: var(--color-sun);
 }
 
-/* Bright hues: dark text. */
-[data-band="red"],
-[data-band="orange"],
-[data-band="yellow"],
-[data-band="green"],
-[data-band="cyan"],
-[data-band="pink"] {
+/* Accent, highlight and the two soft tints: dark text. */
+[data-band="coral"],
+[data-band="sun"],
+[data-band="lilac"],
+[data-band="peach"] {
   --fg: var(--color-ink);
-  --muted: rgba(20, 17, 15, 0.9);
-  --rule: rgba(20, 17, 15, 0.3);
+  --muted: rgba(14, 18, 48, 0.9);
+  --rule: rgba(14, 18, 48, 0.28);
   --ring: var(--color-ink);
 }
 
-[data-band="red"] { --bg: var(--color-red); }
-[data-band="orange"] { --bg: var(--color-orange); }
-[data-band="yellow"] { --bg: var(--color-yellow); }
-[data-band="green"] { --bg: var(--color-green); }
-[data-band="cyan"] { --bg: var(--color-cyan); }
-[data-band="blue"] { --bg: var(--color-blue); }
-[data-band="violet"] { --bg: var(--color-violet); }
-[data-band="pink"] { --bg: var(--color-pink); }
+[data-band="coral"] { --bg: var(--color-coral); }
+[data-band="sun"] { --bg: var(--color-sun); }
+[data-band="lilac"] { --bg: var(--color-lilac); }
+[data-band="peach"] { --bg: var(--color-peach); }
 
 /* ------------------------------------------------------------------
    Base
@@ -144,7 +125,7 @@
 
   ::selection {
     background: var(--color-ink);
-    color: var(--color-yellow);
+    color: var(--color-sun);
   }
 
   :focus-visible {
@@ -249,14 +230,11 @@
   color: var(--color-ink);
   line-height: 0.95;
 }
-.hl[data-c="red"] { background: var(--color-red); }
-.hl[data-c="orange"] { background: var(--color-orange); }
-.hl[data-c="yellow"] { background: var(--color-yellow); }
-.hl[data-c="green"] { background: var(--color-green); }
-.hl[data-c="cyan"] { background: var(--color-cyan); }
-.hl[data-c="blue"] { background: var(--color-blue); color: var(--color-paper); }
-.hl[data-c="violet"] { background: var(--color-violet); color: var(--color-paper); }
-.hl[data-c="pink"] { background: var(--color-pink); }
+.hl[data-c="indigo"] { background: var(--color-indigo); color: var(--color-paper); }
+.hl[data-c="coral"] { background: var(--color-coral); }
+.hl[data-c="sun"] { background: var(--color-sun); }
+.hl[data-c="lilac"] { background: var(--color-lilac); }
+.hl[data-c="peach"] { background: var(--color-peach); }
 .hl[data-c="ink"] { background: var(--color-ink); color: var(--color-paper); }
 
 /* ------------------------------------------------------------------
@@ -511,25 +489,4 @@
   [data-scroll-scale] {
     transform: none !important;
   }
-}
-
-/* ------------------------------------------------------------------
-   Rainbow devices
-   ------------------------------------------------------------------ */
-
-/* A thin full-spectrum rule: dividers, the progress bar, the footer edge. */
-@utility rainbow-bar {
-  background-image: var(--rainbow);
-}
-
-/* Hero backdrop: soft spectrum glows on paper (static; no animation cost).
-   Alpha is kept low so ink text stays well above 4.5:1 everywhere. */
-@utility mesh {
-  background-image:
-    radial-gradient(34rem 24rem at 92% 6%, color-mix(in oklab, var(--color-pink) 55%, transparent), transparent 70%),
-    radial-gradient(30rem 22rem at 100% 62%, color-mix(in oklab, var(--color-orange) 50%, transparent), transparent 70%),
-    radial-gradient(34rem 22rem at 62% 104%, color-mix(in oklab, var(--color-yellow) 55%, transparent), transparent 70%),
-    radial-gradient(32rem 24rem at 6% 104%, color-mix(in oklab, var(--color-cyan) 50%, transparent), transparent 70%),
-    radial-gradient(30rem 22rem at 0% 0%, color-mix(in oklab, var(--color-violet) 28%, transparent), transparent 70%),
-    radial-gradient(26rem 20rem at 36% 0%, color-mix(in oklab, var(--color-green) 34%, transparent), transparent 70%);
 }

@@ -7,7 +7,7 @@ import { capabilities } from "@/lib/services";
 
 export function Capabilities() {
   return (
-    <Band tone="green" className="overflow-hidden" aria-labelledby="toolkit-title">
+    <Band tone="lilac" className="overflow-hidden" aria-labelledby="toolkit-title">
       <div className="wrap relative py-24 sm:py-32">
         <SectionLabel index="03">Toolkit</SectionLabel>
         <Reveal as="h2" id="toolkit-title" className="display-lg mt-8 max-w-[12ch]">
@@ -34,7 +34,7 @@ export function Capabilities() {
 
         <Sticker
           shape="flower"
-          className="float pointer-events-none absolute -top-4 right-[6%] hidden size-28 text-yellow md:block"
+          className="float pointer-events-none absolute -top-4 right-[6%] hidden size-28 text-sun md:block"
         />
       </div>
     </Band>

@@ -4,9 +4,10 @@ Personal portfolio for **V.ABHIRAM**, Creative Technologist.
 
 Built with **Next.js 16 (App Router, Cache Components)**, **TypeScript**,
 **Tailwind CSS v4** and **Motion** (the Framer Motion library).
-Design direction: a full-spectrum rainbow palette on a warm neutral base, big
-type, colour-blocked sections, and Framer-style interactions (ticker, scroll
-card stack, expanding panels, tabs, accordion, custom cursor, text roll).
+Design direction: a deliberately small, professional palette (indigo + coral +
+navy on warm paper, with soft tints), big type, colour-blocked sections, and
+Framer-style interactions (ticker, scroll card stack, expanding panels, tabs,
+accordion, custom cursor, text roll).
 
 ## Getting started
 
@@ -78,43 +79,42 @@ src/
 
 ## Colour system
 
-The palette is **eight spectrum hues tuned together** (same saturation and
-lightness family, so the rainbow looks designed, not loud) on a neutral
-paper/ink base. Defined in `src/app/globals.css` under `@theme`:
+A small palette, built the way professional brand systems are: roughly **60%
+neutral, 30% brand colour, 10% accent**. Defined in `src/app/globals.css`
+under `@theme`:
 
-| Token  | Value     | Text on it | Contrast |
-| ------ | --------- | ---------- | -------- |
-| red    | `#FF544C` | ink        | 5.9 : 1  |
-| orange | `#FF8F31` | ink        | 8.3 : 1  |
-| yellow | `#FFD828` | ink        | 13.5 : 1 |
-| green  | `#44DC6B` | ink        | 10.5 : 1 |
-| cyan   | `#52DDF0` | ink        | 11.6 : 1 |
-| blue   | `#1354E6` | paper      | 5.9 : 1  |
-| violet | `#7828E1` | paper      | 6.3 : 1  |
-| pink   | `#FF73B4` | ink        | 7.5 : 1  |
-| paper  | `#FFFAF0` | ink        | 18.1 : 1 |
-| ink    | `#14110F` | paper      | 18.1 : 1 |
+| Role      | Token         | Value     | Text on it | Contrast |
+| --------- | ------------- | --------- | ---------- | -------- |
+| Neutral   | paper         | `#FAF8F3` | ink        | 17.2 : 1 |
+| Neutral   | ink (navy)    | `#0E1230` | paper      | 17.2 : 1 |
+| Brand     | indigo        | `#4B3FEF` | paper      | 6.1 : 1  |
+| Accent    | coral         | `#FF5B3F` | ink        | 5.9 : 1  |
+| Highlight | sun           | `#FFC83D` | ink        | 11.8 : 1 |
+| Tint      | lilac         | `#E5E2FF` | ink        | 14.5 : 1 |
+| Tint      | peach         | `#FFE3D6` | ink        | 15.0 : 1 |
 
-Why it is built this way:
+`indigo-light` (`#A39DFF`) is used for shapes and text on the dark navy band.
 
-- **Bands.** A section sets `data-band="yellow"` (or any tone above, plus
-  `paper` / `ink`). That defines `--bg --fg --muted --rule --ring`, and the
-  `.band`, `.muted`, `.rule` utilities and the focus outline all read those
-  variables. Text and focus colours are therefore always correct for the band
-  they sit on; never hard-code a text colour per component.
-- **Scroll order.** Pages step through the spectrum section by section, and
-  the closing call-to-action is violet everywhere, so it reads as one system.
-- **Rainbow devices.** `--rainbow` (the 8 hues in order) drives the scroll
-  progress bar, the footer edge, and the ticker stars; the footer wordmark walks
-  the spectrum letter by letter; the hero backdrop is a soft spectrum mesh
-  (`.mesh`); the handloom artwork is a rainbow warp.
+Rules that keep it looking professional:
+
+- **Bands.** A section sets `data-band="indigo"` (or `paper`, `ink`, `coral`,
+  `sun`, `lilac`, `peach`). That defines `--bg --fg --muted --rule --ring`, and
+  the `.band`, `.muted`, `.rule` utilities and the focus outline all read those
+  variables, so text and focus colours are always correct for the band they sit
+  on. Never hard-code a text colour per component.
+- **Coral is a fill colour.** It is only 2.9 : 1 on paper, so use it as a
+  background (with ink text), never as small text on paper.
+- **Each page has an identity colour** (About indigo, Work coral, Services sun,
+  Experiments lilac, Contact peach); every closing call to action is coral.
 - **Contrast was measured**, not guessed: a Playwright audit of every rendered
-  text node on every page (desktop and mobile) found no real AA failures. Light
-  blue/violet variants (`blue-light`, `violet-light`) exist for text on ink.
-- References used for the approach: guidance that rainbow palettes read as
-  professional when every hue is tuned together on a neutral base (60/30/10),
-  plus current "bold colour" web trends. The hex values themselves are an
-  original composition, not copied from any brand.
+  text node on every page (desktop and mobile) found no real AA failures.
+- **Swapping the palette** only means editing the `@theme` tokens and the
+  `[data-band]` blocks in `globals.css`, plus the hex values in the logo, icon,
+  share image and project art (`src/components/work/project-visual.tsx`).
+- References used: Stripe (navy + indigo), Airbnb (coral-red accent), and 2026
+  web-design guidance that favours warm off-white bases, one deep brand colour
+  and one hot accent. The values are an original composition, not a copy of any
+  brand.
 
 Typography: **Bricolage Grotesque** (display), **Instrument Sans** (body),
 **DM Mono** (labels). Helpers: `display-xl/lg/md`, `lead`, `prose-copy`,

@@ -12,7 +12,7 @@ export function Faq() {
         <div className="lg:col-span-4">
           <SectionLabel>FAQ</SectionLabel>
           <Reveal as="h2" id="faq-title" className="display-lg mt-8">
-            Good <Hl c="cyan">questions.</Hl>
+            Good <Hl c="peach">questions.</Hl>
           </Reveal>
         </div>
         <div className="lg:col-span-8">

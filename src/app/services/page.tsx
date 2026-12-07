@@ -22,10 +22,10 @@ export default function ServicesPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="Services"
-        tone="yellow"
+        tone="sun"
         title={
           <>
-            Three ways <Hl c="blue">to work</Hl> together.
+            Three ways <Hl c="indigo">to work</Hl> together.
           </>
         }
         intro="Websites, landing pages and chatbots — each designed and built around what you actually need, and described only as what it really is."
@@ -37,7 +37,7 @@ export default function ServicesPage() {
         </div>
       </Band>
 
-      <Band tone="pink" aria-labelledby="process-title">
+      <Band tone="peach" aria-labelledby="process-title">
         <div className="wrap py-24 sm:py-32">
           <SectionLabel index="01">Process</SectionLabel>
           <Reveal as="h2" id="process-title" className="display-lg mt-8 max-w-[14ch]">

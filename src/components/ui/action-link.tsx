@@ -5,9 +5,9 @@ import { TextRoll } from "@/components/ui/text-roll";
 type Variant = "solid" | "paper" | "accent" | "ghost";
 
 const variants: Record<Variant, string> = {
-  solid: "bg-ink text-paper hover:bg-blue",
-  paper: "bg-paper text-ink hover:bg-yellow",
-  accent: "bg-orange text-ink hover:bg-yellow",
+  solid: "bg-ink text-paper hover:bg-indigo",
+  paper: "bg-paper text-ink hover:bg-sun",
+  accent: "bg-coral text-ink hover:bg-sun",
   ghost:
     "border-2 border-current hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:border-[var(--fg)]",
 };

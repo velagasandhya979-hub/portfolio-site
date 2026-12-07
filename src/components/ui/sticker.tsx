@@ -32,7 +32,7 @@ const petals = Array.from({ length: 8 }, (_, i) => {
 
 type StickerProps = {
   shape: StickerShape;
-  /** Size and colour come from classes, e.g. "size-24 text-orange". */
+  /** Size and colour come from classes, e.g. "size-24 text-coral". */
   className?: string;
 };
 

@@ -5,9 +5,6 @@ export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// The site's eight spectrum hues, in order.
-const spectrum = ["#FF544C", "#FF8F31", "#FFD828", "#44DC6B", "#52DDF0", "#1354E6", "#7828E1", "#FF73B4"];
-
 /** Social-share preview, drawn at build time from the same palette as the site. */
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -19,19 +16,18 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#FFFAF0",
-          color: "#14110F",
+          background: "#4B3FEF",
+          color: "#FAF8F3",
           position: "relative",
         }}
       >
-        <div style={{ position: "absolute", right: 70, top: 56, width: 200, height: 200, borderRadius: 200, background: "#FF73B4" }} />
-        <div style={{ position: "absolute", right: 250, top: 186, width: 110, height: 110, borderRadius: 110, background: "#FFD828" }} />
-        <div style={{ position: "absolute", right: 130, top: 300, width: 140, height: 44, borderRadius: 44, background: "#52DDF0" }} />
-        <div style={{ position: "absolute", right: 360, top: 70, width: 60, height: 60, borderRadius: 60, background: "#44DC6B" }} />
+        <div style={{ position: "absolute", right: 72, top: 60, width: 200, height: 200, borderRadius: 200, background: "#FF5B3F" }} />
+        <div style={{ position: "absolute", right: 250, top: 190, width: 110, height: 110, borderRadius: 110, background: "#FFC83D" }} />
+        <div style={{ position: "absolute", right: 130, top: 300, width: 150, height: 46, borderRadius: 46, background: "#E5E2FF" }} />
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, padding: "64px 72px 56px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, fontWeight: 800, letterSpacing: 4 }}>
-            <div style={{ width: 22, height: 22, borderRadius: 22, background: "#FF544C" }} />
+            <div style={{ width: 22, height: 22, borderRadius: 22, background: "#FFC83D" }} />
             {site.name}
           </div>
 
@@ -45,8 +41,8 @@ export default function OpengraphImage() {
                 alignSelf: "flex-start",
                 fontSize: 30,
                 fontWeight: 700,
-                color: "#FFFAF0",
-                background: "#1354E6",
+                color: "#0E1230",
+                background: "#FFC83D",
                 padding: "10px 26px",
                 borderRadius: 999,
               }}
@@ -57,9 +53,9 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", height: 22 }}>
-          {spectrum.map((colour) => (
-            <div key={colour} style={{ flex: 1, background: colour }} />
-          ))}
+          <div style={{ flex: 1, background: "#0E1230" }} />
+          <div style={{ flex: 1, background: "#FF5B3F" }} />
+          <div style={{ flex: 1, background: "#FFC83D" }} />
         </div>
       </div>
     ),

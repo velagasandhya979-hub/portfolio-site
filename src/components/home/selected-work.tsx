@@ -11,7 +11,7 @@ import { projects } from "@/lib/projects";
 export function NextCard() {
   return (
     <article
-      data-band="yellow"
+      data-band="sun"
       className="band flex min-h-[26rem] flex-col justify-between gap-12 overflow-hidden rounded-[2rem] p-7 sm:p-10 lg:p-14"
     >
       <p className="eyebrow">Next up</p>
@@ -36,7 +36,7 @@ export function SelectedWork() {
           <div>
             <SectionLabel index="01">Selected work</SectionLabel>
             <Reveal as="h2" id="work-title" className="display-lg mt-8 max-w-[12ch]">
-              Things I&rsquo;ve <Hl c="orange">built.</Hl>
+              Things I&rsquo;ve <Hl c="coral">built.</Hl>
             </Reveal>
           </div>
           <ActionLink href="/work" variant="ghost">

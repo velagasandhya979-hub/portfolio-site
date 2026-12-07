@@ -6,9 +6,9 @@ import { Sticker } from "@/components/ui/sticker";
 import { site } from "@/lib/site";
 
 const chips = [
-  { label: "Websites", bg: "bg-green" },
-  { label: "Landing pages", bg: "bg-cyan" },
-  { label: "AI chatbots", bg: "bg-pink" },
+  { label: "Websites", bg: "bg-lilac" },
+  { label: "Landing pages", bg: "bg-peach" },
+  { label: "AI chatbots", bg: "bg-sun" },
 ];
 
 /** One headline line: masked, so it slides up from behind its own baseline. */
@@ -24,22 +24,22 @@ function Line({ delay, children }: { delay: number; children: ReactNode }) {
 
 export function Hero() {
   return (
-    <Band tone="paper" className="mesh overflow-hidden">
+    <Band tone="paper" className="overflow-hidden">
       <div className="wrap relative pb-16 pt-32 sm:pb-24 sm:pt-40">
         <p className="eyebrow rise flex items-center gap-3">
-          <span aria-hidden="true" className="size-2.5 rounded-full bg-red" />
+          <span aria-hidden="true" className="size-2.5 rounded-full bg-coral" />
           {site.name} &mdash; {site.role}
         </p>
 
         <h1 className="display-xl mt-8" aria-label={site.headline}>
           <Line delay={80}>
-            Turning <Hl c="blue" tilt={-2}>Ideas</Hl>
+            Turning <Hl c="indigo" tilt={-2}>Ideas</Hl>
           </Line>
           <Line delay={190}>
-            Into <Hl c="yellow">Digital</Hl>
+            Into <Hl c="sun">Digital</Hl>
           </Line>
           <Line delay={300}>
-            <Hl c="pink" tilt={1.5}>Reality.</Hl>
+            <Hl c="coral" tilt={1.5}>Reality.</Hl>
           </Line>
         </h1>
 
@@ -80,19 +80,19 @@ export function Hero() {
         {/* Decorative stickers (hidden from assistive tech, desktop only). */}
         <Sticker
           shape="burst"
-          className="spin-slow pop pointer-events-none absolute right-[4%] top-24 hidden size-28 text-red md:block xl:size-48"
+          className="spin-slow pop pointer-events-none absolute right-[4%] top-24 hidden size-28 text-coral md:block xl:size-48"
         />
         <Sticker
           shape="flower"
-          className="float pop pointer-events-none absolute right-[18%] top-[58%] hidden size-16 text-green lg:block xl:size-24"
+          className="float pop pointer-events-none absolute right-[18%] top-[58%] hidden size-16 text-sun lg:block xl:size-24"
         />
         <Sticker
           shape="squiggle"
-          className="float pointer-events-none absolute right-[7%] top-[40%] hidden w-36 text-violet xl:block"
+          className="float pointer-events-none absolute right-[7%] top-[40%] hidden w-36 text-indigo xl:block"
         />
         <Sticker
           shape="blob"
-          className="float pop pointer-events-none absolute right-[30%] top-24 hidden size-12 text-cyan xl:block"
+          className="float pop pointer-events-none absolute right-[30%] top-24 hidden size-12 text-indigo-light xl:block"
         />
       </div>
     </Band>

@@ -18,19 +18,19 @@ export const metadata: Metadata = {
 const principles = [
   {
     index: "01",
-    tone: "yellow",
+    tone: "sun",
     title: "Clarity before decoration",
     text: "Every page needs a reason: who it is for, what it says, and what the visitor should do next. Visual ambition supports that — it never obscures it.",
   },
   {
     index: "02",
-    tone: "cyan",
+    tone: "lilac",
     title: "Design and engineering together",
     text: "Layout, typography, motion and code are decided as one piece of work, so the finished site holds together under real content and real devices.",
   },
   {
     index: "03",
-    tone: "pink",
+    tone: "peach",
     title: "Say only what is true",
     text: "Case studies describe what was actually built. No invented numbers, no inflated claims — just honest work, clearly shown.",
   },
@@ -41,10 +41,10 @@ export default function AboutPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="About"
-        tone="blue"
+        tone="indigo"
         title={
           <>
-            A creative <Hl c="yellow">technologist.</Hl>
+            A creative <Hl c="sun">technologist.</Hl>
           </>
         }
         intro={`${site.name} designs and builds premium websites, focused landing pages and AI chatbots — work where considered design meets precise engineering.`}
@@ -54,7 +54,7 @@ export default function AboutPage() {
         <div className="wrap py-24 sm:py-32">
           <SectionLabel index="01">Approach</SectionLabel>
           <Reveal as="h2" id="approach-title" className="display-lg mt-8 max-w-[14ch]">
-            How I think about <Hl c="orange">the work.</Hl>
+            How I think about <Hl c="coral">the work.</Hl>
           </Reveal>
 
           <StackList total={principles.length} className="mt-14 sm:mt-20">

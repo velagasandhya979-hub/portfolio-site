@@ -39,7 +39,7 @@ export function Spotlight() {
       <p className={textClass}>{words}</p>
       <motion.p
         aria-hidden="true"
-        className={`${textClass} bg-violet text-yellow`}
+        className={`${textClass} bg-coral text-ink`}
         style={{ maskImage: mask, WebkitMaskImage: mask }}
       >
         {words}

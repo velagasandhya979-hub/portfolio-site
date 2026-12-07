@@ -54,7 +54,7 @@ export function ServiceTabs({ services }: { services: Service[] }) {
       >
         <span
           aria-hidden="true"
-          className="absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/3)] rounded-full bg-yellow transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/3)] rounded-full bg-sun transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ transform: `translateX(${active * 100}%)` }}
         />
         {services.map((service, i) => (

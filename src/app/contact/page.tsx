@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const brief = [
-  { text: "What the business or project is, in a sentence or two", tone: "bg-yellow" },
-  { text: "What you need: a website, a landing page, a chatbot — or not sure yet", tone: "bg-cyan" },
-  { text: "Who the visitors are and what you want them to do", tone: "bg-pink" },
-  { text: "Any deadline, and a link to any site you like the look of", tone: "bg-green" },
+  { text: "What the business or project is, in a sentence or two", tone: "bg-sun" },
+  { text: "What you need: a website, a landing page, a chatbot — or not sure yet", tone: "bg-lilac" },
+  { text: "Who the visitors are and what you want them to do", tone: "bg-peach" },
+  { text: "Any deadline, and a link to any site you like the look of", tone: "bg-lilac" },
 ];
 
 export default function ContactPage() {
@@ -27,7 +27,7 @@ export default function ContactPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="Contact"
-        tone="green"
+        tone="peach"
         title={
           <>
             Let&rsquo;s talk <Hl c="ink">about it.</Hl>
@@ -53,7 +53,7 @@ export default function ContactPage() {
                       target={channel.href.startsWith("https://") ? "_blank" : undefined}
                       rel="noopener noreferrer"
                       data-cursor="Open"
-                      className="group -mx-4 flex items-baseline justify-between gap-6 px-4 py-7 transition-colors duration-300 hover:bg-yellow focus-visible:bg-yellow sm:py-9"
+                      className="group -mx-4 flex items-baseline justify-between gap-6 px-4 py-7 transition-colors duration-300 hover:bg-sun focus-visible:bg-sun sm:py-9"
                     >
                       <span className="eyebrow">{channel.label}</span>
                       <span className="font-display text-3xl font-extrabold tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-5xl">

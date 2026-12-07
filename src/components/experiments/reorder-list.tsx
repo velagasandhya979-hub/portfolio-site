@@ -3,8 +3,8 @@
 import { Reorder } from "motion/react";
 import { useState } from "react";
 
-// Row colours avoid green: the list sits on a green band.
-const tones = ["bg-yellow", "bg-orange", "bg-pink", "bg-cyan"];
+// Row colours avoid lilac: the list sits on a lilac band.
+const tones = ["bg-sun", "bg-coral", "bg-paper", "bg-peach"];
 
 /**
  * Drag-to-reorder list (the Framer "Interactive list" pattern).

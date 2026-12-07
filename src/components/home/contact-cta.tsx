@@ -10,17 +10,17 @@ export function ContactCta() {
   const channels = contactChannels();
 
   return (
-    <Band tone="violet" className="overflow-hidden" aria-labelledby="cta-title">
+    <Band tone="coral" className="overflow-hidden" aria-labelledby="cta-title">
       <div className="wrap relative py-24 sm:py-36">
         <SectionLabel>Contact</SectionLabel>
         <Reveal as="h2" id="cta-title" className="display-xl mt-8">
           Got an idea?
           <br />
-          Let&rsquo;s <Hl c="yellow">build it.</Hl>
+          Let&rsquo;s <Hl c="ink">build it.</Hl>
         </Reveal>
 
         <Reveal delay={0.1} className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <ActionLink href="/contact" variant="paper">
+          <ActionLink href="/contact" variant="solid">
             Start a project
           </ActionLink>
           {channels.slice(0, 3).map((channel) => (
@@ -38,11 +38,11 @@ export function ContactCta() {
 
         <Sticker
           shape="burst"
-          className="spin-slow pointer-events-none absolute right-[5%] top-16 hidden size-40 text-yellow md:block xl:size-60"
+          className="spin-slow pointer-events-none absolute right-[5%] top-16 hidden size-40 text-sun md:block xl:size-60"
         />
         <Sticker
           shape="ring"
-          className="float pointer-events-none absolute bottom-16 right-[24%] hidden size-20 text-pink lg:block"
+          className="float pointer-events-none absolute bottom-16 right-[24%] hidden size-20 text-ink lg:block"
         />
       </div>
     </Band>

@@ -52,7 +52,7 @@ export function Cursor() {
           shown ? "opacity-100" : "opacity-0"
         } ${
           label
-            ? "size-24 bg-orange text-ink"
+            ? "size-24 bg-coral text-ink"
             : "size-4 border-2 border-paper bg-ink"
         }`}
       >

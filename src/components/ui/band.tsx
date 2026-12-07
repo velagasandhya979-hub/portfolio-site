@@ -1,17 +1,7 @@
 import type { ReactNode } from "react";
 
-/** Neutral bands plus the eight spectrum hues (see [data-band] in globals.css). */
-export type Tone =
-  | "paper"
-  | "ink"
-  | "red"
-  | "orange"
-  | "yellow"
-  | "green"
-  | "cyan"
-  | "blue"
-  | "violet"
-  | "pink";
+/** Section colour themes (see [data-band] in globals.css). */
+export type Tone = "paper" | "ink" | "indigo" | "coral" | "sun" | "lilac" | "peach";
 
 type BandProps = {
   tone: Tone;

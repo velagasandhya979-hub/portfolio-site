@@ -4,8 +4,6 @@ import { useRef, useState } from "react";
 
 type Step = { index: string; title: string; text: string };
 
-// Large numerals on paper cards: only hues that keep >= 3:1 contrast on paper.
-const numeralColours = ["text-red", "text-violet", "text-blue", "text-red"];
 
 /**
  * Process steps (the Framer "Carousel" pattern).
@@ -42,13 +40,13 @@ export function ProcessCarousel({ steps }: { steps: readonly Step[] }) {
         aria-label="Process steps"
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth lg:grid lg:grid-cols-4 lg:overflow-visible"
       >
-        {steps.map((item, i) => (
+        {steps.map((item) => (
           <li
             key={item.index}
             data-band="paper"
             className="band flex min-h-72 w-[82%] shrink-0 snap-start flex-col gap-10 rounded-[1.75rem] p-7 sm:w-[46%] lg:w-auto"
           >
-            <span className={`font-display text-7xl font-extrabold leading-none tracking-[-0.05em] ${numeralColours[i % numeralColours.length]}`}>
+            <span className="font-display text-7xl font-extrabold leading-none tracking-[-0.05em] text-indigo">
               {item.index}
             </span>
             <div>

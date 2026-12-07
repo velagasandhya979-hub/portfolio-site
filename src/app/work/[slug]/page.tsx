@@ -124,7 +124,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </Band>
 
       {hasDetail ? (
-        <Band tone="green">
+        <Band tone="lilac">
           <div className="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-12">
             {project.features?.length ? (
               <div className="lg:col-span-6">

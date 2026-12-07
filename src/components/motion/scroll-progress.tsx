@@ -14,7 +14,7 @@ export function ScrollProgress() {
   return (
     <m.div
       aria-hidden="true"
-      className="rainbow-bar fixed inset-x-0 top-0 z-[80] h-1.5 origin-left"
+      className="fixed inset-x-0 top-0 z-[80] h-1.5 origin-left bg-coral"
       style={{ scaleX }}
     />
   );

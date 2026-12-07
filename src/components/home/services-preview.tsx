@@ -14,11 +14,11 @@ import { services } from "@/lib/services";
  */
 export function ServicesPreview() {
   return (
-    <Band tone="blue" id="services" aria-labelledby="services-title">
+    <Band tone="ink" id="services" aria-labelledby="services-title">
       <div className="wrap py-24 sm:py-32">
         <SectionLabel index="02">Services</SectionLabel>
         <Reveal as="h2" id="services-title" className="display-lg mt-8 max-w-[13ch]">
-          Three ways to <Hl c="yellow">work together.</Hl>
+          Three ways to <Hl c="sun">work together.</Hl>
         </Reveal>
 
         <ul className="mt-14 flex flex-col gap-4 sm:mt-20 lg:h-[30rem] lg:flex-row">

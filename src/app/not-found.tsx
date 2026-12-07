@@ -7,7 +7,7 @@ import { Sticker } from "@/components/ui/sticker";
 export default function NotFound() {
   return (
     <main id="main" className="flex flex-1 flex-col">
-      <Band tone="red" className="flex flex-1 items-center overflow-hidden">
+      <Band tone="coral" className="flex flex-1 items-center overflow-hidden">
         <div className="wrap relative py-40">
           <SectionLabel>404 &mdash; Page not found</SectionLabel>
           <h1 className="display-xl mt-8 max-w-[12ch]">
@@ -27,7 +27,7 @@ export default function NotFound() {
           </div>
           <Sticker
             shape="burst"
-            className="spin-slow pointer-events-none absolute right-[6%] top-24 hidden size-48 text-yellow md:block"
+            className="spin-slow pointer-events-none absolute right-[6%] top-24 hidden size-48 text-sun md:block"
           />
         </div>
       </Band>
