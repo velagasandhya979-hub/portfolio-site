@@ -2,10 +2,8 @@ export type Service = {
   slug: string;
   index: string;
   title: string;
-  /** Short name for tabs and tiles. */
+  /** Short name for cards and links. */
   short: string;
-  /** Colour theme used for this service's tile and tab panel. */
-  tone: "coral" | "sun" | "lilac";
   /** Short line used in lists. */
   summary: string;
   /** Longer description for the services page. */
@@ -21,7 +19,6 @@ export const services: Service[] = [
     index: "01",
     title: "Premium website design & development",
     short: "Websites",
-    tone: "coral",
     summary:
       "Distinctive, responsive websites with considered layouts, polished visuals and purposeful interactions.",
     description:
@@ -39,7 +36,6 @@ export const services: Service[] = [
     index: "02",
     title: "Business landing pages",
     short: "Landing pages",
-    tone: "sun",
     summary:
       "Clear, focused landing pages that explain a business or offer and guide visitors toward an action.",
     description:
@@ -57,7 +53,6 @@ export const services: Service[] = [
     index: "03",
     title: "AI chatbot development",
     short: "AI chatbots",
-    tone: "lilac",
     summary:
       "Conversational assistants that can answer common questions, share information and support basic customer interactions.",
     description:

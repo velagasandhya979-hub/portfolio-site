@@ -4,10 +4,10 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 import type { PointerEvent, ReactNode } from "react";
 
 /**
- * Magnetic wrapper (the Framer "Magnetic" pattern): the child drifts toward
- * the mouse while it is nearby, then springs home. Mouse only; the child
- * stays an ordinary link or button, so keyboard and touch work as usual.
- * Reduced-motion visitors get no drift (see [data-parallax] in globals.css).
+ * Magnetic wrapper: the child drifts toward the mouse while it is nearby,
+ * then springs home. Mouse only; the child stays an ordinary link or button,
+ * so keyboard and touch work as usual. Reduced-motion visitors get no drift
+ * (see [data-parallax] in globals.css).
  */
 export function Magnetic({ children }: { children: ReactNode }) {
   const x = useMotionValue(0);

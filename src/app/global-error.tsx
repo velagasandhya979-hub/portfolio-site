@@ -3,7 +3,7 @@
 /**
  * Last-resort fallback if the root layout itself fails. It replaces the whole
  * document, so it carries its own minimal styles rather than relying on the
- * site's CSS.
+ * site's CSS. Palette colours only.
  */
 export default function GlobalError({
   retry,
@@ -19,8 +19,8 @@ export default function GlobalError({
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: "#FFC83D",
-          color: "#0E1230",
+          background: "#EEF2F8",
+          color: "#0B1B34",
           fontFamily: "system-ui, sans-serif",
           padding: "2rem",
         }}
@@ -29,7 +29,7 @@ export default function GlobalError({
           <h1 style={{ fontWeight: 800, fontSize: "2.25rem", margin: "0 0 1rem" }}>
             Something went wrong.
           </h1>
-          <p style={{ color: "#0E1230", lineHeight: 1.6, margin: "0 0 2rem" }}>
+          <p style={{ color: "#526078", lineHeight: 1.6, margin: "0 0 2rem" }}>
             The site hit an unexpected error. Please try again.
           </p>
           <button
@@ -37,13 +37,13 @@ export default function GlobalError({
             onClick={() => retry()}
             style={{
               height: "3rem",
-              padding: "0 1.75rem",
-              borderRadius: "999px",
+              padding: "0 1.5rem",
+              borderRadius: "0.5rem",
               border: 0,
-              background: "#0E1230",
-              color: "#FAF8F3",
-              fontSize: "0.875rem",
-              fontWeight: 600,
+              background: "#1F4FDB",
+              color: "#FFFFFF",
+              fontSize: "0.95rem",
+              fontWeight: 700,
               cursor: "pointer",
             }}
           >

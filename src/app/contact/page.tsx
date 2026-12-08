@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/reveal";
-import { Band } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
 import { PageHeader } from "@/components/ui/page-header";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
 import { contactChannels } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const brief = [
-  { text: "What the business or project is, in a sentence or two", tone: "bg-sun" },
-  { text: "What you need: a website, a landing page, a chatbot — or not sure yet", tone: "bg-lilac" },
-  { text: "Who the visitors are and what you want them to do", tone: "bg-peach" },
-  { text: "Any deadline, and a link to any site you like the look of", tone: "bg-lilac" },
+  "What the business or project is, in a sentence or two",
+  "What you need: a website, a landing page, a chatbot — or not sure yet",
+  "Who the visitors are and what you want them to do",
+  "Any deadline, and a link to any site you like the look of",
 ];
 
 export default function ContactPage() {
@@ -27,36 +25,32 @@ export default function ContactPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="Contact"
-        tone="peach"
-        title={
-          <>
-            Let&rsquo;s talk <Hl c="ink">about it.</Hl>
-          </>
-        }
+        title="Let’s talk about your project."
         intro="A short message is enough to start. Tell me what you’re building and who it’s for."
       />
 
-      <Band tone="paper" aria-labelledby="reach-title">
-        <div className="wrap grid gap-20 py-24 sm:py-32 lg:grid-cols-12">
+      <Section tone="white" aria-labelledby="reach-title" className="section-y">
+        <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <SectionLabel index="01">Reach me</SectionLabel>
-            <h2 id="reach-title" className="sr-only">
-              Ways to reach me
+            <p className="eyebrow">Reach me</p>
+            <h2 id="reach-title" className="title-lg mt-4">
+              Ways to get in touch
             </h2>
 
             {channels.length > 0 ? (
-              <ul className="mt-10 border-t rule">
+              <ul className="mt-8 border-t rule">
                 {channels.map((channel, i) => (
-                  <Reveal as="li" key={channel.id} delay={i * 0.06} className="border-b rule">
+                  <Reveal as="li" key={channel.id} delay={i * 0.05} className="border-b rule">
                     <a
                       href={channel.href}
                       target={channel.href.startsWith("https://") ? "_blank" : undefined}
                       rel="noopener noreferrer"
-                      data-cursor="Open"
-                      className="group -mx-4 flex items-baseline justify-between gap-6 px-4 py-7 transition-colors duration-300 hover:bg-sun focus-visible:bg-sun sm:py-9"
+                      className="group -mx-4 flex flex-col gap-1 px-4 py-5 transition-colors duration-200 hover:bg-mist focus-visible:bg-mist sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                     >
-                      <span className="eyebrow">{channel.label}</span>
-                      <span className="font-display text-3xl font-extrabold tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-5xl">
+                      <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-slate">
+                        {channel.label}
+                      </span>
+                      <span className="text-xl font-bold tracking-tight [overflow-wrap:anywhere] group-hover:text-blue sm:text-2xl">
                         {channel.display}
                       </span>
                     </a>
@@ -64,29 +58,42 @@ export default function ContactPage() {
                 ))}
               </ul>
             ) : (
-              <Reveal as="p" className="prose-copy mt-10">
+              <Reveal as="p" className="prose-copy mt-8 border-l-2 border-blue pl-4">
                 Contact details are being set up and will appear here shortly.
               </Reveal>
             )}
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9">
-            <SectionLabel index="02">What to include</SectionLabel>
-            <ul className="mt-10 flex flex-col gap-3">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">What to include</p>
+            <h2 className="title-md mt-4">A good first message covers</h2>
+            <ul className="mt-6 border-t rule">
               {brief.map((item, i) => (
                 <Reveal
                   as="li"
-                  key={item.text}
-                  delay={i * 0.06}
-                  className={`${item.tone} rounded-2xl px-5 py-4 text-base font-medium leading-snug`}
+                  key={item}
+                  delay={i * 0.05}
+                  className="flex items-start gap-3 border-b rule py-4 text-[0.975rem] font-medium leading-snug"
                 >
-                  {item.text}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    className="mt-0.5 size-4 shrink-0 text-blue"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 8.5l3.2 3.2L13 4.8" />
+                  </svg>
+                  {item}
                 </Reveal>
               ))}
             </ul>
           </div>
         </div>
-      </Band>
+      </Section>
     </main>
   );
 }

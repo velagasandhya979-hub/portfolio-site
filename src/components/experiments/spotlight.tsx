@@ -4,15 +4,15 @@ import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import type { PointerEvent } from "react";
 
 /**
- * Hover mask reveal (the Framer "Hover Mask Effect" pattern): a second,
- * colourful layer is revealed through a circle that follows the mouse. The
- * words are identical on both layers, and the top layer is hidden from
- * assistive tech, so the content is read once.
+ * Hover reveal: a second, solid-colour layer is revealed through a circle
+ * that follows the mouse. The words are identical on both layers, and the top
+ * layer is hidden from assistive tech, so the content is read once.
  */
 export function Spotlight() {
   const x = useMotionValue(-300);
   const y = useMotionValue(-300);
-  const mask = useMotionTemplate`radial-gradient(circle 150px at ${x}px ${y}px, #000 97%, transparent 100%)`;
+  // A hard-edged circle that follows the pointer (no gradients anywhere).
+  const clip = useMotionTemplate`circle(140px at ${x}px ${y}px)`;
 
   const onMove = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
@@ -28,19 +28,19 @@ export function Spotlight() {
 
   const words = "Move your mouse across me.";
   const textClass =
-    "absolute inset-0 grid place-items-center p-8 text-center font-display text-[clamp(2.25rem,6vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]";
+    "absolute inset-0 grid place-items-center p-8 text-center text-[clamp(1.75rem,4.5vw,3.5rem)] font-extrabold leading-[1.05] tracking-tight";
 
   return (
     <div
       onPointerMove={onMove}
       onPointerLeave={leave}
-      className="relative min-h-72 overflow-hidden rounded-[2rem] bg-paper-deep text-ink sm:min-h-96"
+      className="relative min-h-64 overflow-hidden rounded-xl border border-line bg-mist text-navy sm:min-h-80"
     >
       <p className={textClass}>{words}</p>
       <motion.p
         aria-hidden="true"
-        className={`${textClass} bg-coral text-ink`}
-        style={{ maskImage: mask, WebkitMaskImage: mask }}
+        className={`${textClass} bg-blue text-white`}
+        style={{ clipPath: clip }}
       >
         {words}
       </motion.p>

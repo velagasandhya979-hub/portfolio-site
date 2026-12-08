@@ -1,22 +1,18 @@
-import { Capabilities } from "@/components/home/capabilities";
 import { ContactCta } from "@/components/home/contact-cta";
+import { Faq } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
-import { Intro } from "@/components/home/intro";
+import { Process } from "@/components/home/process";
 import { SelectedWork } from "@/components/home/selected-work";
 import { ServicesPreview } from "@/components/home/services-preview";
-import { Ticker } from "@/components/ui/ticker";
-
-const tickerItems = ["Websites", "Landing pages", "AI chatbots", "Motion", "Design"];
 
 export default function HomePage() {
   return (
     <main id="main" className="flex-1">
       <Hero />
-      <Ticker items={tickerItems} band="indigo" />
-      <Intro />
-      <SelectedWork />
       <ServicesPreview />
-      <Capabilities />
+      <SelectedWork />
+      <Process />
+      <Faq />
       <ContactCta />
     </main>
   );

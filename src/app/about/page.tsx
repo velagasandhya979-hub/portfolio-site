@@ -2,11 +2,8 @@ import type { Metadata } from "next";
 import { Capabilities } from "@/components/home/capabilities";
 import { ContactCta } from "@/components/home/contact-cta";
 import { Reveal } from "@/components/motion/reveal";
-import { Band } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
 import { PageHeader } from "@/components/ui/page-header";
-import { SectionLabel } from "@/components/ui/section-label";
-import { StackCard, StackList } from "@/components/work/stack";
+import { Section } from "@/components/ui/section";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,19 +15,16 @@ export const metadata: Metadata = {
 const principles = [
   {
     index: "01",
-    tone: "sun",
     title: "Clarity before decoration",
     text: "Every page needs a reason: who it is for, what it says, and what the visitor should do next. Visual ambition supports that — it never obscures it.",
   },
   {
     index: "02",
-    tone: "lilac",
     title: "Design and engineering together",
     text: "Layout, typography, motion and code are decided as one piece of work, so the finished site holds together under real content and real devices.",
   },
   {
     index: "03",
-    tone: "peach",
     title: "Say only what is true",
     text: "Case studies describe what was actually built. No invented numbers, no inflated claims — just honest work, clearly shown.",
   },
@@ -41,42 +35,37 @@ export default function AboutPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="About"
-        tone="indigo"
-        title={
-          <>
-            A creative <Hl c="sun">technologist.</Hl>
-          </>
-        }
+        title="A creative technologist."
         intro={`${site.name} designs and builds premium websites, focused landing pages and AI chatbots — work where considered design meets precise engineering.`}
       />
 
-      <Band tone="paper" aria-labelledby="approach-title">
-        <div className="wrap py-24 sm:py-32">
-          <SectionLabel index="01">Approach</SectionLabel>
-          <Reveal as="h2" id="approach-title" className="display-lg mt-8 max-w-[14ch]">
-            How I think about <Hl c="coral">the work.</Hl>
+      <Section tone="white" aria-labelledby="approach-title" className="section-y">
+        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <p className="eyebrow">Approach</p>
+            <h2 id="approach-title" className="title-lg mt-4">
+              How I think about the work
+            </h2>
           </Reveal>
 
-          <StackList total={principles.length} className="mt-14 sm:mt-20">
+          <ol className="lg:col-span-8">
             {principles.map((item, i) => (
-              <StackCard key={item.index} index={i}>
-                <article
-                  data-band={item.tone}
-                  className="band grid gap-8 rounded-[2rem] p-7 sm:p-10 lg:min-h-[24rem] lg:grid-cols-12 lg:p-14"
-                >
-                  <p className="font-display text-7xl font-extrabold leading-none tracking-[-0.05em] lg:col-span-3 lg:text-9xl">
-                    {item.index}
-                  </p>
-                  <div className="lg:col-span-8 lg:col-start-5">
-                    <h3 className="display-md">{item.title}</h3>
-                    <p className="lead muted mt-6">{item.text}</p>
-                  </div>
-                </article>
-              </StackCard>
+              <Reveal
+                as="li"
+                key={item.index}
+                delay={i * 0.06}
+                className="grid gap-4 border-t rule py-8 first:pt-0 first:border-t-0 sm:grid-cols-[4rem_1fr] sm:gap-6"
+              >
+                <p className="font-mono text-sm font-medium text-blue">{item.index}</p>
+                <div>
+                  <h3 className="title-md">{item.title}</h3>
+                  <p className="prose-copy mt-3">{item.text}</p>
+                </div>
+              </Reveal>
             ))}
-          </StackList>
+          </ol>
         </div>
-      </Band>
+      </Section>
 
       <Capabilities />
       <ContactCta />

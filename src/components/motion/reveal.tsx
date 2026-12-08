@@ -3,7 +3,7 @@
 import { m } from "motion/react";
 import type { ReactNode } from "react";
 
-type Variant = "up" | "fade" | "mask";
+type Variant = "up" | "fade";
 
 type RevealProps = {
   children: ReactNode;
@@ -27,20 +27,19 @@ const tags = {
   ul: m.ul,
 } as const;
 
-const hidden: Record<Variant, Record<string, string | number>> = {
-  up: { opacity: 0, y: 32 },
+const hidden: Record<Variant, Record<string, number>> = {
+  up: { opacity: 0, y: 16 },
   fade: { opacity: 0 },
-  mask: { clipPath: "inset(0 0 100% 0)", opacity: 0.001 },
 };
 
-const shown: Record<Variant, Record<string, string | number>> = {
+const shown: Record<Variant, Record<string, number>> = {
   up: { opacity: 1, y: 0 },
   fade: { opacity: 1 },
-  mask: { clipPath: "inset(0 0 0% 0)", opacity: 1 },
 };
 
 /**
- * Reveals its content once it scrolls into view. Runs once.
+ * Fades its content in (with a small upward move) once it scrolls into view.
+ * Runs once. Deliberately subtle.
  *
  * `data-motion` lets the <noscript> rule in the root layout force the
  * content visible if JavaScript never runs, so nothing stays hidden.
@@ -62,8 +61,8 @@ export function Reveal({
       className={className}
       initial={hidden[variant]}
       whileInView={shown[variant]}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
     </Tag>

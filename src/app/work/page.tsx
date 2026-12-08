@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import { ContactCta } from "@/components/home/contact-cta";
-import { NextCard } from "@/components/home/selected-work";
-import { Band } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
 import { PageHeader } from "@/components/ui/page-header";
-import { SectionLabel } from "@/components/ui/section-label";
-import { ProjectCard } from "@/components/work/project-card";
-import { ProjectIndex } from "@/components/work/project-index";
-import { StackCard, StackList } from "@/components/work/stack";
+import { Section } from "@/components/ui/section";
+import { ProjectRow } from "@/components/work/project-row";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -22,37 +17,17 @@ export default function WorkPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="Work"
-        tone="coral"
-        title={
-          <>
-            Selected <Hl c="ink">work.</Hl>
-          </>
-        }
+        title="Selected work."
         intro="Websites designed and built end to end. Each case study describes what was actually made."
       />
 
-      <Band tone="paper" aria-labelledby="index-title">
-        <div className="wrap py-24 sm:py-32">
-          <SectionLabel index="01">Index</SectionLabel>
-          <h2 id="index-title" className="sr-only">
-            All projects
-          </h2>
-          <div className="mt-10">
-            <ProjectIndex />
-          </div>
-
-          <StackList total={projects.length + 1} className="mt-24 sm:mt-32">
-            {projects.map((project, i) => (
-              <StackCard key={project.slug} index={i}>
-                <ProjectCard project={project} />
-              </StackCard>
-            ))}
-            <StackCard index={projects.length}>
-              <NextCard />
-            </StackCard>
-          </StackList>
+      <Section tone="white" aria-label="Projects" className="section-y">
+        <div className="wrap flex flex-col gap-20 sm:gap-24">
+          {projects.map((project, i) => (
+            <ProjectRow key={project.slug} project={project} flip={i % 2 === 1} headingLevel={2} />
+          ))}
         </div>
-      </Band>
+      </Section>
 
       <ContactCta />
     </main>

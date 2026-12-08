@@ -1,36 +1,27 @@
-import { ActionLink } from "@/components/ui/action-link";
-import { Band } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
-import { SectionLabel } from "@/components/ui/section-label";
-import { Sticker } from "@/components/ui/sticker";
+import { ButtonLink } from "@/components/ui/button-link";
+import { Section } from "@/components/ui/section";
 
 export default function NotFound() {
   return (
     <main id="main" className="flex flex-1 flex-col">
-      <Band tone="coral" className="flex flex-1 items-center overflow-hidden">
-        <div className="wrap relative py-40">
-          <SectionLabel>404 &mdash; Page not found</SectionLabel>
-          <h1 className="display-xl mt-8 max-w-[12ch]">
-            This page <Hl c="ink">doesn&rsquo;t exist.</Hl>
-          </h1>
-          <p className="prose-copy mt-8">
+      <Section tone="mist" className="flex flex-1 items-center">
+        <div className="wrap py-24 sm:py-32">
+          <p className="eyebrow">404 &mdash; Page not found</p>
+          <h1 className="title-xl mt-5 max-w-2xl">This page doesn&rsquo;t exist.</h1>
+          <p className="lead mt-6">
             The link may be broken or the page may have moved. Head back to the
             start, or browse the work.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <ActionLink href="/" variant="solid">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <ButtonLink href="/" arrow>
               Back to home
-            </ActionLink>
-            <ActionLink href="/work" variant="ghost">
+            </ButtonLink>
+            <ButtonLink href="/work" variant="secondary">
               View work
-            </ActionLink>
+            </ButtonLink>
           </div>
-          <Sticker
-            shape="burst"
-            className="spin-slow pointer-events-none absolute right-[6%] top-24 hidden size-48 text-sun md:block"
-          />
         </div>
-      </Band>
+      </Section>
     </main>
   );
 }

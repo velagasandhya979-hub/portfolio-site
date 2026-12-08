@@ -1,36 +1,33 @@
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { contactChannels, site } from "@/lib/site";
+import { services } from "@/lib/services";
 
-// The wordmark's letters take turns in the brand colours.
-const letterColours = [
-  "text-coral",
-  "text-sun",
-  "text-indigo-light",
-  "text-peach",
-  "text-coral",
-  "text-sun",
-  "text-indigo-light",
-  "text-peach",
-  "text-coral",
-];
+const linkClass = "text-[0.95rem] font-medium underline-offset-4 hover:underline";
 
 export function SiteFooter() {
   const channels = contactChannels();
 
   return (
-    <footer data-band="ink" className="band overflow-hidden">
-      <div className="wrap grid gap-14 pb-14 pt-20 sm:pt-28 lg:grid-cols-12">
+    <footer data-band="navy" className="band">
+      <div className="wrap grid gap-12 pb-12 pt-16 sm:pt-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="display-md max-w-[16ch]">{site.headline}</p>
-          <p className="eyebrow mt-6">{site.role}</p>
+          <Link href="/" aria-label={`${site.name} — home`} className="inline-flex items-center gap-3">
+            <Logo variant="white" className="size-9" />
+            <span className="text-[0.95rem] font-extrabold tracking-[0.04em]">{site.name}</span>
+          </Link>
+          <p className="mt-6 max-w-xs text-xl font-bold leading-snug tracking-tight">
+            {site.headline}
+          </p>
+          <p className="eyebrow mt-4">{site.role}</p>
         </div>
 
-        <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
+        <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
           <p className="eyebrow">Pages</p>
-          <ul className="mt-5 flex flex-col gap-2.5">
+          <ul className="mt-5 flex flex-col gap-3">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="link-line text-lg font-medium">
+                <Link href={item.href} className={linkClass}>
                   {item.label}
                 </Link>
               </li>
@@ -38,17 +35,30 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <div className="lg:col-span-3">
-          <p className="eyebrow">Elsewhere</p>
+        <div className="lg:col-span-2">
+          <p className="eyebrow">Services</p>
+          <ul className="mt-5 flex flex-col gap-3">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services#${service.slug}`} className={linkClass}>
+                  {service.short}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <p className="eyebrow">Contact</p>
           {channels.length > 0 ? (
-            <ul className="mt-5 flex flex-col gap-2.5">
+            <ul className="mt-5 flex flex-col gap-3">
               {channels.map((channel) => (
                 <li key={channel.id}>
                   <a
                     href={channel.href}
                     target={channel.href.startsWith("https://") ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="link-line text-lg font-medium"
+                    className={linkClass}
                   >
                     {channel.label}
                   </a>
@@ -56,30 +66,20 @@ export function SiteFooter() {
               ))}
             </ul>
           ) : (
-            <p className="muted mt-5 max-w-[16rem] text-base leading-relaxed">
+            <p className="muted mt-5 text-[0.95rem] leading-relaxed">
               Contact details are being set up.
             </p>
           )}
         </div>
       </div>
 
-      {/* Playful footer: the name as a huge wordmark whose letters lift on hover. */}
-      <div
-        aria-hidden="true"
-        className="lift wrap select-none overflow-hidden whitespace-nowrap text-center font-display text-[clamp(2.75rem,15.2vw,15rem)] font-extrabold leading-[0.82] tracking-[-0.05em]"
-      >
-        {Array.from(site.name).map((letter, i) => (
-          <span key={`${letter}-${i}`} className={letterColours[i % letterColours.length]}>
-            {letter}
-          </span>
-        ))}
-      </div>
-
-      <div className="wrap flex flex-wrap items-center justify-between gap-4 pb-8 pt-8 text-sm">
-        <p className="muted">&copy; 2026 {site.name}</p>
-        <a href="#main" className="link-line font-medium">
-          Back to top
-        </a>
+      <div className="wrap">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t rule py-6 text-sm">
+          <p className="muted">&copy; 2026 {site.name}. All rights reserved.</p>
+          <a href="#main" className="font-semibold underline-offset-4 hover:underline">
+            Back to top
+          </a>
+        </div>
       </div>
     </footer>
   );

@@ -1,24 +1,25 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Accordion } from "@/components/ui/accordion";
-import { Band } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
 import { faq } from "@/lib/services";
 
-export function Faq() {
+export function Faq({ tone = "white" }: { tone?: "white" | "mist" }) {
   return (
-    <Band tone="paper" aria-labelledby="faq-title">
-      <div className="wrap grid gap-14 py-24 sm:py-32 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <SectionLabel>FAQ</SectionLabel>
-          <Reveal as="h2" id="faq-title" className="display-lg mt-8">
-            Good <Hl c="peach">questions.</Hl>
-          </Reveal>
-        </div>
-        <div className="lg:col-span-8">
-          <Accordion items={faq.map(({ q, a }) => ({ q, a }))} />
-        </div>
+    <Section tone={tone} aria-labelledby="faq-title" className="section-y">
+      <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-4">
+          <p className="eyebrow">FAQ</p>
+          <h2 id="faq-title" className="title-lg mt-4">
+            Common questions
+          </h2>
+          <p className="prose-copy mt-4">
+            Straight answers about what&rsquo;s included and what isn&rsquo;t.
+          </p>
+        </Reveal>
+        <Reveal delay={0.08} className="lg:col-span-8">
+          <Accordion items={[...faq]} />
+        </Reveal>
       </div>
-    </Band>
+    </Section>
   );
 }

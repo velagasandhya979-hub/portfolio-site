@@ -1,60 +1,34 @@
+import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
-import { ActionLink } from "@/components/ui/action-link";
-import { Band } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
-import { SectionLabel } from "@/components/ui/section-label";
-import { ProjectCard } from "@/components/work/project-card";
-import { StackCard, StackList } from "@/components/work/stack";
+import { Section } from "@/components/ui/section";
+import { ProjectRow } from "@/components/work/project-row";
 import { projects } from "@/lib/projects";
-
-/** The closing card of the stack: an invitation rather than a project. */
-export function NextCard() {
-  return (
-    <article
-      data-band="sun"
-      className="band flex min-h-[26rem] flex-col justify-between gap-12 overflow-hidden rounded-[2rem] p-7 sm:p-10 lg:p-14"
-    >
-      <p className="eyebrow">Next up</p>
-      <h3 className="display-lg max-w-[14ch]">Your project could be next.</h3>
-      <div>
-        <p className="lead muted mb-8">
-          Tell me what you&rsquo;re building and who it&rsquo;s for.
-        </p>
-        <ActionLink href="/contact" variant="solid">
-          Start a project
-        </ActionLink>
-      </div>
-    </article>
-  );
-}
 
 export function SelectedWork() {
   return (
-    <Band tone="paper" id="work" aria-labelledby="work-title">
-      <div className="wrap py-24 sm:py-32">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+    <Section tone="white" aria-labelledby="work-title" className="section-y">
+      <div className="wrap">
+        <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <SectionLabel index="01">Selected work</SectionLabel>
-            <Reveal as="h2" id="work-title" className="display-lg mt-8 max-w-[12ch]">
-              Things I&rsquo;ve <Hl c="coral">built.</Hl>
-            </Reveal>
+            <p className="eyebrow">Selected work</p>
+            <h2 id="work-title" className="title-lg mt-4 max-w-xl">
+              Websites designed and built end to end
+            </h2>
           </div>
-          <ActionLink href="/work" variant="ghost">
-            All work
-          </ActionLink>
-        </div>
+          <Link
+            href="/work"
+            className="text-[0.95rem] font-bold text-blue underline-offset-4 hover:underline"
+          >
+            All work &rarr;
+          </Link>
+        </Reveal>
 
-        <StackList total={projects.length + 1} className="mt-14 sm:mt-20">
+        <div className="mt-14 flex flex-col gap-20 sm:gap-24">
           {projects.map((project, i) => (
-            <StackCard key={project.slug} index={i}>
-              <ProjectCard project={project} />
-            </StackCard>
+            <ProjectRow key={project.slug} project={project} flip={i % 2 === 1} />
           ))}
-          <StackCard index={projects.length}>
-            <NextCard />
-          </StackCard>
-        </StackList>
+        </div>
       </div>
-    </Band>
+    </Section>
   );
 }

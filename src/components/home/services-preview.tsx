@@ -1,69 +1,43 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
-import { Band } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section } from "@/components/ui/section";
 import { services } from "@/lib/services";
 
-/**
- * Expanding service panels (the Framer "Expand Cards" pattern).
- * Wide screens: the hovered or focused panel grows and reveals what's
- * included. Smaller screens: a plain stack with everything visible.
- * It is pure CSS, and each panel is a real link, so keyboard focus
- * expands it too.
- */
 export function ServicesPreview() {
   return (
-    <Band tone="ink" id="services" aria-labelledby="services-title">
-      <div className="wrap py-24 sm:py-32">
-        <SectionLabel index="02">Services</SectionLabel>
-        <Reveal as="h2" id="services-title" className="display-lg mt-8 max-w-[13ch]">
-          Three ways to <Hl c="sun">work together.</Hl>
+    <Section tone="mist" aria-labelledby="services-title" className="section-y">
+      <div className="wrap">
+        <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="eyebrow">Services</p>
+            <h2 id="services-title" className="title-lg mt-4 max-w-xl">
+              What I can build for you
+            </h2>
+          </div>
+          <Link
+            href="/services"
+            className="text-[0.95rem] font-bold text-blue underline-offset-4 hover:underline"
+          >
+            See all services &rarr;
+          </Link>
         </Reveal>
 
-        <ul className="mt-14 flex flex-col gap-4 sm:mt-20 lg:h-[30rem] lg:flex-row">
-          {services.map((service) => (
-            <li
-              key={service.slug}
-              className="group/panel flex-1 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:focus-within:grow-[2.2] lg:hover:grow-[2.2]"
-            >
+        <ul className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
+          {services.map((service, i) => (
+            <Reveal as="li" key={service.slug} delay={i * 0.08} className="border-t-2 border-navy pt-6">
+              <p className="font-mono text-xs font-medium text-blue">{service.index}</p>
+              <h3 className="title-md mt-4">{service.short}</h3>
+              <p className="prose-copy mt-3">{service.summary}</p>
               <Link
                 href={`/services#${service.slug}`}
-                data-band={service.tone}
-                data-cursor="Open"
-                className="band group/link flex h-full min-h-72 flex-col justify-between gap-10 overflow-hidden rounded-[1.75rem] p-7 sm:p-9"
+                className="mt-6 inline-block text-[0.95rem] font-bold text-blue underline-offset-4 hover:underline"
               >
-                <div className="lg:min-w-[19rem]">
-                  <p className="eyebrow">{service.index}</p>
-                  <h3 className="display-md mt-6">{service.short}</h3>
-                  <p className="muted mt-4 max-w-[26rem] text-base leading-relaxed">
-                    {service.summary}
-                  </p>
-                </div>
-
-                <div className="flex items-end justify-between gap-6 lg:min-w-[19rem]">
-                  <ul className="flex flex-col gap-1.5 text-sm font-medium transition-opacity duration-500 lg:opacity-0 lg:group-focus-within/panel:opacity-100 lg:group-hover/panel:opacity-100">
-                    {service.includes.slice(0, 3).map((item) => (
-                      <li key={item} className="flex gap-2.5">
-                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-ink" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <span
-                    aria-hidden="true"
-                    className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 group-hover/link:-rotate-45"
-                  >
-                    <svg viewBox="0 0 16 16" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M2.5 8h10.5M9 4l4 4-4 4" />
-                    </svg>
-                  </span>
-                </div>
+                Learn more<span className="sr-only">: {service.short}</span> &rarr;
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>
-    </Band>
+    </Section>
   );
 }

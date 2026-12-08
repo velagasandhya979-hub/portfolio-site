@@ -1,13 +1,18 @@
 type LogoProps = {
   className?: string;
   title?: string;
+  /** "navy" tile for light backgrounds, "white" tile for the navy footer. */
+  variant?: "navy" | "white";
 };
 
 /**
- * Provisional identity mark: a sun-yellow disc with a bold "V" and a coral dot.
- * Replace the artwork here when the final logo vector lands.
+ * Provisional identity mark: a rounded tile with a bold "V" and an amber dot.
+ * Palette colours only. Replace the artwork here when the final logo lands.
  */
-export function Logo({ className, title }: LogoProps) {
+export function Logo({ className, title, variant = "navy" }: LogoProps) {
+  const tile = variant === "navy" ? "#0B1B34" : "#FFFFFF";
+  const mark = variant === "navy" ? "#FFFFFF" : "#0B1B34";
+
   return (
     <svg
       viewBox="0 0 48 48"
@@ -17,15 +22,15 @@ export function Logo({ className, title }: LogoProps) {
       className={className}
       fill="none"
     >
-      <circle cx="24" cy="24" r="24" fill="#FFC83D" />
+      <rect width="48" height="48" rx="11" fill={tile} />
       <path
-        d="M12.5 15.5 24 34l11.5-18.5"
-        stroke="#0E1230"
-        strokeWidth="5.2"
+        d="M12 16 22.5 33 33 16"
+        stroke={mark}
+        strokeWidth="5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="37" cy="11.5" r="4.6" fill="#FF5B3F" />
+      <circle cx="38.5" cy="9.5" r="3.8" fill="#FFB020" />
     </svg>
   );
 }

@@ -4,10 +4,11 @@ Personal portfolio for **V.ABHIRAM**, Creative Technologist.
 
 Built with **Next.js 16 (App Router, Cache Components)**, **TypeScript**,
 **Tailwind CSS v4** and **Motion** (the Framer Motion library).
-Design direction: a deliberately small, professional palette (indigo + coral +
-navy on warm paper, with soft tints), big type, colour-blocked sections, and
-Framer-style interactions (ticker, scroll card stack, expanding panels, tabs,
-accordion, custom cursor, text roll).
+Design direction: a conventional, professional agency layout (sticky top bar,
+hero with a product-style mockup, services, work, process, FAQ, closing call to
+action) in **one palette of seven solid colours**: no gradients, no
+transparency, no shadows. Layout patterns were taken from Wise, Notion, Linear,
+Framer, Ueno, Basecamp and Brittany Chiang's portfolio.
 
 ## Getting started
 
@@ -53,23 +54,23 @@ is true for you.
 src/
 ├── app/
 │   ├── layout.tsx                 # fonts, metadata, JSON-LD, nav + footer shell
-│   ├── template.tsx               # page-enter fade/rise on every navigation
+│   ├── template.tsx               # short fade on every navigation
 │   ├── page.tsx                   # home
 │   ├── about | services | experiments | contact /page.tsx
-│   ├── work/page.tsx              # project index
+│   ├── work/page.tsx              # project list
 │   ├── work/[slug]/page.tsx       # case-study template (prerendered per project)
 │   ├── not-found.tsx · error.tsx · global-error.tsx
 │   ├── robots.ts · sitemap.ts · opengraph-image.tsx · icon.svg
-│   └── globals.css                # tokens, band themes, type scale, keyframes
+│   └── globals.css                # the palette, band themes, type scale
 ├── proxy.ts                       # real HTTP 404 for unknown /work/<slug>
 ├── components/
 │   ├── site-nav.tsx · site-footer.tsx · logo.tsx
-│   ├── home/                      # hero, intro, selected work, services, capabilities, CTA, FAQ
-│   ├── work/                      # project card, index, visual, scroll card stack
-│   ├── services/                  # switching tabs, process carousel
-│   ├── experiments/               # magnetic, tilt, spotlight, drag-to-reorder
-│   ├── motion/                    # provider, reveal, scroll-words, parallax, progress, cursor
-│   └── ui/                        # band, ticker, text-roll, sticker, accordion, buttons, headers
+│   ├── home/                      # hero, services, selected work, process, FAQ, CTA, capabilities
+│   ├── work/                      # project row, project visual (placeholder art)
+│   ├── experiments/               # magnetic, tilt, hover reveal, drag-to-reorder
+│   ├── motion/                    # provider, reveal
+│   └── ui/                        # section, button-link, page-header, accordion,
+│                                  # browser-frame, site-mockup, text-roll
 └── lib/
     ├── site.ts                    # identity, navigation, CONTACT DETAILS
     ├── site-url.ts                # canonical origin (server-only)
@@ -79,81 +80,71 @@ src/
 
 ## Colour system
 
-A small palette, built the way professional brand systems are: roughly **60%
-neutral, 30% brand colour, 10% accent**. Defined in `src/app/globals.css`
-under `@theme`:
+Exactly **seven solid colours**, defined once in `src/app/globals.css` under
+`@theme`. Tailwind's default colours are switched off (`--color-*: initial`),
+so these are the only colours any utility class can produce.
 
-| Role      | Token         | Value     | Text on it | Contrast |
-| --------- | ------------- | --------- | ---------- | -------- |
-| Neutral   | paper         | `#FAF8F3` | ink        | 17.2 : 1 |
-| Neutral   | ink (navy)    | `#0E1230` | paper      | 17.2 : 1 |
-| Brand     | indigo        | `#4B3FEF` | paper      | 6.1 : 1  |
-| Accent    | coral         | `#FF5B3F` | ink        | 5.9 : 1  |
-| Highlight | sun           | `#FFC83D` | ink        | 11.8 : 1 |
-| Tint      | lilac         | `#E5E2FF` | ink        | 14.5 : 1 |
-| Tint      | peach         | `#FFE3D6` | ink        | 15.0 : 1 |
+| Token   | Value     | Role                                      |
+| ------- | --------- | ----------------------------------------- |
+| navy    | `#0B1B34` | Text, dark sections, footer               |
+| blue    | `#1F4FDB` | Brand: buttons, links, small accents      |
+| white   | `#FFFFFF` | Page background                           |
+| mist    | `#EEF2F8` | Alternate section background, mockups     |
+| slate   | `#526078` | Secondary text                            |
+| line    | `#D2D9E5` | Hairline borders (never text)             |
+| amber   | `#FFB020` | Highlight on navy (and the logo dot)      |
 
-`indigo-light` (`#A39DFF`) is used for shapes and text on the dark navy band.
+Measured contrast (WCAG): navy on white 17.2, slate on white 6.4, slate on mist
+5.7, blue on white 6.6, blue on mist 5.8, white on blue 6.6, white on navy 17.2,
+amber on navy 9.4, mist on navy 15.3, mist on blue 5.8.
 
-Rules that keep it looking professional:
+Rules:
 
-- **Bands.** A section sets `data-band="indigo"` (or `paper`, `ink`, `coral`,
-  `sun`, `lilac`, `peach`). That defines `--bg --fg --muted --rule --ring`, and
-  the `.band`, `.muted`, `.rule` utilities and the focus outline all read those
-  variables, so text and focus colours are always correct for the band they sit
-  on. Never hard-code a text colour per component.
-- **Coral is a fill colour.** It is only 2.9 : 1 on paper, so use it as a
-  background (with ink text), never as small text on paper.
-- **Each page has an identity colour** (About indigo, Work coral, Services sun,
-  Experiments lilac, Contact peach); every closing call to action is coral.
-- **Contrast was measured**, not guessed: a Playwright audit of every rendered
-  text node on every page (desktop and mobile) found no real AA failures.
-- **Swapping the palette** only means editing the `@theme` tokens and the
-  `[data-band]` blocks in `globals.css`, plus the hex values in the logo, icon,
-  share image and project art (`src/components/work/project-visual.tsx`).
-- References used: Stripe (navy + indigo), Airbnb (coral-red accent), and 2026
-  web-design guidance that favours warm off-white bases, one deep brand colour
-  and one hot accent. The values are an original composition, not a copy of any
-  brand.
+- **No gradients, no transparency, no shadows, no filters.** Hover states swap
+  one palette colour for another. Depth comes from flat offset blocks and
+  1px lines.
+- **Bands.** A section sets `data-band="white" | "mist" | "navy" | "blue"`
+  (use the `Section` component). Each band defines its text, muted, rule,
+  accent, focus-ring and button colours as CSS variables, so the right pairing
+  is chosen per background, never per component.
+- **Pairings to avoid:** white text on amber (1.8:1), slate or blue text on
+  navy (2.6-2.7:1). Amber is a fill, or text on navy only.
+- **Verified in the rendered site:** a browser audit collected every computed
+  colour, gradient, shadow and filter on every page at desktop and mobile
+  widths: all seven colours appear and nothing else does. A second audit of
+  640 text nodes found none below WCAG AA.
+- **Changing the palette** means editing the `@theme` tokens and the
+  `[data-band]` blocks in `globals.css`, plus the hex values in `logo.tsx`,
+  `icon.svg`, `opengraph-image.tsx`, `global-error.tsx` and
+  `work/project-visual.tsx`.
 
-Typography: **Bricolage Grotesque** (display), **Instrument Sans** (body),
-**DM Mono** (labels). Helpers: `display-xl/lg/md`, `lead`, `prose-copy`,
-`eyebrow`, `wrap` (page gutter), `.hl` (highlighted headline words).
+Typography: **Manrope** for headings and body (weight and size create the
+hierarchy), **DM Mono** for small labels. Helpers: `title-xl/lg/md`, `lead`,
+`prose-copy`, `eyebrow`, `wrap` (page column), `section-y` (vertical rhythm).
 
-## Framer-style components
+## Layout patterns
 
-Original implementations of popular Framer component patterns (the marketplace
-items are paid third-party products, so no code was copied):
-
-| Pattern                | Where                                      | Built with        |
-| ---------------------- | ------------------------------------------ | ----------------- |
-| Ticker / marquee       | `ui/ticker.tsx`                            | CSS               |
-| Text roll on hover     | `ui/text-roll.tsx`                         | CSS               |
-| Stickers               | `ui/sticker.tsx`                           | SVG + CSS         |
-| Expanding cards        | `home/services-preview.tsx`                | CSS               |
-| Scroll card stack      | `work/stack.tsx`                           | Motion            |
-| Scroll-lit text        | `motion/scroll-words.tsx`                  | Motion            |
-| Parallax · progress    | `motion/parallax.tsx`, `scroll-progress.tsx` | Motion          |
-| Custom cursor          | `motion/cursor.tsx`                        | Motion            |
-| Floating pill nav      | `site-nav.tsx`                             | React + Motion    |
-| Switching tabs         | `services/service-tabs.tsx`                | React (URL hash)  |
-| Accordion / FAQ        | `ui/accordion.tsx`                         | React + CSS       |
-| Snap carousel          | `services/process-carousel.tsx`            | CSS scroll-snap   |
-| Magnetic · tilt · mask | `experiments/*`                            | Motion            |
-| Drag-to-reorder        | `experiments/reorder-list.tsx`             | Motion            |
+| Pattern                         | Where                                  |
+| ------------------------------- | -------------------------------------- |
+| Sticky top bar + one CTA button | `site-nav.tsx`                         |
+| Hero + mockup (labelled as illustrative) | `home/hero.tsx`, `ui/site-mockup.tsx` |
+| Ruled columns, not boxed cards  | `home/services-preview.tsx`, `process.tsx` |
+| Project rows, alternating sides | `work/project-row.tsx`                 |
+| Browser-window frame for visuals | `ui/browser-frame.tsx`                |
+| Two-column FAQ + accordion      | `home/faq.tsx`, `ui/accordion.tsx`     |
+| Closing CTA band                | `home/contact-cta.tsx`                 |
 
 ## Motion
 
-- **Hero and page headers** use CSS keyframes (`.rise`, `.rise-line`), so the
-  largest text paints immediately and never waits on JavaScript.
-- **Scroll reveals, scroll-lit text, parallax, the card stack, the cursor, the
-  menu and the Experiments page** use Motion. `LazyMotion` keeps the initial
-  bundle small.
-- `prefers-reduced-motion` is respected: the ticker stops, stickers stop
-  moving, the cursor is hidden, and scroll-linked effects show their final,
-  readable state (handled in CSS, so there is no hydration mismatch).
-- Without JavaScript, a `<noscript>` rule forces all animated content visible,
-  and the Services page shows its first tab.
+Deliberately restrained.
+
+- **Hero and page headers** use a short CSS fade-and-rise, so the largest text
+  paints immediately and never waits on JavaScript.
+- **Scroll reveals** (a 16px fade-up, once), the mobile menu and the
+  Experiments page use Motion. `LazyMotion` keeps the initial bundle small.
+- `prefers-reduced-motion` is respected: transitions and animations collapse
+  and the pointer-driven experiments stop moving (handled in CSS).
+- Without JavaScript, a `<noscript>` rule forces all animated content visible.
 - The mobile menu is a real modal dialog: focus moves into it and wraps, the
   page behind is `inert`, Escape closes it and returns focus.
 
@@ -181,6 +172,8 @@ items are paid third-party products, so no code was copied):
 
 - `src/components/logo.tsx` and `src/app/icon.svg`: provisional mark, not a
   final logo.
+- The hero mockup (`src/components/ui/site-mockup.tsx`) is generic artwork
+  labelled "Illustrative layout, not a client project".
 - Project preview artwork (`src/components/work/project-visual.tsx`): abstract
   placeholders. Replace with real screenshots via `image` in
   `src/lib/projects.ts`.

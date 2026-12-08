@@ -2,12 +2,10 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ParallaxLayer } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
-import { ActionLink } from "@/components/ui/action-link";
-import { Band } from "@/components/ui/band";
-import { SectionLabel } from "@/components/ui/section-label";
-import { Sticker } from "@/components/ui/sticker";
+import { BrowserFrame } from "@/components/ui/browser-frame";
+import { ButtonLink } from "@/components/ui/button-link";
+import { Section } from "@/components/ui/section";
 import { isPlaceholder, ProjectVisual } from "@/components/work/project-visual";
 import { getNextProject, getProject, projects } from "@/lib/projects";
 
@@ -33,6 +31,8 @@ export async function generateMetadata({
   };
 }
 
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const project = getProject(slug);
@@ -52,86 +52,81 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <main id="main" className="flex-1">
-      <Band tone={project.tone} className="overflow-hidden">
-        <header className="wrap relative pb-16 pt-36 sm:pb-24 sm:pt-44">
+      <Section tone="mist" className="border-b rule">
+        <header className="wrap pb-14 pt-14 sm:pb-20 sm:pt-20">
           <p className="eyebrow rise flex items-center gap-3">
-            <Link href="/work" className="link-line">
+            <Link href="/work" className="underline-offset-4 hover:underline">
               Work
             </Link>
             <span aria-hidden="true">/</span>
             <span>{project.index}</span>
           </p>
 
-          <h1 className="display-xl rise mt-8" style={{ "--d": "100ms" } as CSSProperties}>
+          <h1 className="title-xl rise mt-5" style={delay(80)}>
             {project.name}
           </h1>
-          <p className="lead muted rise mt-8" style={{ "--d": "220ms" } as CSSProperties}>
+          <p className="lead rise mt-6" style={delay(160)}>
             {project.line}
           </p>
 
           <dl
-            className="rise mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t pt-8 rule sm:grid-cols-4"
-            style={{ "--d": "340ms" } as CSSProperties}
+            className="rise mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t rule pt-8 sm:grid-cols-4"
+            style={delay(240)}
           >
             {meta.map((item) => (
               <div key={item.label}>
                 <dt className="eyebrow">{item.label}</dt>
-                <dd className="mt-3 text-base font-semibold">{item.value}</dd>
+                <dd className="mt-2 text-base font-bold">{item.value}</dd>
               </div>
             ))}
           </dl>
-
-          <Sticker
-            shape="burst"
-            className="spin-slow pop pointer-events-none absolute right-[5%] top-28 hidden size-32 text-ink md:block xl:size-48"
-          />
         </header>
-      </Band>
+      </Section>
 
-      <Band tone="paper">
-        <section className="wrap pt-16 sm:pt-24">
-          <Reveal variant="mask">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-paper-deep">
-              <ParallaxLayer className="h-full w-full" distance={4} scale={1.08}>
+      <Section tone="white" className="pt-14 sm:pt-20">
+        <div className="wrap">
+          <Reveal>
+            <div className="relative">
+              <BrowserFrame>
                 <ProjectVisual project={project} priority />
-              </ParallaxLayer>
+              </BrowserFrame>
               {isPlaceholder(project) ? (
-                <span className="absolute right-5 top-5 rounded-full bg-ink px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-paper">
-                  Preview placeholder
+                <span className="absolute bottom-3 right-3 rounded bg-navy px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-[0.1em] text-white">
+                  Concept placeholder
                 </span>
               ) : null}
             </div>
           </Reveal>
-        </section>
+        </div>
 
-        <section className="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-12">
+        <div className="wrap grid gap-8 section-y lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionLabel index="01">Overview</SectionLabel>
+            <p className="eyebrow">Overview</p>
           </div>
-          <div className="flex flex-col gap-6 lg:col-span-8">
+          <div className="flex flex-col gap-5 lg:col-span-8">
             {project.overview?.map((paragraph, i) => (
               <Reveal
                 key={i}
                 as="p"
                 delay={i * 0.08}
-                className="font-display text-[clamp(1.6rem,3.2vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.03em]"
+                className="text-[clamp(1.25rem,1.1rem+0.7vw,1.625rem)] font-semibold leading-[1.45] tracking-tight"
               >
                 {paragraph}
               </Reveal>
             ))}
           </div>
-        </section>
-      </Band>
+        </div>
+      </Section>
 
       {hasDetail ? (
-        <Band tone="lilac">
-          <div className="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-12">
+        <Section tone="mist" className="section-y">
+          <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
             {project.features?.length ? (
               <div className="lg:col-span-6">
-                <SectionLabel index="02">What was built</SectionLabel>
-                <ul className="mt-10 border-t rule">
+                <p className="eyebrow">What was built</p>
+                <ul className="mt-6 border-t rule">
                   {project.features.map((feature) => (
-                    <Reveal as="li" key={feature} className="border-b py-4 text-lg font-medium rule">
+                    <Reveal as="li" key={feature} className="border-b py-4 text-base font-medium rule">
                       {feature}
                     </Reveal>
                   ))}
@@ -140,12 +135,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             ) : null}
             {project.stack?.length ? (
               <div className="lg:col-span-5 lg:col-start-8">
-                <SectionLabel index="03">Technology</SectionLabel>
-                <ul className="mt-10 flex flex-wrap gap-2.5">
+                <p className="eyebrow">Technology</p>
+                <ul className="mt-6 flex flex-wrap gap-2.5">
                   {project.stack.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-full border-2 border-[var(--fg)] px-4 py-2 text-sm font-semibold"
+                      className="rounded-md border border-line bg-white px-3.5 py-2 text-sm font-semibold"
                     >
                       {tech}
                     </li>
@@ -154,53 +149,52 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </div>
             ) : null}
           </div>
-        </Band>
+        </Section>
       ) : (
-        <Band tone="paper">
-          <div className="wrap pb-20">
-            <p className="muted max-w-xl border-l-4 pl-6 text-base leading-relaxed [border-color:var(--fg)]">
+        <Section tone="mist" className="py-10">
+          <div className="wrap">
+            <p className="muted max-w-xl border-l-2 border-blue pl-5 text-base leading-relaxed">
               The full case study — screenshots, features and technology — is
               being prepared and will be added here.
             </p>
           </div>
-        </Band>
+        </Section>
       )}
 
       {project.liveUrl?.startsWith("https://") ? (
-        <Band tone="paper">
-          <div className="wrap pb-20">
-            <ActionLink href={project.liveUrl} variant="solid">
+        <Section tone="white" className="py-10">
+          <div className="wrap">
+            <ButtonLink href={project.liveUrl} arrow>
               Visit the live site
-            </ActionLink>
+            </ButtonLink>
           </div>
-        </Band>
+        </Section>
       ) : null}
 
       <nav aria-label="Next project">
-        <Band tone={next.tone}>
+        <Section tone="mist" className="border-t rule">
           <Link
             href={`/work/${next.slug}`}
-            data-cursor="Next"
-            className="group wrap flex flex-col gap-4 py-24 sm:py-32"
+            className="group wrap flex items-center justify-between gap-6 py-14 sm:py-20"
           >
-            <span className="eyebrow">Next project</span>
-            <span className="display-lg flex items-center justify-between gap-6">
-              {next.name}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 16 16"
-                className="size-10 shrink-0 transition-transform duration-500 group-hover:-rotate-45 sm:size-16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M2.5 8h10.5M9 4l4 4-4 4" />
-              </svg>
+            <span>
+              <span className="eyebrow block">Next project</span>
+              <span className="title-lg mt-3 block">{next.name}</span>
             </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className="size-8 shrink-0 transition-transform duration-200 group-hover:translate-x-1 sm:size-10"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M2.5 8h10.5M9 4l4 4-4 4" />
+            </svg>
           </Link>
-        </Band>
+        </Section>
       </nav>
     </main>
   );

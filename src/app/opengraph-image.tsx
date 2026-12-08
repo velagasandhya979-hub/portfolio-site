@@ -16,47 +16,39 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#4B3FEF",
-          color: "#FAF8F3",
-          position: "relative",
+          background: "#0B1B34",
+          color: "#FFFFFF",
+          padding: "64px 72px",
         }}
       >
-        <div style={{ position: "absolute", right: 72, top: 60, width: 200, height: 200, borderRadius: 200, background: "#FF5B3F" }} />
-        <div style={{ position: "absolute", right: 250, top: 190, width: 110, height: 110, borderRadius: 110, background: "#FFC83D" }} />
-        <div style={{ position: "absolute", right: 130, top: 300, width: 150, height: 46, borderRadius: 46, background: "#E5E2FF" }} />
-
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, padding: "64px 72px 56px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, fontWeight: 800, letterSpacing: 4 }}>
-            <div style={{ width: 22, height: 22, borderRadius: 22, background: "#FFC83D" }} />
-            {site.name}
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 30, fontWeight: 800, letterSpacing: 3 }}>
+          <div style={{ display: "flex", width: 48, height: 48, borderRadius: 11, background: "#FFFFFF", alignItems: "center", justifyContent: "center", fontSize: 30, color: "#0B1B34" }}>
+            V
           </div>
+          {site.name}
+        </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-            <div style={{ fontSize: 100, fontWeight: 800, lineHeight: 0.98, letterSpacing: -4, maxWidth: 940 }}>
-              {site.headline}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignSelf: "flex-start",
-                fontSize: 30,
-                fontWeight: 700,
-                color: "#0E1230",
-                background: "#FFC83D",
-                padding: "10px 26px",
-                borderRadius: 999,
-              }}
-            >
-              {site.role}
-            </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+          <div style={{ fontSize: 88, fontWeight: 800, lineHeight: 1.04, letterSpacing: -3, maxWidth: 960 }}>
+            {site.headline}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              alignSelf: "flex-start",
+              fontSize: 28,
+              fontWeight: 700,
+              color: "#0B1B34",
+              background: "#FFB020",
+              padding: "10px 24px",
+              borderRadius: 8,
+            }}
+          >
+            {site.role}
           </div>
         </div>
 
-        <div style={{ display: "flex", height: 22 }}>
-          <div style={{ flex: 1, background: "#0E1230" }} />
-          <div style={{ flex: 1, background: "#FF5B3F" }} />
-          <div style={{ flex: 1, background: "#FFC83D" }} />
-        </div>
+        <div style={{ display: "flex", height: 8, background: "#1F4FDB" }} />
       </div>
     ),
     size,

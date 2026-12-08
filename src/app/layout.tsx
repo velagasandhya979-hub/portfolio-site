@@ -1,26 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Mono, Instrument_Sans } from "next/font/google";
+import { DM_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { Cursor } from "@/components/motion/cursor";
 import { MotionProvider } from "@/components/motion/providers";
-import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 
-// Display: Bricolage Grotesque (heavy, characterful). Body: Instrument Sans.
-// Labels: DM Mono. All self-hosted by next/font at build time.
-const display = Bricolage_Grotesque({
+// One text family (Manrope) for headings and body, DM Mono for small labels.
+// Both are self-hosted by next/font at build time.
+const sans = Manrope({
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-const sans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -58,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF8F3",
+  themeColor: "#FFFFFF",
   colorScheme: "light",
 };
 
@@ -75,10 +66,7 @@ const structuredData = JSON.stringify({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable} h-full`}
-    >
+    <html lang="en" className={`${sans.variable} ${mono.variable} h-full`}>
       <head>
         {/* If scripts never run, don't leave animated content hidden. */}
         <noscript>
@@ -89,14 +77,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: structuredData }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-paper text-ink">
+      <body className="flex min-h-full flex-col bg-white text-navy">
         <MotionProvider>
-          <ScrollProgress />
-          <Cursor />
           <a
             id="skip-link"
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-paper"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
           >
             Skip to content
           </a>

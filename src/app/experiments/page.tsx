@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Magnetic } from "@/components/experiments/magnetic-button";
 import { ReorderList } from "@/components/experiments/reorder-list";
 import { Spotlight } from "@/components/experiments/spotlight";
 import { TiltPanel } from "@/components/experiments/tilt-panel";
 import { Reveal } from "@/components/motion/reveal";
-import { ActionLink } from "@/components/ui/action-link";
-import { Band, type Tone } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
+import { ButtonLink } from "@/components/ui/button-link";
 import { PageHeader } from "@/components/ui/page-header";
-import { SectionLabel } from "@/components/ui/section-label";
+import { Section, type Tone } from "@/components/ui/section";
 import { TextRoll } from "@/components/ui/text-roll";
-import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "Experiments",
@@ -36,18 +34,22 @@ function Lab({
   children: ReactNode;
 }) {
   return (
-    <Band tone={tone} aria-labelledby={`lab-${index}`}>
-      <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <SectionLabel index={index}>{category}</SectionLabel>
-          <Reveal as="h2" id={`lab-${index}`} className="display-md mt-8">
+    <Section tone={tone} aria-labelledby={`lab-${index}`} className="section-y">
+      <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-4">
+          <p className="eyebrow">
+            {index} &middot; {category}
+          </p>
+          <h2 id={`lab-${index}`} className="title-lg mt-4">
             {title}
-          </Reveal>
-          <p className="prose-copy mt-5">{note}</p>
-        </div>
-        <div className="lg:col-span-8">{children}</div>
+          </h2>
+          <p className="prose-copy mt-4">{note}</p>
+        </Reveal>
+        <Reveal delay={0.08} className="lg:col-span-8">
+          {children}
+        </Reveal>
       </div>
-    </Band>
+    </Section>
   );
 }
 
@@ -56,33 +58,28 @@ export default function ExperimentsPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="Experiments"
-        tone="lilac"
-        title={
-          <>
-            The <Hl c="indigo">lab.</Hl>
-          </>
-        }
+        title="Interface experiments."
         intro="Small interface ideas, built and kept honest: every one works with a keyboard, respects reduced motion, and never hides content behind an effect."
       />
 
       <Lab
-        tone="paper"
+        tone="white"
         index="01"
         category="Buttons"
         title="Magnetic button"
         note="The button drifts toward your mouse and springs back. Keyboard and touch use it as a normal link."
       >
-        <div className="flex min-h-64 items-center justify-center rounded-[2rem] bg-paper-deep">
+        <div className="flex min-h-56 items-center justify-center rounded-xl border border-line bg-mist">
           <Magnetic>
-            <ActionLink href="/contact" variant="accent">
-              Let&rsquo;s talk
-            </ActionLink>
+            <ButtonLink href="/contact" arrow>
+              Start a project
+            </ButtonLink>
           </Magnetic>
         </div>
       </Lab>
 
       <Lab
-        tone="sun"
+        tone="mist"
         index="02"
         category="Text"
         title="Rolling labels"
@@ -93,10 +90,10 @@ export default function ExperimentsPage() {
             <li key={label} className="border-b rule">
               <Link
                 href="/contact"
-                className="roll-host flex items-center justify-between py-6 font-display text-[clamp(2rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.04em]"
+                className="roll-host flex items-center justify-between py-5 text-[clamp(1.5rem,3.5vw,2.5rem)] font-extrabold leading-none tracking-tight transition-colors duration-200 hover:text-blue"
               >
                 <TextRoll>{label}</TextRoll>
-                <span aria-hidden="true" className="text-3xl">&rarr;</span>
+                <span aria-hidden="true" className="text-2xl">&rarr;</span>
               </Link>
             </li>
           ))}
@@ -104,17 +101,17 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="peach"
+        tone="white"
         index="03"
         category="Cards"
         title="Tilt card"
-        note="A card that leans toward the pointer, with a highlight that follows it."
+        note="A card that leans toward the pointer, with a marker that slides the other way."
       >
         <TiltPanel />
       </Lab>
 
       <Lab
-        tone="indigo"
+        tone="mist"
         index="04"
         category="Effects"
         title="Hover mask reveal"
@@ -124,7 +121,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="lilac"
+        tone="white"
         index="05"
         category="Interactive"
         title="Drag to reorder"

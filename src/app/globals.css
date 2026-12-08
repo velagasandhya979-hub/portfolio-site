@@ -1,44 +1,46 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens — indigo + coral on warm paper, with soft tints.
+   Design tokens: ONE palette of seven solid colours. No gradients, no
+   transparent tints, no coloured shadows.
 
-   A deliberately small palette, built the way professional brand systems are
-   (about 60% neutral, 30% brand, 10% accent):
+     navy    #0B1B34  text, dark sections, footer
+     blue    #1F4FDB  brand colour: buttons, links, small accents
+     white   #FFFFFF  page background
+     mist    #EEF2F8  alternate section background, mockups
+     slate   #526078  secondary text
+     line    #D2D9E5  hairline borders (never text)
+     amber   #FFB020  highlight, used on navy only (and the logo dot)
 
-     neutrals   paper (warm off-white) and ink (deep navy)
-     brand      indigo   — the confident, trustworthy colour
-     accent     coral    — buttons, highlights and the closing call to action
-     highlight  sun      — small touches only (pills, stars, focus on dark)
-     tints      lilac (of indigo) and peach (of coral) — soft section fills
+   Tailwind's default colours are switched off below (`--color-*: initial`),
+   so these seven are the only colours the utilities can produce. Anything
+   else fails to compile into a colour, which keeps the palette honest.
 
-   Every section is a "band" that sets its own --bg / --fg / --muted / --rule
-   / --ring, so text and focus colours are always chosen for the band they sit
-   on (paper text on indigo, ink text on everything else), never hard-coded
-   per component. Contrast was measured for each pairing (all >= 4.5:1).
-   Coral is a FILL colour: it is only 2.9:1 on paper, so never use it for
-   small text on paper.
+   Every section is a "band" that sets its own text, muted, rule, accent,
+   focus and button colours, so the right pairing is chosen per background
+   instead of per component. Measured contrast (WCAG):
+     navy on white 17.2 · navy on mist 15.3 · slate on white 6.4 · slate on mist 5.7
+     blue on white 6.6 · blue on mist 5.8 · white on blue 6.6 · white on navy 17.2
+     amber on navy 9.4 · navy on amber 9.4 · mist on navy 15.3 · mist on blue 5.8
+   Rules that follow from it: never white on amber, never slate or blue text
+   on navy, amber only as a fill or text on navy.
    ------------------------------------------------------------------ */
 
 @theme inline {
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @theme {
-  --color-paper: #faf8f3;
-  --color-paper-deep: #f0ebe0;
-  --color-ink: #0e1230;
-  --color-ink-soft: #4b4f6b;
+  --color-*: initial;
 
-  --color-indigo: #4b3fef;
-  /* Lighter indigo for text and shapes on the dark (ink) band. */
-  --color-indigo-light: #a39dff;
-  --color-coral: #ff5b3f;
-  --color-sun: #ffc83d;
-  --color-lilac: #e5e2ff;
-  --color-peach: #ffe3d6;
+  --color-navy: #0b1b34;
+  --color-blue: #1f4fdb;
+  --color-white: #ffffff;
+  --color-mist: #eef2f8;
+  --color-slate: #526078;
+  --color-line: #d2d9e5;
+  --color-amber: #ffb020;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -47,54 +49,50 @@
    Bands (section colour themes)
    ------------------------------------------------------------------ */
 
-:root {
-  --bg: var(--color-paper);
-  --fg: var(--color-ink);
-  --muted: var(--color-ink-soft);
-  --rule: rgba(14, 18, 48, 0.18);
-  --ring: var(--color-indigo);
+:root,
+[data-band="white"],
+[data-band="mist"] {
+  --bg: var(--color-white);
+  --fg: var(--color-navy);
+  --muted: var(--color-slate);
+  --rule: var(--color-line);
+  --accent: var(--color-blue);
+  --ring: var(--color-blue);
+  --btn-bg: var(--color-blue);
+  --btn-fg: var(--color-white);
+  --btn-hover-bg: var(--color-navy);
+  --btn-hover-fg: var(--color-white);
 }
 
-[data-band="paper"] {
-  --bg: var(--color-paper);
-  --fg: var(--color-ink);
-  --muted: var(--color-ink-soft);
-  --rule: rgba(14, 18, 48, 0.18);
-  --ring: var(--color-indigo);
+[data-band="mist"] {
+  --bg: var(--color-mist);
 }
 
-[data-band="ink"] {
-  --bg: var(--color-ink);
-  --fg: var(--color-paper);
-  --muted: rgba(250, 248, 243, 0.78);
-  --rule: rgba(250, 248, 243, 0.22);
-  --ring: var(--color-sun);
+[data-band="navy"] {
+  --bg: var(--color-navy);
+  --fg: var(--color-white);
+  --muted: var(--color-mist);
+  --rule: var(--color-blue);
+  --accent: var(--color-amber);
+  --ring: var(--color-amber);
+  --btn-bg: var(--color-amber);
+  --btn-fg: var(--color-navy);
+  --btn-hover-bg: var(--color-white);
+  --btn-hover-fg: var(--color-navy);
 }
 
-/* Brand colour: light text. */
-[data-band="indigo"] {
-  --bg: var(--color-indigo);
-  --fg: var(--color-paper);
-  --muted: rgba(250, 248, 243, 0.9);
-  --rule: rgba(250, 248, 243, 0.34);
-  --ring: var(--color-sun);
+[data-band="blue"] {
+  --bg: var(--color-blue);
+  --fg: var(--color-white);
+  --muted: var(--color-mist);
+  --rule: var(--color-mist);
+  --accent: var(--color-white);
+  --ring: var(--color-white);
+  --btn-bg: var(--color-white);
+  --btn-fg: var(--color-navy);
+  --btn-hover-bg: var(--color-navy);
+  --btn-hover-fg: var(--color-white);
 }
-
-/* Accent, highlight and the two soft tints: dark text. */
-[data-band="coral"],
-[data-band="sun"],
-[data-band="lilac"],
-[data-band="peach"] {
-  --fg: var(--color-ink);
-  --muted: rgba(14, 18, 48, 0.9);
-  --rule: rgba(14, 18, 48, 0.28);
-  --ring: var(--color-ink);
-}
-
-[data-band="coral"] { --bg: var(--color-coral); }
-[data-band="sun"] { --bg: var(--color-sun); }
-[data-band="lilac"] { --bg: var(--color-lilac); }
-[data-band="peach"] { --bg: var(--color-peach); }
 
 /* ------------------------------------------------------------------
    Base
@@ -107,16 +105,15 @@
   }
 
   html {
-    background-color: var(--color-paper);
+    background-color: var(--color-white);
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-white);
+    color: var(--color-navy);
     font-family: var(--font-sans);
-    font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -124,12 +121,12 @@
   }
 
   ::selection {
-    background: var(--color-ink);
-    color: var(--color-sun);
+    background: var(--color-blue);
+    color: var(--color-white);
   }
 
   :focus-visible {
-    outline: 3px solid var(--ring, var(--color-ink));
+    outline: 3px solid var(--ring, var(--color-blue));
     outline-offset: 3px;
   }
 
@@ -152,12 +149,17 @@
    Layout + type helpers
    ------------------------------------------------------------------ */
 
-/* Page gutter: one consistent column for the whole site. */
+/* One page column for the whole site. */
 @utility wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: 76rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Consistent vertical rhythm between sections. */
+@utility section-y {
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
 /* A section that paints its own colour theme (see [data-band] above). */
@@ -174,108 +176,65 @@
   border-color: var(--rule);
 }
 
-/* Small mono label for metadata and section markers. */
+@utility accent {
+  color: var(--accent);
+}
+
+/* Small mono label above headings. */
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
 
-/* Display type: Bricolage Grotesque, heavy and tight. */
-@utility display-xl {
-  font-family: var(--font-display);
+/* Headings: one family (Manrope), weight and size do the work. */
+@utility title-xl {
   font-weight: 800;
-  font-size: clamp(2.5rem, 10vw, 10rem);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 
-@utility display-lg {
-  font-family: var(--font-display);
+@utility title-lg {
   font-weight: 800;
-  font-size: clamp(2.4rem, 7vw, 6.25rem);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-}
-
-@utility display-md {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
-  line-height: 1;
+  font-size: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+  line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
-@utility lead {
-  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
-  line-height: 1.45;
-  max-width: 40rem;
+@utility title-md {
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
-@utility prose-copy {
-  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
-  line-height: 1.65;
+@utility lead {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
   color: var(--muted);
   max-width: 38rem;
 }
 
-/* Highlighted word: a colour block behind a word in a headline. */
-.hl {
-  display: inline-block;
-  padding: 0.02em 0.2em 0.06em;
-  border-radius: 0.28em;
-  color: var(--color-ink);
-  line-height: 0.95;
+@utility prose-copy {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 38rem;
 }
-.hl[data-c="indigo"] { background: var(--color-indigo); color: var(--color-paper); }
-.hl[data-c="coral"] { background: var(--color-coral); }
-.hl[data-c="sun"] { background: var(--color-sun); }
-.hl[data-c="lilac"] { background: var(--color-lilac); }
-.hl[data-c="peach"] { background: var(--color-peach); }
-.hl[data-c="ink"] { background: var(--color-ink); color: var(--color-paper); }
 
 /* ------------------------------------------------------------------
-   Entrance choreography
+   Entrance
    Pure CSS so the first paint never waits on JavaScript, and content is
    visible even if scripts fail. Reduced-motion users get the final state
    immediately via the global rule above.
    ------------------------------------------------------------------ */
 
 @keyframes rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 1.25rem, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes rise-line {
-  from {
-    transform: translate3d(0, 112%, 0) rotate(2deg);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.4) rotate(-24deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes page-enter {
   from {
     opacity: 0;
     transform: translate3d(0, 0.75rem, 0);
@@ -287,81 +246,37 @@
 }
 
 @utility rise {
-  animation: rise 0.9s var(--ease-out-soft) both;
-  animation-delay: var(--d, 0ms);
-}
-
-@utility rise-line {
-  display: block;
-  animation: rise-line 1s var(--ease-out-soft) both;
-  animation-delay: var(--d, 0ms);
-}
-
-@utility pop {
-  animation: pop 0.9s var(--ease-out-soft) both;
+  animation: rise 0.7s var(--ease-out-soft) both;
   animation-delay: var(--d, 0ms);
 }
 
 @utility page-enter {
-  animation: page-enter 0.55s var(--ease-out-soft) both;
+  animation: rise 0.45s var(--ease-out-soft) both;
 }
 
 /* ------------------------------------------------------------------
-   Stickers: slow spin + gentle float
+   Accordion panel (height animates via grid rows: no JS measuring)
    ------------------------------------------------------------------ */
 
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s var(--ease-out-soft),
+    visibility 0s linear 0.35s;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
-  }
-  50% {
-    transform: translate3d(0, -0.9rem, 0) rotate(calc(var(--r, 0deg) + 6deg));
-  }
-}
-
-@utility spin-slow {
-  animation: spin-slow 28s linear infinite;
-}
-
-@utility float {
-  animation: float 7s ease-in-out infinite;
-  animation-delay: var(--d, 0s);
+.acc-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.35s var(--ease-out-soft),
+    visibility 0s linear 0s;
 }
 
 /* ------------------------------------------------------------------
-   Ticker (marquee)
-   ------------------------------------------------------------------ */
-
-@keyframes ticker {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker var(--ticker-speed, 38s) linear infinite;
-  will-change: transform;
-}
-
-.ticker[data-reverse="true"] .ticker-track {
-  animation-direction: reverse;
-}
-
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-/* ------------------------------------------------------------------
-   Text roll: label slides up and a copy rolls in from below on hover
+   Text roll (Experiments page only): label slides up, a copy rolls in
    ------------------------------------------------------------------ */
 
 .roll {
@@ -374,7 +289,7 @@
 
 .roll > span {
   display: block;
-  transition: transform 0.55s var(--ease-out-soft);
+  transition: transform 0.45s var(--ease-out-soft);
 }
 
 .roll > span:last-child {
@@ -394,99 +309,11 @@
 }
 
 /* ------------------------------------------------------------------
-   Accordion panel (height animates via grid rows: no JS measuring)
-   ------------------------------------------------------------------ */
-
-.acc-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows 0.5s var(--ease-out-soft),
-    visibility 0s linear 0.5s;
-}
-
-.acc-panel[data-open="true"] {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition:
-    grid-template-rows 0.5s var(--ease-out-soft),
-    visibility 0s linear 0s;
-}
-
-/* ------------------------------------------------------------------
-   Footer wordmark: letters lift on hover
-   ------------------------------------------------------------------ */
-
-.lift > span {
-  display: inline-block;
-  transition: transform 0.4s var(--ease-out-soft);
-}
-
-.lift > span:hover {
-  transform: translate3d(0, -0.06em, 0) rotate(-5deg);
-}
-
-/* Underline that draws in on hover: text links. */
-.link-line {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 2px;
-  transition: background-size 0.5s var(--ease-out-soft);
-}
-
-.link-line:hover,
-.link-line:focus-visible {
-  background-size: 100% 2px;
-}
-
-/* Hide the scrollbar on the process carousel (it still scrolls). */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* ------------------------------------------------------------------
    Reduced motion
    ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none !important;
-    width: auto;
-    flex-wrap: wrap;
-  }
-
-  .ticker-dup {
-    display: none !important;
-  }
-
-  .spin-slow,
-  .float {
-    animation: none !important;
-  }
-
-  /* Scroll-linked effects: show the final, readable state with no movement. */
-  [data-scroll-word] {
-    opacity: 1 !important;
-  }
-
-  [data-parallax],
-  [data-scroll-scale] {
-    transform: none !important;
-  }
-
-  [data-cursor-follower] {
-    display: none !important;
-  }
-}
-
-/* Stacking cards only overlap on wide screens; below that they flow normally. */
-@media (max-width: 1023px) {
-  [data-scroll-scale] {
+  [data-parallax] {
     transform: none !important;
   }
 }

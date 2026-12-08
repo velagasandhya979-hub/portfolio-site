@@ -22,18 +22,18 @@ export default function ErrorPage({
 
   return (
     <main id="main" className="flex flex-1 flex-col">
-      <section data-band="sun" className="band flex flex-1 items-center">
-        <div className="wrap py-40">
+      <section data-band="mist" className="band flex flex-1 items-center">
+        <div className="wrap py-24 sm:py-32">
           <p className="eyebrow">Something went wrong</p>
-          <h1 className="display-lg mt-8 max-w-[14ch]">That didn&rsquo;t load.</h1>
-          <p className="prose-copy mt-8">
+          <h1 className="title-xl mt-5 max-w-2xl">That didn&rsquo;t load.</h1>
+          <p className="lead mt-6">
             An unexpected error stopped this page from displaying. Trying again
             usually fixes it.
           </p>
           <button
             type="button"
             onClick={() => retry()}
-            className="mt-10 h-12 cursor-pointer rounded-full bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-indigo"
+            className="mt-9 h-12 cursor-pointer rounded-lg bg-blue px-6 text-[0.95rem] font-bold text-white transition-colors duration-200 hover:bg-navy"
           >
             Try again
           </button>

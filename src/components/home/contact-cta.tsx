@@ -1,50 +1,25 @@
 import { Reveal } from "@/components/motion/reveal";
-import { ActionLink } from "@/components/ui/action-link";
-import { Band } from "@/components/ui/band";
-import { Hl } from "@/components/ui/highlight";
-import { SectionLabel } from "@/components/ui/section-label";
-import { Sticker } from "@/components/ui/sticker";
-import { contactChannels } from "@/lib/site";
+import { ButtonLink } from "@/components/ui/button-link";
+import { Section } from "@/components/ui/section";
 
 export function ContactCta() {
-  const channels = contactChannels();
-
   return (
-    <Band tone="coral" className="overflow-hidden" aria-labelledby="cta-title">
-      <div className="wrap relative py-24 sm:py-36">
-        <SectionLabel>Contact</SectionLabel>
-        <Reveal as="h2" id="cta-title" className="display-xl mt-8">
-          Got an idea?
-          <br />
-          Let&rsquo;s <Hl c="ink">build it.</Hl>
-        </Reveal>
-
-        <Reveal delay={0.1} className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <ActionLink href="/contact" variant="solid">
+    <Section tone="blue" aria-labelledby="cta-title" className="section-y">
+      <div className="wrap">
+        <Reveal className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div>
+            <h2 id="cta-title" className="title-lg max-w-xl">
+              Have a project in mind?
+            </h2>
+            <p className="lead mt-4">
+              A short message is enough to start: what you&rsquo;re building and who it&rsquo;s for.
+            </p>
+          </div>
+          <ButtonLink href="/contact" arrow className="shrink-0">
             Start a project
-          </ActionLink>
-          {channels.slice(0, 3).map((channel) => (
-            <a
-              key={channel.id}
-              href={channel.href}
-              target={channel.href.startsWith("https://") ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className="link-line text-lg font-semibold"
-            >
-              {channel.label}
-            </a>
-          ))}
+          </ButtonLink>
         </Reveal>
-
-        <Sticker
-          shape="burst"
-          className="spin-slow pointer-events-none absolute right-[5%] top-16 hidden size-40 text-sun md:block xl:size-60"
-        />
-        <Sticker
-          shape="ring"
-          className="float pointer-events-none absolute bottom-16 right-[24%] hidden size-20 text-ink lg:block"
-        />
       </div>
-    </Band>
+    </Section>
   );
 }

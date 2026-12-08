@@ -5,30 +5,17 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
+import { ButtonLink } from "@/components/ui/button-link";
 import { contactChannels, site } from "@/lib/site";
 
 const channels = contactChannels();
 
-// Desktop pill links: everything except Home (the logo) and Contact (the CTA).
-const pillLinks = site.nav.filter((item) => item.href !== "/" && item.href !== "/contact");
-
-// Each menu link gets its own hover colour: a little colour play. Only hues
-// that keep >= 3:1 contrast on the indigo menu are used (large text).
-const hoverColours = [
-  "group-hover:text-sun",
-  "group-hover:text-lilac",
-  "group-hover:text-peach",
-  "group-hover:text-sun",
-  "group-hover:text-lilac",
-  "group-hover:text-peach",
-];
+// Desktop links: everything except Home (the logo) and Contact (the button).
+const navLinks = site.nav.filter((item) => item.href !== "/" && item.href !== "/contact");
 
 /**
- * Floating pill navigation (the Framer "Floating Pill Nav" pattern).
- *
- * Wide screens: a dark pill with the links inline and a "Let's talk" button.
- * Small screens: the pill holds a Menu button that opens a full-screen,
- * colourful menu.
+ * Sticky top bar: logo on the left, links in the middle, one button on the
+ * right. On small screens the links move into a full-screen menu.
  *
  * Accessibility of the menu:
  * - The toggle's label and aria-expanded both change; the menu is a modal dialog.
@@ -102,35 +89,32 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
-      <div className="relative z-10 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4">
-        <div
-          data-band="ink"
-          className="flex w-full max-w-md items-center justify-between rounded-full bg-ink py-2 pl-2.5 pr-2 text-paper shadow-[0_14px_34px_-14px_rgba(20,19,17,0.6)] md:w-auto md:max-w-none md:gap-2 md:pl-3"
-        >
+    <header ref={headerRef} data-band="white" className="sticky top-0 z-50">
+      <div className="band relative z-10 border-b rule">
+        <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
           <Link
             href="/"
             onClick={() => setOpen(false)}
             aria-label={`${site.name} — home`}
-            className="flex items-center gap-3 rounded-full pr-2"
+            className="flex items-center gap-3 rounded-lg"
           >
             <Logo className="size-9" />
-            <span className="font-display text-sm font-extrabold tracking-[0.02em]">
-              {site.name}
-            </span>
+            <span className="text-[0.95rem] font-extrabold tracking-[0.04em]">{site.name}</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-1">
-              {pillLinks.map((item) => {
+            <ul className="flex items-center gap-8">
+              {navLinks.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                        active ? "bg-paper text-ink" : "hover:bg-paper/15"
+                      className={`border-b-2 py-1 text-[0.95rem] font-semibold transition-colors duration-200 ${
+                        active
+                          ? "border-blue text-blue"
+                          : "border-transparent hover:text-blue"
                       }`}
                     >
                       {item.label}
@@ -141,36 +125,37 @@ export function SiteNav() {
             </ul>
           </nav>
 
-          <Link
-            href="/contact"
-            aria-current={pathname === "/contact" ? "page" : undefined}
-            className="hidden rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-sun md:inline-flex"
-          >
-            Let&rsquo;s talk
-          </Link>
+          <div className="flex items-center gap-3">
+            {/* Hidden by a wrapper: ButtonLink's own display class would beat `hidden`. */}
+            <div className="hidden md:block">
+              <ButtonLink href="/contact" className="h-11">
+                Start a project
+              </ButtonLink>
+            </div>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-full bg-sun px-5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink md:hidden"
-          >
-            <span>{open ? "Close" : "Menu"}</span>
-            <span aria-hidden="true" className="relative block h-[8px] w-4">
-              <m.span
-                className="absolute left-0 top-0 block h-0.5 w-full bg-current"
-                animate={open ? { y: 3, rotate: 45 } : { y: 0, rotate: 0 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              />
-              <m.span
-                className="absolute bottom-0 left-0 block h-0.5 w-full bg-current"
-                animate={open ? { y: -3, rotate: -45 } : { y: 0, rotate: 0 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </span>
-          </button>
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              onClick={() => setOpen((value) => !value)}
+              className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-lg border-2 border-navy px-4 text-sm font-bold text-navy transition-colors duration-200 hover:bg-navy hover:text-white md:hidden"
+            >
+              <span>{open ? "Close" : "Menu"}</span>
+              <span aria-hidden="true" className="relative block h-[8px] w-4">
+                <m.span
+                  className="absolute left-0 top-0 block h-0.5 w-full bg-current"
+                  animate={open ? { y: 3, rotate: 45 } : { y: 0, rotate: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <m.span
+                  className="absolute bottom-0 left-0 block h-0.5 w-full bg-current"
+                  animate={open ? { y: -3, rotate: -45 } : { y: 0, rotate: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -181,60 +166,43 @@ export function SiteNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            data-band="indigo"
+            data-band="white"
             className="band fixed inset-0 z-0 overflow-y-auto md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.2 }}
           >
-            <div className="wrap flex min-h-full flex-col gap-12 pb-10 pt-28">
+            <div className="wrap flex min-h-full flex-col gap-10 pb-10 pt-[6.5rem]">
               <nav aria-label="Menu">
                 <ul className="flex flex-col">
-                  {site.nav.map((item, i) => {
+                  {site.nav.map((item) => {
                     const active = pathname === item.href;
                     return (
-                      <m.li
-                        key={item.href}
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        transition={{
-                          duration: 0.55,
-                          delay: 0.06 + i * 0.05,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="border-b rule first:border-t"
-                      >
+                      <li key={item.href} className="border-b rule first:border-t">
                         <Link
                           href={item.href}
                           aria-current={active ? "page" : undefined}
                           onClick={() => setOpen(false)}
-                          className="group flex items-baseline gap-4 py-3.5"
+                          className={`flex items-baseline gap-4 py-4 text-2xl font-extrabold tracking-tight ${
+                            active ? "text-blue" : ""
+                          }`}
                         >
-                          <span className="font-mono text-xs muted">{item.index}</span>
-                          <span
-                            className={`font-display text-[clamp(2.5rem,13vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em] transition-colors duration-300 ${hoverColours[i]} ${
-                              active ? "text-sun" : ""
-                            }`}
-                          >
-                            {item.label}
+                          <span className="font-mono text-xs font-medium text-slate">
+                            {item.index}
                           </span>
+                          {item.label}
                         </Link>
-                      </m.li>
+                      </li>
                     );
                   })}
                 </ul>
               </nav>
 
-              <m.div
-                className="mt-auto flex flex-col gap-4"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-              >
-                <p className="eyebrow">{site.role}</p>
+              <div className="mt-auto flex flex-col gap-5">
+                <ButtonLink href="/contact" arrow onClick={() => setOpen(false)}>
+                  Start a project
+                </ButtonLink>
                 <p className="muted max-w-xs text-sm leading-relaxed">{site.headline}</p>
                 {channels.length > 0 ? (
                   <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -244,7 +212,7 @@ export function SiteNav() {
                           href={channel.href}
                           target={channel.href.startsWith("https://") ? "_blank" : undefined}
                           rel="noopener noreferrer"
-                          className="link-line font-medium"
+                          className="font-semibold underline underline-offset-4"
                         >
                           {channel.label}
                         </a>
@@ -252,7 +220,7 @@ export function SiteNav() {
                     ))}
                   </ul>
                 ) : null}
-              </m.div>
+              </div>
             </div>
           </m.div>
         ) : null}
