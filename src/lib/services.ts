@@ -1,69 +1,80 @@
+import { formatPrice, getPackage, pricing, type PackageSlug } from "@/lib/pricing";
+
 export type Service = {
   slug: string;
   index: string;
   title: string;
   /** Short name for cards and links. */
   short: string;
-  /** Short line used in lists. */
+  /** One line for lists. */
   summary: string;
   /** Longer description for the services page. */
   description: string;
-  /** What the work involves — describes the craft, never promises outcomes. */
+  /** What the work involves: describes the craft, never promises results. */
   includes: string[];
   fit: string;
+  /** The package whose starting price this service shows. */
+  pricedBy: PackageSlug;
+  /** A real project that shows this service. */
+  example?: { slug: string; label: string };
 };
 
 export const services: Service[] = [
   {
-    slug: "websites",
-    index: "01",
-    title: "Premium website design & development",
-    short: "Websites",
-    summary:
-      "Distinctive, responsive websites with considered layouts, polished visuals and purposeful interactions.",
-    description:
-      "Multi-page websites designed and built from scratch around your content — not dropped into a template. Layout, typography and motion are decided together so the site feels like one piece of work.",
-    includes: [
-      "Custom visual design and page layouts",
-      "Responsive build for phone, tablet and desktop",
-      "Considered motion and interaction",
-      "Accessible, search-friendly, fast-loading code",
-    ],
-    fit: "Businesses and individuals who need a site with a distinct identity.",
-  },
-  {
     slug: "landing-pages",
-    index: "02",
-    title: "Business landing pages",
+    index: "01",
+    title: "Landing pages",
     short: "Landing pages",
     summary:
-      "Clear, focused landing pages that explain a business or offer and guide visitors toward an action.",
+      "One focused page that explains your business or offer and makes the next step obvious.",
     description:
-      "A single page with one job: explain what you offer and make the next step obvious. Copy structure, visual hierarchy and the call to action are shaped around that one goal.",
+      "A single page with one job: explain what you offer and make it easy to get in touch. The structure, the wording and the button that matters are all planned around that one goal, then designed from scratch.",
     includes: [
-      "Page structure and message hierarchy",
-      "One clear call to action",
-      "Enquiry or contact path",
+      "Page structure and message planning",
+      "Custom design, not a template",
       "Mobile-first, fast-loading build",
+      "Enquiry route to your email or WhatsApp",
     ],
-    fit: "A new offer, a launch, or a business that needs a focused online presence.",
+    fit: "A new business, a launch, or a single offer that needs a clear home online.",
+    pricedBy: "landing-page",
+  },
+  {
+    slug: "websites",
+    index: "02",
+    title: "Business websites",
+    short: "Websites",
+    summary:
+      "Multi-page websites with catalogues, listings or booking, designed around your content.",
+    description:
+      "For businesses with more to show: products, properties, services or bookings. Pages, navigation, filters and enquiry flows are planned together, so the site feels like one piece of work and stays easy to use on a phone.",
+    includes: [
+      "Information planning across pages",
+      "Catalogues, listings, filters and search",
+      "Booking or enquiry flows",
+      "Search-friendly pages and clean addresses",
+    ],
+    fit: "Shops, agencies and service businesses with a lot to show.",
+    pricedBy: "website",
+    example: { slug: "sandya-silks", label: "See Sandya Silks" },
   },
   {
     slug: "chatbots",
     index: "03",
-    title: "AI chatbot development",
+    title: "AI chatbots",
     short: "AI chatbots",
     summary:
-      "Conversational assistants that can answer common questions, share information and support basic customer interactions.",
+      "An assistant on your site that answers common questions and collects enquiries.",
     description:
-      "A chatbot set up with your own FAQs and business information, placed on your site. It answers what it has been given, and is clear about what it can’t help with — it isn’t a fully autonomous agent.",
+      "A chatbot set up with your own FAQs, services and policies, styled to match your brand and placed on your website. It answers from what it has been given, asks for contact details so you can follow up, and points people to you when it can’t help. It isn’t a fully autonomous agent, and it never pretends to be a person.",
     includes: [
       "Setup around your FAQs and business details",
-      "Placement and styling on your website",
-      "A clear route to a real person when it can’t help",
-      "Testing against the questions your customers actually ask",
+      "Branded chat window on your website",
+      "Contact details collected for follow-up",
+      "Testing with the questions your customers really ask",
     ],
-    fit: "Businesses that get the same questions repeatedly and want a first line of help on their site.",
+    fit: "Businesses that get the same questions every day.",
+    pricedBy: "ai-chatbot",
+    example: { slug: "chandra-estates", label: "See it on Chandra Estates" },
   },
 ];
 
@@ -71,63 +82,127 @@ export const processSteps = [
   {
     index: "01",
     title: "Brief",
-    text: "We settle who the site is for, what it needs to say and what the visitor should do next.",
+    text: "You tell me about your business, your visitors and your deadline. The contact form takes two minutes.",
   },
   {
     index: "02",
-    title: "Design",
-    text: "Layout, typography and tone are set before the build, so decisions are made once.",
+    title: "Quote",
+    text: "A fixed price, scope and timeline in writing. Nothing starts until you agree.",
   },
   {
     index: "03",
-    title: "Build",
-    text: "Clean, responsive code with motion that supports the content rather than decorating it.",
+    title: "Design",
+    text: "Layout and visual direction for desktop and phone, shared for your feedback.",
   },
   {
     index: "04",
+    title: "Build",
+    text: "Clean, responsive code, with previews you can open on your own phone.",
+  },
+  {
+    index: "05",
     title: "Launch",
-    text: "Tested across devices and handed over in a state you can maintain.",
+    text: "Tested, put live on your domain and handed over with simple notes.",
   },
 ] as const;
 
+/** Only technologies used in real projects (this site, Sandya Silks, Chandra Estates). */
 export const capabilities = [
   {
-    title: "Front-end",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
+    title: "Design & front end",
+    items: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Motion"],
   },
   {
-    title: "Back-end & data",
-    items: ["Node.js", "Express", "PostgreSQL", "Supabase"],
+    title: "Back end & data",
+    items: ["FastAPI", "Python", "Node.js", "Express", "PostgreSQL", "Supabase"],
   },
   {
-    title: "AI & conversation",
-    items: ["Chatbot design", "FAQ & knowledge setup", "Website integration"],
+    title: "Chatbots & launch",
+    items: ["Botpress", "FAQ & knowledge setup", "Vercel", "Render", "GitHub Pages"],
   },
 ] as const;
 
+/** Commitments, not results: each one is something you control. */
+export const commitments = [
+  {
+    title: "A fixed quote first",
+    text: "Scope, price and timeline agreed in writing before any work starts. No surprise invoices.",
+  },
+  {
+    title: "Designed for phones",
+    text: "Most visitors arrive on a phone, so every page is designed and tested on small screens first.",
+  },
+  {
+    title: "You own everything",
+    text: "The code, design and content are yours at hand-over, with notes on how it all fits together.",
+  },
+  {
+    title: "Security as standard",
+    text: "HTTPS, security headers and no exposed keys, on every site, without an upsell.",
+  },
+  {
+    title: "One person, start to finish",
+    text: "You talk to the person who designs and builds your site. No hand-offs, no account managers.",
+  },
+  {
+    title: "Plain-English updates",
+    text: "Previews you can open on your phone and progress notes that don’t need a developer to read.",
+  },
+] as const;
+
+const startingPrice = (slug: PackageSlug) => {
+  const item = getPackage(slug);
+  return item ? formatPrice(item) : "";
+};
+
+/** Built from pricing.ts, so the answer never drifts from the price cards. */
+const costAnswer = pricing.showPrices
+  ? `Landing pages start at ${startingPrice("landing-page")}, AI chatbots at ${startingPrice("ai-chatbot")}, and a landing page with a chatbot at ${startingPrice("landing-chatbot")}. Bigger websites are quoted individually. Whatever the project, you get a fixed quote in writing before any work starts.`
+  : "Every project is quoted individually, and you get a fixed quote in writing before any work starts.";
+
 /**
- * Frequently asked questions. Every answer restates what the services above
- * already say: no timelines, prices or results are promised here.
+ * Frequently asked questions. Answers restate the services and pricing:
+ * no timelines, rankings or sales results are promised.
  */
 export const faq = [
   {
-    q: "What do I need to get started?",
-    a: "A short brief is enough: what the business or project is, who the visitors are, what you want them to do, and any deadline. A link to a site you like the look of helps too.",
+    id: "cost",
+    q: "How much does a website cost?",
+    a: costAnswer,
   },
   {
-    q: "What’s the difference between a website and a landing page?",
-    a: "A website has several pages and is designed around your content as a whole. A landing page is a single page with one job: explain an offer and make the next step obvious.",
+    id: "time",
+    q: "How long does a project take?",
+    a: "It depends on the scope and on how quickly content and feedback come in. A single landing page is the quickest. Your quote includes a timeline, so you know the dates before you agree.",
   },
   {
+    id: "international",
+    q: "Do you work with clients in other countries?",
+    a: "Yes. Everything is done remotely: we can talk over email, WhatsApp or a video call, and prices are quoted in US dollars.",
+  },
+  {
+    id: "provide",
+    q: "What do I need to provide?",
+    a: "Your logo if you have one, a few lines about your business, and photos if you have them. Links to sites you like help too. If you don’t have everything, I’ll help you plan the content.",
+  },
+  {
+    id: "chatbot",
     q: "What can the AI chatbot actually do?",
-    a: "It is set up with your own FAQs and business information and placed on your site. It answers what it has been given, is clear about what it can’t help with, and points people to a real person when needed. It isn’t a fully autonomous agent.",
+    a: "It answers questions using the information you provide (your FAQs, services, prices and policies), asks visitors for their contact details so you can follow up, and points people to you when it can’t help. It isn’t a fully autonomous agent.",
   },
   {
-    q: "Do you promise sales or rankings?",
-    a: "No. A website can’t honestly offer that. What you get is careful design, clean engineering and a clear description of what has been built.",
+    id: "revisions",
+    q: "What if I don’t like the design?",
+    a: "Every project includes two rounds of revisions. Design is shared early, before the build, so changes of direction are cheap.",
   },
   {
-    q: "How do we start?",
-    a: "Send a short message through the contact page with the brief above, and we’ll take it from there.",
+    id: "ownership",
+    q: "Do I own the website?",
+    a: "Yes. The code, design and content are yours. Hosting and the domain are set up in your name, so you stay in control.",
+  },
+  {
+    id: "promises",
+    q: "Can you promise sales or a top Google ranking?",
+    a: "No, and you should be careful of anyone who does. What you get is careful design, clean code and a site that makes it easy for customers to contact you.",
   },
 ] as const;

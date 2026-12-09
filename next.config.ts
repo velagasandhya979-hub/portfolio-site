@@ -65,6 +65,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // The project was renamed to match the live site ("Chandra Estates").
+  async redirects() {
+    return [
+      { source: "/work/chandras-estates", destination: "/work/chandra-estates", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

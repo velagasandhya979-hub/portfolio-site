@@ -2,22 +2,33 @@ import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section } from "@/components/ui/section";
 
-export function ContactCta() {
+export function ContactCta({
+  title = "Have a project in mind?",
+  text = "Tell me about it in two minutes. You’ll get a reply with questions or a fixed quote, and nothing is agreed until you say yes.",
+  href = "/contact",
+}: {
+  title?: string;
+  text?: string;
+  href?: string;
+}) {
   return (
     <Section tone="blue" aria-labelledby="cta-title" className="section-y">
       <div className="wrap">
-        <Reveal className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+        <Reveal className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <div>
-            <h2 id="cta-title" className="title-lg max-w-xl">
-              Have a project in mind?
+            <h2 id="cta-title" className="title-lg max-w-2xl">
+              {title}
             </h2>
-            <p className="lead mt-4">
-              A short message is enough to start: what you&rsquo;re building and who it&rsquo;s for.
-            </p>
+            <p className="lead mt-4">{text}</p>
           </div>
-          <ButtonLink href="/contact" arrow className="shrink-0">
-            Start a project
-          </ButtonLink>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <ButtonLink href={href} arrow>
+              Start a project
+            </ButtonLink>
+            <ButtonLink href="/pricing" variant="secondary">
+              See pricing
+            </ButtonLink>
+          </div>
         </Reveal>
       </div>
     </Section>

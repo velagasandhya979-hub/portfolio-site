@@ -14,5 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...pages, ...caseStudies];
+  const extras = [{ url: `${siteUrl}/experiments`, priority: 0.3 }];
+
+  return [...pages, ...caseStudies, ...extras];
 }

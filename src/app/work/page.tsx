@@ -8,7 +8,7 @@ import { projects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected website projects: Sandya Silks, a handloom retail site, and Chandras Estates, a real estate site.",
+    "Selected projects: Sandya Silks, an online saree boutique, and Chandra Estates, a real estate demo with an AI assistant.",
   alternates: { canonical: "/work" },
 };
 
@@ -18,7 +18,7 @@ export default function WorkPage() {
       <PageHeader
         label="Work"
         title="Selected work."
-        intro="Websites designed and built end to end. Each case study describes what was actually made."
+        intro="Websites designed and built end to end, both live today. Each case study shows real screens and describes only what was actually built."
       />
 
       <Section tone="white" aria-label="Projects" className="section-y">

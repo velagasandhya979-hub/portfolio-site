@@ -6,18 +6,18 @@ import { projects } from "@/lib/projects";
 
 export function SelectedWork() {
   return (
-    <Section tone="white" aria-labelledby="work-title" className="section-y">
+    <Section tone="mist" aria-labelledby="work-title" className="section-y">
       <div className="wrap">
         <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="eyebrow">Selected work</p>
             <h2 id="work-title" className="title-lg mt-4 max-w-xl">
-              Websites designed and built end to end
+              Real sites, live today. Open them on your phone.
             </h2>
           </div>
           <Link
             href="/work"
-            className="text-[0.95rem] font-bold text-blue underline-offset-4 hover:underline"
+            className="shrink-0 text-[0.95rem] font-bold accent underline-offset-4 hover:underline"
           >
             All work &rarr;
           </Link>

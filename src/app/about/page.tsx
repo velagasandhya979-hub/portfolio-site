@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Capabilities } from "@/components/home/capabilities";
 import { ContactCta } from "@/components/home/contact-cta";
 import { Reveal } from "@/components/motion/reveal";
+import { ButtonLink } from "@/components/ui/button-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { site } from "@/lib/site";
@@ -26,7 +27,7 @@ const principles = [
   {
     index: "03",
     title: "Say only what is true",
-    text: "Case studies describe what was actually built. No invented numbers, no inflated claims — just honest work, clearly shown.",
+    text: "Case studies describe what was actually built, with real screenshots. No invented numbers, no inflated claims, no fake reviews.",
   },
 ] as const;
 
@@ -36,8 +37,15 @@ export default function AboutPage() {
       <PageHeader
         label="About"
         title="A creative technologist."
-        intro={`${site.name} designs and builds premium websites, focused landing pages and AI chatbots — work where considered design meets precise engineering.`}
-      />
+        intro={`I’m ${site.firstName}. I design and build websites, landing pages and AI chatbots for small businesses, and I handle every project myself, from the first sketch to launch day.`}
+      >
+        <ButtonLink href="/contact" arrow>
+          Start a project
+        </ButtonLink>
+        <ButtonLink href="/work" variant="secondary">
+          See my work
+        </ButtonLink>
+      </PageHeader>
 
       <Section tone="white" aria-labelledby="approach-title" className="section-y">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -56,7 +64,7 @@ export default function AboutPage() {
                 delay={i * 0.06}
                 className="grid gap-4 border-t rule py-8 first:pt-0 first:border-t-0 sm:grid-cols-[4rem_1fr] sm:gap-6"
               >
-                <p className="font-mono text-sm font-medium text-blue">{item.index}</p>
+                <p className="font-mono text-sm font-medium accent">{item.index}</p>
                 <div>
                   <h3 className="title-md">{item.title}</h3>
                   <p className="prose-copy mt-3">{item.text}</p>

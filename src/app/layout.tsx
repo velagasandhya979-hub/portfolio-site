@@ -3,6 +3,7 @@ import { DM_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { Assistant } from "@/components/assistant/assistant";
 import { MotionProvider } from "@/components/motion/providers";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div id="page-content" className="flex flex-1 flex-col">
             {children}
             <SiteFooter />
+            <Assistant />
           </div>
         </MotionProvider>
       </body>

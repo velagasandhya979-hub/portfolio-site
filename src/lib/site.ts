@@ -5,16 +5,20 @@
 
 export const site = {
   name: "V.ABHIRAM",
+  /** Used in conversational copy ("message Abhiram"). */
+  firstName: "Abhiram",
   role: "Creative Technologist",
   headline: "Turning Ideas Into Digital Reality.",
   intro:
-    "I design and build premium websites, focused landing pages and AI chatbots — work where considered design meets precise engineering.",
+    "I design and build websites, landing pages and AI chatbots for small businesses, from the first sketch to launch day.",
+  /** Shows "Taking new projects" in the hero. Set to false when you're fully booked. */
+  available: true,
   nav: [
     { label: "Home", href: "/", index: "01" },
-    { label: "About", href: "/about", index: "02" },
-    { label: "Work", href: "/work", index: "03" },
-    { label: "Services", href: "/services", index: "04" },
-    { label: "Experiments", href: "/experiments", index: "05" },
+    { label: "Work", href: "/work", index: "02" },
+    { label: "Services", href: "/services", index: "03" },
+    { label: "Pricing", href: "/pricing", index: "04" },
+    { label: "About", href: "/about", index: "05" },
     { label: "Contact", href: "/contact", index: "06" },
   ],
 } as const;
@@ -109,4 +113,15 @@ export function contactChannels(): ContactChannel[] {
   }
 
   return channels;
+}
+
+/**
+ * The validated email address and WhatsApp number the contact form sends
+ * briefs to. null when the field is empty or invalid.
+ */
+export function briefTargets(): { email: string | null; whatsapp: string | null } {
+  return {
+    email: EMAIL_PATTERN.test(contact.email) ? contact.email : null,
+    whatsapp: /^\d{8,15}$/.test(contact.whatsapp) ? contact.whatsapp : null,
+  };
 }

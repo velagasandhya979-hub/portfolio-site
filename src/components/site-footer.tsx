@@ -32,6 +32,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/experiments" className={linkClass}>
+                Experiments
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -70,6 +75,9 @@ export function SiteFooter() {
               Contact details are being set up.
             </p>
           )}
+          <Link href="/contact" className="mt-3 inline-block text-[0.95rem] font-bold accent underline-offset-4 hover:underline">
+            Start a project &rarr;
+          </Link>
         </div>
       </div>
 
