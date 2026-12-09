@@ -19,17 +19,17 @@ export default function GlobalError({
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: "#EEF2F8",
-          color: "#0B1B34",
+          background: "#F4F3EF",
+          color: "#262422",
           fontFamily: "system-ui, sans-serif",
           padding: "2rem",
         }}
       >
         <div style={{ maxWidth: "28rem" }}>
-          <h1 style={{ fontWeight: 800, fontSize: "2.25rem", margin: "0 0 1rem" }}>
+          <h1 style={{ fontWeight: 600, fontSize: "2.25rem", letterSpacing: "-0.03em", margin: "0 0 1rem" }}>
             Something went wrong.
           </h1>
-          <p style={{ color: "#526078", lineHeight: 1.6, margin: "0 0 2rem" }}>
+          <p style={{ color: "#6D6D6D", lineHeight: 1.6, margin: "0 0 2rem" }}>
             The site hit an unexpected error. Please try again.
           </p>
           <button
@@ -40,8 +40,8 @@ export default function GlobalError({
               padding: "0 1.5rem",
               borderRadius: "0.5rem",
               border: 0,
-              background: "#6230F6",
-              color: "#FFFFFF",
+              background: "#FF5024",
+              color: "#262422",
               fontSize: "0.95rem",
               fontWeight: 700,
               cursor: "pointer",

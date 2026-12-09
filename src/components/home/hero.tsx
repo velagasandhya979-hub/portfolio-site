@@ -1,101 +1,84 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
-import { BrowserFrame } from "@/components/ui/browser-frame";
+import { PixelField } from "@/components/home/pixel-field";
 import { ButtonLink } from "@/components/ui/button-link";
-import { PhoneFrame } from "@/components/ui/phone-frame";
 import { Section } from "@/components/ui/section";
-import { ShotImage } from "@/components/work/shot-image";
-import { formatPrice, getPackage, pricing } from "@/lib/pricing";
-import { projects } from "@/lib/projects";
-import { site } from "@/lib/site";
+import { headlineParts, site } from "@/lib/site";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-function startingAt(slug: "landing-page" | "ai-chatbot", label: string) {
-  const item = getPackage(slug);
-  return pricing.showPrices && item ? `${label} from ${formatPrice(item)}` : null;
-}
-
+/**
+ * The first screen: one message, one action, and a live pixel field.
+ *
+ * No prices, screenshots or lists here on purpose: those come further down
+ * the page. The headline's words rise out of their own masks (CSS only, so it
+ * never waits for JavaScript); the last two words are in ember.
+ */
 export function Hero() {
-  const [first, second] = projects;
-
-  const points = [
-    startingAt("landing-page", "Landing pages"),
-    startingAt("ai-chatbot", "AI chatbots"),
-    "A fixed quote before any work starts",
-  ].filter((point): point is string => point !== null);
+  const [lead, highlight] = headlineParts(site.headline);
+  const words = [
+    ...lead.split(" ").map((word) => ({ word, accent: false })),
+    ...highlight.split(" ").map((word) => ({ word, accent: true })),
+  ];
 
   return (
-    <Section tone="white" aria-labelledby="hero-title" className="overflow-hidden">
-      <div className="wrap grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-12 lg:pb-24 lg:pt-20">
-        <div className="lg:col-span-6">
-          {site.available ? (
-            <p className="rise inline-flex items-center gap-2.5 rounded-full border border-line py-1.5 pl-3 pr-4 text-sm font-semibold">
-              <span aria-hidden="true" className="size-2 rounded-full bg-violet" />
-              Taking new projects
+    <Section tone="ink" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+      <PixelField />
+
+      <div className="wrap flex min-h-[calc(100svh-4.5rem)] flex-col lg:min-h-[min(calc(100svh-4.5rem),60rem)]">
+        <div className="grid flex-1 items-center gap-10 pb-12 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:py-20">
+          <div data-pixel-quiet className="lg:col-span-7">
+            <h1 id="hero-title" className="title-display">
+              {words.map(({ word, accent }, i) => (
+                <span key={`${word}-${i}`}>
+                  <span className="word-mask">
+                    <span className={`word ${accent ? "text-ember" : ""}`} style={delay(120 + i * 70)}>
+                      {word}
+                    </span>
+                  </span>
+                  {i < words.length - 1 ? " " : null}
+                </span>
+              ))}
+            </h1>
+
+            <p className="lead rise mt-8 max-w-[34rem]" style={delay(520)}>
+              {site.intro}
             </p>
-          ) : null}
 
-          <h1 id="hero-title" className="title-xl rise mt-6" style={delay(80)}>
-            Turning ideas into <span className="block text-violet">digital reality.</span>
-          </h1>
-
-          <p className="lead rise mt-6" style={delay(160)}>
-            {site.intro}
-          </p>
-
-          <div className="rise mt-9 flex flex-wrap gap-3" style={delay(240)}>
-            <ButtonLink href="/contact" arrow>
-              Start a project
-            </ButtonLink>
-            <ButtonLink href="/pricing" variant="secondary">
-              See pricing
-            </ButtonLink>
-          </div>
-
-          <ul className="rise mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6" style={delay(320)}>
-            {points.map((point) => (
-              <li key={point} className="flex items-center gap-2 text-[0.925rem] font-semibold">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 16 16"
-                  className="size-4 shrink-0 text-violet"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 8.5l3.2 3.2L13 4.8" />
-                </svg>
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="rise lg:col-span-6" style={delay(200)}>
-          <div className="relative sm:pb-14 sm:pr-14">
-            <BrowserFrame label={first.domain}>
-              <ShotImage shot={first.cover} sizes="(min-width: 1024px) 45vw, 100vw" preload />
-            </BrowserFrame>
-            <div className="absolute bottom-0 right-0 hidden w-[25%] sm:block">
-              <PhoneFrame>
-                <ShotImage shot={second.phone} sizes="170px" />
-              </PhoneFrame>
+            <div className="rise mt-10 flex flex-wrap gap-3" style={delay(640)}>
+              <ButtonLink href="/contact" arrow>
+                Start a project
+              </ButtonLink>
+              <ButtonLink href="#work" variant="secondary">
+                See my work
+              </ButtonLink>
             </div>
           </div>
-          <p className="mt-5 text-sm text-slate">
-            Recent work:{" "}
-            <Link href={`/work/${first.slug}`} className="font-semibold text-navy underline underline-offset-4 hover:text-violet">
-              {first.name}
-            </Link>{" "}
-            ({first.kind.toLowerCase()}) and{" "}
-            <Link href={`/work/${second.slug}`} className="font-semibold text-navy underline underline-offset-4 hover:text-violet">
-              {second.name}
-            </Link>{" "}
-            ({second.kind.toLowerCase()}).
-          </p>
+
+          {/* Where the pixel field draws the mark (see PixelField). */}
+          <div data-pixel-stage aria-hidden="true" className="h-44 sm:h-56 lg:col-span-5 lg:h-[22rem]" />
+        </div>
+
+        {/* Three columns so the scroll cue sits in the centre: the floating
+            "Questions?" button covers the bottom-right corner of the screen. */}
+        <div
+          data-pixel-quiet
+          className="rise flex items-center gap-6 border-t rule sm:grid sm:grid-cols-[1fr_auto_1fr] py-5 font-mono text-xs uppercase tracking-[0.14em]"
+          style={delay(800)}
+        >
+          {site.available ? (
+            <p className="flex items-center gap-3">
+              <span aria-hidden="true" className="pulse-pixel size-2 bg-ember" />
+              Taking new projects
+            </p>
+          ) : (
+            <p className="muted">{site.tagline}</p>
+          )}
+          <a href="#workflow" className="hidden items-center gap-3 rounded-sm sm:flex">
+            Scroll
+            <span aria-hidden="true" className="scroll-cue relative block h-5 w-2 overflow-hidden">
+              <span className="absolute left-0 top-0 block size-2 bg-[var(--pixel)]" />
+            </span>
+          </a>
         </div>
       </div>
     </Section>

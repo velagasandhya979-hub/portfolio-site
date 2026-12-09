@@ -41,7 +41,7 @@ export default function ServicesPage() {
         return (
           <Section
             key={service.slug}
-            tone={i % 2 === 0 ? "white" : "mist"}
+            tone={i % 2 === 0 ? "paper" : "sand"}
             id={service.slug}
             aria-labelledby={`${service.slug}-title`}
             className="section-y"
@@ -55,7 +55,7 @@ export default function ServicesPage() {
                   {service.title}
                 </h2>
                 <p className="prose-copy mt-5">{service.description}</p>
-                <p className="mt-6 border-l-2 border-violet pl-4 text-[0.975rem] leading-relaxed">
+                <p className="mt-6 border-l-2 border-ember pl-4 text-[0.975rem] leading-relaxed">
                   <span className="font-bold">Best for: </span>
                   <span className="muted">{service.fit}</span>
                 </p>
@@ -89,8 +89,8 @@ export default function ServicesPage() {
         );
       })}
 
-      <Process tone="navy" note="No promises of guaranteed sales or rankings: a website can’t honestly offer that. What you get is careful design, clean code and a clear description of what has been built." />
-      <Faq tone="white" />
+      <Process tone="ink" note="No promises of guaranteed sales or rankings: a website can’t honestly offer that. What you get is careful design, clean code and a clear description of what has been built." />
+      <Faq tone="paper" />
       <ContactCta />
     </main>
   );

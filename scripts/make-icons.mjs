@@ -16,11 +16,14 @@ import sharp from "sharp";
 const root = new URL("../", import.meta.url);
 const tile = await readFile(new URL("src/app/icon.svg", root), "utf8");
 
-const markPath = tile.match(/<path[^>]* d="([^"]+)"/)?.[1];
+// Each <path> keeps its own fill: the "P" in paper, the three pixels in ember.
+const paths = [...tile.matchAll(/<path[^>]* fill="([^"]+)"[^>]* d="([^"]+)"/g)].map(
+  ([, fill, d]) => ({ fill, d }),
+);
 const tileColour = tile.match(/<rect[^>]* fill="([^"]+)"/)?.[1];
 const tileSize = Number(tile.match(/viewBox="0 0 (\d+(?:\.\d+)?) /)?.[1]);
-if (!markPath || !tileColour || !tileSize) {
-  throw new Error("src/app/icon.svg must have a viewBox, a <rect> fill and a <path> d.");
+if (paths.length === 0 || !tileColour || !tileSize) {
+  throw new Error("src/app/icon.svg must have a viewBox, a <rect> fill and <path fill d> shapes.");
 }
 
 // The mark's own drawing box (see MARK_WIDTH / MARK_HEIGHT in src/components/logo.tsx).
@@ -35,7 +38,9 @@ function fullBleed(size = 512, markShare = 0.58) {
   const y = (size - MARK_HEIGHT * scale) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">
   <rect width="${size}" height="${size}" fill="${tileColour}"/>
-  <path transform="translate(${x} ${y}) scale(${scale})" fill="#FFFFFF" d="${markPath}"/>
+  <g transform="translate(${x} ${y}) scale(${scale})">
+    ${paths.map((path) => `<path fill="${path.fill}" d="${path.d}"/>`).join("\n    ")}
+  </g>
 </svg>`;
 }
 

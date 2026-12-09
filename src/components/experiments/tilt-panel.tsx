@@ -6,7 +6,7 @@ import type { PointerEvent } from "react";
 const spring = { stiffness: 180, damping: 18, mass: 0.5 };
 
 /**
- * 3D tilt card: the card leans toward the mouse and an amber marker slides
+ * 3D tilt card: the card leans toward the mouse and an ember marker slides
  * the other way for depth. Decorative; the content is plain text.
  */
 export function TiltPanel() {
@@ -33,7 +33,7 @@ export function TiltPanel() {
     <div className="[perspective:1000px]" onPointerMove={onMove} onPointerLeave={reset}>
       <motion.div
         data-parallax
-        data-band="navy"
+        data-band="ink"
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="band relative overflow-hidden rounded-xl p-8 sm:p-10"
       >
@@ -41,10 +41,10 @@ export function TiltPanel() {
           aria-hidden="true"
           data-parallax
           style={{ x: markX, y: markY }}
-          className="absolute right-8 top-8 size-14 rounded-full bg-amber"
+          className="absolute right-8 top-8 size-14 bg-ember"
         />
         <p className="eyebrow relative">Hover me</p>
-        <p className="relative mt-16 max-w-xs text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+        <p className="relative mt-16 max-w-xs text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
           Cards that lean toward you.
         </p>
       </motion.div>

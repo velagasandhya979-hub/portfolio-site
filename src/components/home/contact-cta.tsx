@@ -6,13 +6,16 @@ export function ContactCta({
   title = "Have a project in mind?",
   text = "Tell me about it in two minutes. You’ll get a reply with questions or a fixed quote, and nothing is agreed until you say yes.",
   href = "/contact",
+  secondary = { href: "/pricing", label: "See pricing" },
 }: {
   title?: string;
   text?: string;
   href?: string;
+  /** The second button. Point it somewhere else on the page it would link to. */
+  secondary?: { href: string; label: string };
 }) {
   return (
-    <Section tone="violet" aria-labelledby="cta-title" className="section-y">
+    <Section tone="ember" aria-labelledby="cta-title" className="section-y">
       <div className="wrap">
         <Reveal className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <div>
@@ -25,8 +28,8 @@ export function ContactCta({
             <ButtonLink href={href} arrow>
               Start a project
             </ButtonLink>
-            <ButtonLink href="/pricing" variant="secondary">
-              See pricing
+            <ButtonLink href={secondary.href} variant="secondary">
+              {secondary.label}
             </ButtonLink>
           </div>
         </Reveal>

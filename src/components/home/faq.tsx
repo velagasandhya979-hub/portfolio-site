@@ -8,11 +8,11 @@ import { faq } from "@/lib/services";
 type Item = { q: string; a: string };
 
 export function Faq({
-  tone = "mist",
+  tone = "sand",
   items = faq,
   title = "Questions clients ask",
 }: {
-  tone?: "white" | "mist";
+  tone?: "paper" | "sand";
   items?: readonly Item[];
   title?: string;
 }) {
@@ -27,16 +27,16 @@ export function Faq({
                 {title}
               </h2>
               <p className="prose-copy mt-4">
-                Straight answers about price, time and what&rsquo;s included.
+                What people usually ask before they start a project.
               </p>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div data-band="white" className="band mt-8 rounded-xl border border-line p-6">
-                <p className="font-bold">Still have a question?</p>
+              <div data-band="paper" className="band mt-8 rounded-xl border border-ash p-6">
+                <p className="font-semibold">Still have a question?</p>
                 <p className="muted mt-2 text-[0.95rem] leading-relaxed">
-                  Get an instant answer from the site assistant, or send a message and get a
-                  straight reply.
+                  Get an instant answer from the site assistant, or send me a message and I&rsquo;ll
+                  reply myself.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <AssistantTrigger variant="secondary" className="h-11 px-5">

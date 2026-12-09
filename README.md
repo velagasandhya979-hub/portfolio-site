@@ -13,17 +13,20 @@ getting in touch:
 
 - **Real work**: screenshots of two live sites (one client project, one demo),
   with links to the live sites and honest case studies.
-- **Clear prices**: starting prices on the home, services and pricing pages,
-  plus what every project includes.
+- **Clear offers**: every package on the home page with what it includes, and
+  starting prices on the services and pricing pages. The home page shows no
+  prices on purpose: it leads with the work and the offer.
 - **A working demo** of the chatbot service: the real chatbot on the Chandra
   Estates demo, and a small rule-based assistant on this site.
 - **An easy brief**: a two-minute form that opens in the visitor's own email or
   WhatsApp, already written.
 
 Design: a professional agency layout in **one palette of seven solid colours**,
-with no gradients, transparency or shadows. The brand colour is the violet of
-the Pixel Studios logo. Layout patterns are taken from Wise, Notion, Linear,
-Framer, Ueno, Basecamp, Designjoy and Brittany Chiang's portfolio.
+with no gradients, transparency or shadows: warm ink and paper with one ember
+accent, picked from reference palettes (see "Colour system"). The first screen
+is a live pixel field that draws the Pixel Studios mark and reacts to the
+pointer. Layout patterns are taken from Wise, Notion, Linear, Framer, Ueno,
+Basecamp, Designjoy and Brittany Chiang's portfolio.
 
 Copy is written in the first person ("I"), because one person does the work.
 The studio name is the brand; it never pretends to be a team.
@@ -64,8 +67,7 @@ Open [http://localhost:3000](http://localhost:3000).
 2. **Prices and promises.**
    - `src/lib/pricing.ts` holds the packages, starting prices, "Every project
      includes" and the extras.
-   - `src/lib/services.ts` holds the commitments ("Working together") and the
-     FAQ.
+   - `src/lib/services.ts` holds the services, the workflow steps and the FAQ.
    - Promise only what you will really do on every project: two revision
      rounds, hand-over notes, hosting and domain in the client's name, a
      fixed quote before work starts.
@@ -107,7 +109,7 @@ The files land in `out/`.
 
 | Route           | What it does                                                    |
 | --------------- | --------------------------------------------------------------- |
-| `/`             | Hero, selected work, services, chatbot demo, process, pricing, working together, FAQ, CTA |
+| `/`             | Live hero, workflow, selected work, "I can help you with" (every package, no prices), chatbot demo, FAQ, CTA |
 | `/work`         | Both projects with screenshots                                  |
 | `/work/[slug]`  | Case study: live-site gallery, what was built, stack            |
 | `/services`     | Landing pages, websites and chatbots, each with its price       |
@@ -141,21 +143,20 @@ value is its starting price in US dollars.
 ## Brand
 
 - **Mark**: three square pixels breaking away from a slanted "P", redrawn as
-  flat vector shapes from the original artwork (`MARK_PATH` in
-  `src/components/logo.tsx`). It takes `currentColor`, so it is violet on light
-  backgrounds and white on navy. The original's gradient is dropped to fit the
-  solid palette.
+  flat vector shapes from the original artwork (`MARK_LETTER_PATH` and
+  `MARK_PIXELS_PATH` in `src/components/logo.tsx`). The "P" takes
+  `currentColor` (ink on light backgrounds, paper on ink); the three pixels are
+  always ember. The original's gradient is dropped to fit the solid palette.
 - **Lockup** (`Logo` in the same file): the mark beside "PIXEL" over "STUDIOS",
   tracked so both lines are exactly the same width, like the original logo.
   Header and footer use it.
-- **App icon**: the white mark on a violet rounded tile (`src/app/icon.svg`).
+- **App icon**: the paper "P" with ember pixels on an ink rounded tile
+  (`src/app/icon.svg`).
   After changing it, run `npm run icons` to rebuild `favicon.ico`,
   `apple-icon.png` and the manifest icons in `public/`. The mark's path is in
   two files, `logo.tsx` (header, footer, share image) and `icon.svg` (every
   icon): change both together.
-- **Founder card**: the "Working together" section shows initials (VA) in a
-  violet tile until there is a photo.
-- **Share image** (`share-image.png/route.tsx`): drawn at build time in Manrope,
+- **Share image** (`share-image.png/route.tsx`): drawn at build time in Geist,
   from static font files in `assets/fonts/` (Open Font License, see
   `assets/fonts/OFL.txt`).
 
@@ -176,8 +177,8 @@ src/
 │   └── globals.css                # the palette, band themes, type scale, motion
 ├── components/
 │   ├── site-nav.tsx · site-footer.tsx · logo.tsx
-│   ├── home/                      # hero, selected work, services, chatbot spotlight,
-│   │                              # process, pricing section, why, FAQ, CTA
+│   ├── home/                      # hero + pixel-field (canvas), process (workflow),
+│   │                              # selected work, offerings, chatbot spotlight, FAQ, CTA
 │   ├── work/                      # project row, screenshot image
 │   ├── pricing/                   # package grid, price tag
 │   ├── contact/                   # brief form
@@ -192,11 +193,11 @@ src/
     ├── metadata.ts                # per-page title, canonical URL and link preview
     ├── pricing.ts                 # packages and prices
     ├── projects.ts                # project data and screenshots
-    ├── services.ts                # services, process, commitments, FAQ
+    ├── services.ts                # services, process, FAQ
     └── assistant.ts               # the site assistant's answers (no AI, no network)
 public/work/                       # real screenshots of the two live sites (WebP)
 public/icon-*.png                  # manifest icons (generated)
-assets/fonts/                      # Manrope for the share image + licence
+assets/fonts/                      # Geist for the share image + licence
 scripts/make-icons.mjs             # builds every bitmap icon from icon.svg
 ```
 
@@ -206,48 +207,59 @@ Exactly **seven solid colours**, defined once in `src/app/globals.css` under
 `@theme`. Tailwind's default colours are switched off (`--color-*: initial`),
 so these are the only colours any utility class can produce.
 
-| Token   | Value     | Role                                      |
-| ------- | --------- | ----------------------------------------- |
-| navy    | `#0B1B34` | Text, dark sections, footer               |
-| violet  | `#6230F6` | Brand (from the logo): buttons, links, accents |
-| white   | `#FFFFFF` | Page background                           |
-| mist    | `#EEF2F8` | Alternate section background, frames      |
-| slate   | `#526078` | Secondary text                            |
-| line    | `#D2D9E5` | Hairline borders (never text)             |
-| amber   | `#FFB020` | Highlight, on navy only                   |
+| Token | Value     | Role                                                  | From      |
+| ----- | --------- | ----------------------------------------------------- | --------- |
+| ink   | `#262422` | Text, dark sections, header, footer                   | Endosia   |
+| paper | `#FCFCF5` | Page background, text on ink                          | Hallway   |
+| sand  | `#F4F3EF` | Alternate section background, frames                  | Endosia   |
+| stone | `#6D6D6D` | Secondary text on paper and sand                      | Hallway   |
+| ash   | `#D6D2C8` | Hairlines; secondary text on ink                      | derived   |
+| ember | `#FF5024` | Accent: buttons, highlights, the logo's pixels        | Endosia   |
+| clay  | `#CC7240` | The hero animation's warm trail only (never text)     | Endosia   |
 
-Measured contrast (WCAG): navy on white 17.2, slate on white 6.4, slate on mist
-5.7, violet on white 6.4, violet on mist 5.7, white on violet 6.4, mist on
-violet 5.7, white on navy 17.2, amber on navy 9.4, mist on navy 15.3.
+The palette comes from five reference palettes (Hallway, Endosia, Fathum,
+Ontology, Sprezza): Endosia's ink, ember, clay and sand with Hallway's paper
+and stone. Ash is a warm light grey that sits between them.
+
+Measured contrast (WCAG): ink on paper 15.0, ink on sand 13.9, stone on paper
+5.0, stone on sand 4.7, paper on ink 15.0, ash on ink 10.3, ember on ink 4.7,
+ink on ember 4.7.
 
 Rules:
 
 - **No gradients, no transparency, no shadows, no filters.** Hover states swap
   one palette colour for another. Depth comes from 1px lines and frames.
-- **Bands.** A section sets `data-band="white" | "mist" | "navy" | "violet"`
+- **Bands.** A section sets `data-band="paper" | "sand" | "ink" | "ember"`
   (use the `Section` component). Each band defines its text, muted, rule,
   accent, focus-ring and button colours as CSS variables, so the right pairing
   is chosen per background, never per component.
-- **Pairings to avoid:** white text on amber (1.8:1), slate or violet text on
-  navy (2.6–2.7:1), navy or amber on violet (2.7 and 3.5:1). Amber is a fill,
-  or text on navy only.
+- **Ember is a fill, or text on ink.** Never ember text on paper or sand (3.2
+  and 2.9:1), never paper text on ember (3.2:1): buttons are ember with ink
+  text. Stone is never text on ink (3.0:1); ash takes that job. Clay never
+  carries text.
 - **Changing the palette** means editing the `@theme` tokens and the
   `[data-band]` blocks in `globals.css`, plus the hex values in `icon.svg`
   (then `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
-  `manifest.ts` and the `themeColor` in `layout.tsx`.
+  `manifest.ts`, `home/pixel-field.tsx` and the `themeColor` in `layout.tsx`.
 
-Typography: **Manrope** for headings and body (weight and size create the
-hierarchy), **DM Mono** for small labels. Helpers: `title-xl/lg/md`, `lead`,
-`prose-copy`, `eyebrow`, `wrap` (page column), `section-y` (vertical rhythm).
+Typography: **Geist** for headings and body, **Geist Mono** for small labels
+(both through `next/font`, self-hosted at build time). Sizes are fluid
+(`clamp()` from a `rem` value plus a little `vw`, so zoom still works);
+headings are semibold with tighter tracking the larger they get (−0.02 to
+−0.04em), body text is never tracked, and paragraphs stop at about 65
+characters. Spacing steps are multiples of 8px. Helpers: `title-display`,
+`title-xl/lg/md`, `lead`, `prose-copy`, `eyebrow`, `wrap` (page column),
+`section-y` (vertical rhythm).
 
 ## Layout patterns
 
 | Pattern                                  | Where                                      |
 | ---------------------------------------- | ------------------------------------------ |
 | Sticky top bar + one CTA button          | `site-nav.tsx`                             |
-| Hero with a real screenshot + phone view | `home/hero.tsx`                            |
+| Full-screen hero with a live pixel field | `home/hero.tsx`, `home/pixel-field.tsx`    |
+| Workflow line that draws itself          | `home/process.tsx`                         |
 | Project rows with browser + phone frames | `work/project-row.tsx`                     |
-| Ruled columns, not boxed cards           | `home/services-preview.tsx`, `process.tsx` |
+| Ruled rows, not boxed cards              | `home/offerings.tsx`                       |
 | Pricing cards aligned row by row         | `pricing/package-grid.tsx` (CSS subgrid)   |
 | Two-column FAQ + accordion               | `home/faq.tsx`, `ui/accordion.tsx`         |
 | Closing CTA band                         | `home/contact-cta.tsx`                     |
@@ -256,8 +268,16 @@ hierarchy), **DM Mono** for small labels. Helpers: `title-xl/lg/md`, `lead`,
 
 Deliberately restrained, and nothing waits on JavaScript to become visible.
 
-- **Hero and page headers** use a short CSS fade-and-rise, so the largest text
-  paints straight away.
+- **Hero pixel field** (`home/pixel-field.tsx`): a canvas grid of solid
+  palette squares that grow and shrink (no fades). On load the "P" of the logo
+  assembles from pixels; the pointer leaves a warm trail, a click or tap sends
+  out a ring, and a few sparks come and go. The text sits on quiet zones the
+  field keeps clear. It pauses when the hero is off screen or the tab is
+  hidden, runs at 30 frames a second on touch screens, and draws one still
+  frame with `prefers-reduced-motion`. It is decorative and hidden from screen
+  readers.
+- **Hero headline**: each word rises out of its own mask (CSS only, so it
+  never waits for JavaScript). Page headers use a short CSS fade-and-rise.
 - **Scroll reveals** (`motion/reveal.tsx`): the server HTML hides nothing.
   After the page loads, only blocks that are still below the fold are hidden,
   and each fades in once as it scrolls into view. Keyboard focus reveals a
@@ -348,31 +368,36 @@ to the right page.
 
 ## Verification
 
-Last full pass: 9 December 2026, after the Pixel Studios rebrand, on a
-production build, in Chromium only (not yet tested in Safari or Firefox).
+Last full pass: 9 December 2026, after the palette and home page redesign, on
+a production build, in Chromium only (not yet tested in Safari or Firefox).
 
-- **Lighthouse** (mobile, slow 4G, 4× slower CPU, real throttling) on `/`,
-  `/about`, `/pricing` and `/privacy`:
-  - Accessibility, Best Practices and SEO: 100 on every page tested.
-  - Performance: 95–98.
-  - Largest Contentful Paint: 1.6–1.7 s. Layout shift: 0.
-- **Contrast:** 1,158 text nodes on 11 pages at desktop and phone widths, all
-  at WCAG AA or better. 367 more checks covered hover states, focus rings, the
-  open assistant, and the form's error and confirmation messages: all passed.
+- **Lighthouse** on `/` (DevTools throttling):
+  - Mobile (slow 4G, 4× slower CPU): Performance 96, Accessibility, Best
+    Practices and SEO 100. Largest Contentful Paint 1.7–1.8 s, layout shift 0.
+  - Desktop: 100 in all four categories.
+- **Contrast:** 1,957 text nodes on 11 pages at desktop and phone widths, all
+  at WCAG AA or better (checked after every scroll reveal has run). 353 more
+  checks covered hover states, focus rings, the open assistant, and the form's
+  error and confirmation messages: all passed.
 - **Palette:** every computed colour on every page is one of the seven tokens,
   with no gradients, transparency, shadows or filters.
 - **Behaviour:** navigation, the mobile menu, the FAQ, all links, the
   assistant (including questions about the studio), the brief form (with and
   without contact details) and the no-JavaScript fallbacks. Every page at 320,
   390, 768, 1024 and 1440 px with no sideways scrolling.
+- **Home page:** sections in order (hero, workflow, work, services, chatbot,
+  FAQ, CTA); no prices, screenshots or project names in the hero; no prices
+  in "I can help you with"; the hero canvas animates, and stands still with
+  reduced motion; the chat button never covers the hero's bottom bar.
+- **GitHub Pages export:** built with `GITHUB_PAGES=true` and served under
+  `/portfolio-site/` like Pages does: every page, asset and link works.
 - **Metadata:** every page has its own title, description, canonical URL and
   share image; unknown pages return a real 404 titled "Page not found".
 
 ## Still to do
 
 - **Contact details** are empty (see "Before you publish").
-- **A photo** for the founder card and the About page would build more trust
-  than initials.
+- **A photo** on the About page would build more trust.
 - The Chandra Estates demo is hosted on GitHub Pages, so its address shows the
   GitHub account name. A custom domain or a Vercel deploy would look more
   professional.

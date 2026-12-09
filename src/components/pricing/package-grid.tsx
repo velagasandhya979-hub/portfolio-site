@@ -9,14 +9,14 @@ function PackageCard({ item }: { item: Package }) {
 
   return (
     <article
-      data-band={featured ? "navy" : "white"}
+      data-band={featured ? "ink" : "paper"}
       aria-label={featured ? `${item.name} (recommended)` : item.name}
-      className={`band flex h-full flex-col rounded-xl border p-6 sm:p-7 xl:row-span-6 xl:grid xl:grid-rows-subgrid ${featured ? "border-navy" : "border-line"}`}
+      className={`band flex h-full flex-col rounded-xl border p-6 sm:p-7 xl:row-span-6 xl:grid xl:grid-rows-subgrid ${featured ? "border-ink" : "border-ash"}`}
     >
       <div className="flex min-h-7 flex-wrap content-start items-center justify-between gap-2">
-        <h3 className="text-lg font-bold tracking-tight">{item.name}</h3>
+        <h3 className="text-lg font-semibold tracking-tight">{item.name}</h3>
         {featured ? (
-          <span className="rounded bg-amber px-2 py-1 font-mono text-[0.65rem] font-medium uppercase leading-none tracking-[0.1em] text-navy">
+          <span className="rounded bg-ember px-2 py-1 font-mono text-[0.65rem] font-medium uppercase leading-none tracking-[0.1em] text-ink">
             Recommended
           </span>
         ) : null}
@@ -59,12 +59,12 @@ export function PackageGrid({ showEveryProject = true }: { showEveryProject?: bo
 
       <Reveal className="mt-5">
         <article
-          data-band="white"
+          data-band="paper"
           aria-label={customProject.name}
-          className="band grid gap-6 rounded-xl border border-line p-6 sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-10"
+          className="band grid gap-6 rounded-xl border border-ash p-6 sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-10"
         >
           <div className="lg:col-span-4">
-            <h3 className="text-lg font-bold tracking-tight">{customProject.name}</h3>
+            <h3 className="text-lg font-semibold tracking-tight">{customProject.name}</h3>
             <p className="muted mt-2 text-[0.95rem] leading-relaxed">{customProject.summary}</p>
           </div>
           <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:col-span-5">
@@ -87,7 +87,7 @@ export function PackageGrid({ showEveryProject = true }: { showEveryProject?: bo
       {showEveryProject ? (
         <Reveal className="mt-14 grid gap-8 border-t pt-10 rule lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h3 className="text-lg font-bold tracking-tight">Every project includes</h3>
+            <h3 className="text-lg font-semibold tracking-tight">Every project includes</h3>
             <p className="muted mt-2 max-w-sm text-[0.95rem] leading-relaxed">{pricing.promise}</p>
           </div>
           <CheckList

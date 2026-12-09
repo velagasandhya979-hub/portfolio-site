@@ -77,7 +77,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <main id="main" className="flex-1">
-      <Section tone="mist" className="border-b rule">
+      <Section tone="sand" className="border-b rule">
         <header className="wrap pb-14 pt-14 sm:pb-16 sm:pt-20">
           <p className="eyebrow rise flex items-center gap-3">
             <Link href="/work" className="underline-offset-4 hover:underline">
@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </header>
       </Section>
 
-      <Section tone="white" className="pt-14 sm:pt-20">
+      <Section tone="paper" className="pt-14 sm:pt-20">
         <div className="wrap">
           <Reveal>
             <div className="relative sm:pb-16 sm:pr-16">
@@ -143,7 +143,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 key={i}
                 as="p"
                 delay={i * 0.08}
-                className="text-[clamp(1.125rem,1rem+0.5vw,1.375rem)] font-semibold leading-[1.55] tracking-tight"
+                className="text-[clamp(1.125rem,1rem+0.5vw,1.375rem)] leading-[1.55]"
               >
                 {paragraph}
               </Reveal>
@@ -152,7 +152,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </Section>
 
-      <Section tone="mist" aria-labelledby="screens-title" className="section-y">
+      <Section tone="sand" aria-labelledby="screens-title" className="section-y">
         <div className="wrap">
           <Reveal>
             <p className="eyebrow">Screens</p>
@@ -186,7 +186,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </Section>
 
-      <Section tone="white" aria-labelledby="built-title" className="section-y">
+      <Section tone="paper" aria-labelledby="built-title" className="section-y">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <h2 id="built-title" className="eyebrow">
@@ -202,7 +202,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <h2 className="eyebrow">Built with</h2>
             <ul className="mt-6 flex flex-wrap gap-2.5">
               {project.stack.map((tech) => (
-                <li key={tech} className="rounded-md border border-line px-3.5 py-2 text-sm font-semibold">
+                <li key={tech} className="rounded-md border border-ash px-3.5 py-2 text-sm font-semibold">
                   {tech}
                 </li>
               ))}
@@ -218,7 +218,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       />
 
       <nav aria-label="Next project">
-        <Section tone="mist">
+        <Section tone="sand">
           <Link
             href={`/work/${next.slug}`}
             className="group wrap flex items-center justify-between gap-6 py-14 sm:py-20"

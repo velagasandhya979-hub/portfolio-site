@@ -64,13 +64,13 @@ export default function ExperimentsPage() {
       />
 
       <Lab
-        tone="white"
+        tone="paper"
         index="01"
         category="Buttons"
         title="Magnetic button"
         note="The button drifts toward your mouse and springs back. Keyboard and touch use it as a normal link."
       >
-        <div className="flex min-h-56 items-center justify-center rounded-xl border border-line bg-mist">
+        <div className="flex min-h-56 items-center justify-center rounded-xl border border-ash bg-sand">
           <Magnetic>
             <ButtonLink href="/contact" arrow>
               Start a project
@@ -80,7 +80,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="mist"
+        tone="sand"
         index="02"
         category="Text"
         title="Rolling labels"
@@ -91,7 +91,7 @@ export default function ExperimentsPage() {
             <li key={label} className="border-b rule">
               <Link
                 href="/contact"
-                className="roll-host flex items-center justify-between py-5 text-[clamp(1.5rem,3.5vw,2.5rem)] font-extrabold leading-none tracking-tight transition-colors duration-200 hover:text-violet"
+                className="roll-host flex items-center justify-between py-5 text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold leading-none tracking-tight transition-colors duration-200 hover:text-stone"
               >
                 <TextRoll>{label}</TextRoll>
                 <span aria-hidden="true" className="text-2xl">&rarr;</span>
@@ -102,7 +102,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="white"
+        tone="paper"
         index="03"
         category="Cards"
         title="Tilt card"
@@ -112,7 +112,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="mist"
+        tone="sand"
         index="04"
         category="Effects"
         title="Hover mask reveal"
@@ -122,7 +122,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="white"
+        tone="paper"
         index="05"
         category="Interactive"
         title="Drag to reorder"

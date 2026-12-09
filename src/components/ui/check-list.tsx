@@ -1,4 +1,4 @@
-/** A tick in the band's accent colour (violet on light bands, amber on navy). */
+/** A tick in the band's pixel colour (ember on paper, sand and ink; ink on ember). */
 export function Check({ className = "" }: { className?: string }) {
   return (
     <svg
