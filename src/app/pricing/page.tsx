@@ -33,8 +33,11 @@ export default function PricingPage() {
         </ButtonLink>
       </PageHeader>
 
-      <Section tone="white" aria-label="Packages" className="section-y">
+      <Section tone="white" aria-labelledby="packages-title" className="section-y">
         <div className="wrap">
+          <h2 id="packages-title" className="sr-only">
+            Packages
+          </h2>
           <PackageGrid />
         </div>
       </Section>

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { AssistantTrigger } from "@/components/assistant/assistant-trigger";
 import { BriefForm } from "@/components/contact/brief-form";
-import { BriefFormFromParams } from "@/components/contact/brief-form-from-params";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { contactChannels } from "@/lib/site";
@@ -41,10 +39,7 @@ export default function ContactPage() {
               Only the description is required. Everything else helps me reply with a useful answer.
             </p>
             <div className="mt-9">
-              {/* The fallback is the same form, so the page is complete before JavaScript runs. */}
-              <Suspense fallback={<BriefForm initialPackage={null} />}>
-                <BriefFormFromParams />
-              </Suspense>
+              <BriefForm />
             </div>
           </div>
 
@@ -88,7 +83,7 @@ export default function ContactPage() {
                 </div>
               ) : null}
 
-              <div className="mt-10 rounded-xl border border-line bg-mist p-6">
+              <div data-requires-js className="mt-10 rounded-xl border border-line bg-mist p-6">
                 <p className="font-bold">A quick question first?</p>
                 <p className="muted mt-2 text-[0.95rem] leading-relaxed">
                   Prices, timelines and how projects work, answered instantly.

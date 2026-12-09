@@ -21,6 +21,7 @@ export function AssistantTrigger({
   return (
     <button
       type="button"
+      data-requires-js
       className={buttonClasses(variant, className)}
       onClick={() =>
         window.dispatchEvent(new CustomEvent(ASSISTANT_OPEN_EVENT, { detail: { question } }))

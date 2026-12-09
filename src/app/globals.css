@@ -125,6 +125,12 @@
     color: var(--color-white);
   }
 
+  /* Every element already carries its band's ring colour, so buttons with
+     transition-colors don't fade the ring in from their text colour on focus. */
+  * {
+    outline-color: var(--ring, var(--color-blue));
+  }
+
   :focus-visible {
     outline: 3px solid var(--ring, var(--color-blue));
     outline-offset: 3px;
@@ -252,6 +258,30 @@
 
 @utility page-enter {
   animation: rise 0.45s var(--ease-out-soft) both;
+}
+
+/* Scroll reveal (components/motion/reveal.tsx). Content is visible by default;
+   JavaScript only hides blocks that are still below the fold, then fades them
+   in. Layered so a component's own utilities still win. */
+@layer components {
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+  }
+
+  [data-reveal="shown"] {
+    transition:
+      opacity 0.6s var(--ease-out-soft),
+      transform 0.6s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
 }
 
 /* ------------------------------------------------------------------

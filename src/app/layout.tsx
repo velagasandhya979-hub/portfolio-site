@@ -69,9 +69,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} h-full`}>
       <head>
-        {/* If scripts never run, don't leave animated content hidden. */}
+        {/* If scripts never run, hide the controls that need them. */}
         <noscript>
-          <style>{`[data-motion]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+          <style>{`[data-requires-js]{display:none!important}`}</style>
         </noscript>
         <script
           type="application/ld+json"

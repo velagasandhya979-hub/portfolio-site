@@ -1,69 +1,58 @@
 "use client";
 
-import { m } from "motion/react";
-import type { ReactNode } from "react";
-
-type Variant = "up" | "fade";
+import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode, type Ref } from "react";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
   /** Stagger, in seconds. */
   delay?: number;
-  variant?: Variant;
   as?: "div" | "p" | "h1" | "h2" | "h3" | "li" | "span" | "section" | "ul";
   id?: string;
-};
-
-const tags = {
-  div: m.div,
-  p: m.p,
-  h1: m.h1,
-  h2: m.h2,
-  h3: m.h3,
-  li: m.li,
-  span: m.span,
-  section: m.section,
-  ul: m.ul,
-} as const;
-
-const hidden: Record<Variant, Record<string, number>> = {
-  up: { opacity: 0, y: 16 },
-  fade: { opacity: 0 },
-};
-
-const shown: Record<Variant, Record<string, number>> = {
-  up: { opacity: 1, y: 0 },
-  fade: { opacity: 1 },
 };
 
 /**
  * Fades its content in (with a small upward move) once it scrolls into view.
  * Runs once. Deliberately subtle.
  *
- * `data-motion` lets the <noscript> rule in the root layout force the
- * content visible if JavaScript never runs, so nothing stays hidden.
+ * Visible by default: the server HTML never hides anything, so content shows
+ * at first paint even on a slow phone or with scripts off. After hydration,
+ * only blocks that are still below the fold are hidden, and they fade in as
+ * they arrive. Anything already on screen is left alone. The styles live in
+ * globals.css under "Scroll reveal".
  */
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  variant = "up",
-  as = "div",
-  id,
-}: RevealProps) {
-  const Tag = tags[as] as typeof m.div;
+export function Reveal({ children, className, delay = 0, as = "div", id }: RevealProps) {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Already on screen (or scrolled past): never hide what someone can see.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    el.dataset.reveal = "hidden";
+    const show = () => {
+      el.dataset.reveal = "shown";
+      observer.disconnect();
+      el.removeEventListener("focusin", show);
+    };
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && show(), {
+      rootMargin: "0px 0px -10% 0px",
+    });
+    observer.observe(el);
+    // Keyboard users can tab into a block that is only just on screen: show it at once.
+    el.addEventListener("focusin", show);
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("focusin", show);
+    };
+  }, []);
+
+  const Tag = as as ElementType;
+  const style = delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined;
 
   return (
-    <Tag
-      id={id}
-      data-motion
-      className={className}
-      initial={hidden[variant]}
-      whileInView={shown[variant]}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
-    >
+    <Tag ref={ref as Ref<HTMLElement>} id={id} className={className} style={style}>
       {children}
     </Tag>
   );

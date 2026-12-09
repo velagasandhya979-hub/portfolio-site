@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/button-link";
-import { allPackages, formatPrice, hasPrice, type PackageSlug } from "@/lib/pricing";
+import { allPackages, formatPrice, getPackage, hasPrice, type PackageSlug } from "@/lib/pricing";
 import { briefTargets, site } from "@/lib/site";
 
 const NOT_SURE = "not-sure";
@@ -82,15 +83,30 @@ function Field({ id, label, hint, children }: { id: string; label: string; hint?
 }
 
 /**
+ * Reads ?package=<slug> (set by the "Get started" buttons) and selects that
+ * package. Unknown values are ignored. It renders nothing: useSearchParams
+ * needs its own <Suspense> boundary on a static page, and keeping that boundary
+ * this small means the form itself is server-rendered and hydrated in place,
+ * never redrawn in the browser (which would wipe anything already typed).
+ */
+function PackageFromUrl({ onPackage }: { onPackage: (slug: PackageSlug) => void }) {
+  const slug = getPackage(useSearchParams().get("package"))?.slug;
+  useEffect(() => {
+    if (slug) onPackage(slug);
+  }, [slug, onPackage]);
+  return null;
+}
+
+/**
  * The project brief. Nothing is sent to or stored on this site: the brief is
  * written into a message that opens in the visitor's own email or WhatsApp,
  * so there is no server, database or spam to manage.
  */
-export function BriefForm({ initialPackage }: { initialPackage: PackageSlug | null }) {
+export function BriefForm() {
   const targets = briefTargets();
   const hasChannel = Boolean(targets.email || targets.whatsapp);
 
-  const [need, setNeed] = useState<string>(initialPackage ?? "");
+  const [need, setNeed] = useState<string>("");
   const [budget, setBudget] = useState("");
   const [timeline, setTimeline] = useState("");
   const [name, setName] = useState("");
@@ -100,6 +116,27 @@ export function BriefForm({ initialPackage }: { initialPackage: PackageSlug | nu
   const [sent, setSent] = useState<"email" | "whatsapp" | null>(null);
   const [copied, setCopied] = useState(false);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // The server-rendered form works before scripts load. Copy anything typed or
+  // picked by then into state once, so the first re-render doesn't wipe it.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const text = (id: string) =>
+      form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#${id}`)?.value ?? "";
+    const picked = (group: string) =>
+      form.querySelector<HTMLInputElement>(`input[name="${group}"]:checked`)?.value ?? "";
+    const restore: [string, (value: string) => void][] = [
+      [text("brief-name"), setName],
+      [text("brief-business"), setBusiness],
+      [text("brief-message"), setMessage],
+      [picked("need"), setNeed],
+      [picked("budget"), setBudget],
+      [picked("timeline"), setTimeline],
+    ];
+    for (const [value, set] of restore) if (value) set(value);
+  }, []);
 
   const needOption = needs.find((option) => option.value === need);
   const needLabel = needOption
@@ -159,7 +196,10 @@ export function BriefForm({ initialPackage }: { initialPackage: PackageSlug | nu
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-9">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-9">
+      <Suspense fallback={null}>
+        <PackageFromUrl onPackage={setNeed} />
+      </Suspense>
       <Choices legend="What do you need?" name="need" options={needs} value={need} onChange={setNeed} />
       <Choices
         legend="Budget (USD)"
@@ -238,7 +278,13 @@ export function BriefForm({ initialPackage }: { initialPackage: PackageSlug | nu
 
       {hasChannel ? (
         <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap gap-3">
+          <noscript>
+            <p className="border-l-4 border-amber bg-mist px-4 py-3 text-[0.95rem] leading-relaxed">
+              This form needs JavaScript to open your email or WhatsApp. You can also use the
+              contact details on this page.
+            </p>
+          </noscript>
+          <div data-requires-js className="flex flex-wrap gap-3">
             {targets.email ? (
               <button type="submit" name="channel" value="email" className={buttonClasses("primary")}>
                 Send by email

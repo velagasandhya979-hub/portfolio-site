@@ -13,7 +13,7 @@ function PackageCard({ item }: { item: Package }) {
       aria-label={featured ? `${item.name} (recommended)` : item.name}
       className={`band flex h-full flex-col rounded-xl border p-6 sm:p-7 xl:row-span-6 xl:grid xl:grid-rows-subgrid ${featured ? "border-navy" : "border-line"}`}
     >
-      <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
+      <div className="flex min-h-7 flex-wrap content-start items-center justify-between gap-2">
         <h3 className="text-lg font-bold tracking-tight">{item.name}</h3>
         {featured ? (
           <span className="rounded bg-amber px-2 py-1 font-mono text-[0.65rem] font-medium uppercase leading-none tracking-[0.1em] text-navy">

@@ -266,6 +266,7 @@ export function Assistant() {
       <button
         ref={launcherRef}
         type="button"
+        data-requires-js
         aria-expanded={open}
         aria-controls="site-assistant"
         aria-label={open ? "Close quick answers" : "Questions? Open quick answers"}
