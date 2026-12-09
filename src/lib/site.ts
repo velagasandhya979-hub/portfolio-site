@@ -4,13 +4,22 @@
  */
 
 export const site = {
-  name: "V.ABHIRAM",
+  name: "Pixel Studios",
+  /** The person behind the studio: footer, About page and structured data. */
+  founder: "V. Abhiram",
   /** Used in conversational copy ("message Abhiram"). */
   firstName: "Abhiram",
-  role: "Creative Technologist",
-  headline: "Turning Ideas Into Digital Reality.",
+  /** The line from the logo artwork. */
+  tagline: "Build · Automate · Grow",
+  /** What the studio offers, in a few words: page title and share image. */
+  offer: "Websites, Landing Pages & AI Chatbots",
+  headline: "Turning ideas into digital reality.",
+  /** For search results and link previews (about 150 characters). */
+  description:
+    "Websites, landing pages and AI chatbots for small businesses, designed and built by V. Abhiram. Clear prices and a fixed quote before any work starts.",
+  /** The first paragraph of the home page. */
   intro:
-    "I design and build websites, landing pages and AI chatbots for small businesses, from the first sketch to launch day.",
+    "I’m Abhiram, founder of Pixel Studios. I design and build websites, landing pages and AI chatbots for small businesses, from the first sketch to launch day.",
   /** Shows "Taking new projects" in the hero. Set to false when you're fully booked. */
   available: true,
   nav: [

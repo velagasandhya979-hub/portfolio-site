@@ -5,8 +5,9 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { Assistant } from "@/components/assistant/assistant";
 import { MotionProvider } from "@/components/motion/providers";
-import { site } from "@/lib/site";
+import { contactChannels, site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
+import { baseOpenGraph } from "@/lib/metadata";
 
 // One text family (Manrope) for headings and body, DM Mono for small labels.
 // Both are self-hosted by next/font at build time.
@@ -23,7 +24,7 @@ const mono = DM_Mono({
   display: "swap",
 });
 
-const title = `${site.name} — ${site.role}`;
+const title = `${site.name} — ${site.offer}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,22 +32,17 @@ export const metadata: Metadata = {
     default: title,
     template: `%s — ${site.name}`,
   },
-  description: site.intro,
+  description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.name }],
-  alternates: { canonical: "/" },
-  openGraph: {
-    title,
-    description: site.intro,
-    type: "website",
-    siteName: site.name,
-    locale: "en",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: site.intro,
-  },
+  authors: [{ name: site.founder }],
+  creator: site.founder,
+  publisher: site.name,
+  appleWebApp: { title: site.name },
+  // Defaults for pages that set nothing themselves (each page sets its own
+  // canonical URL and preview through pageMetadata in src/lib/metadata.ts).
+  openGraph: { ...baseOpenGraph, title, description: site.description },
+  // X reads the Open Graph title and description when these are absent.
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -54,15 +50,36 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-// Structured data so search engines understand who and what this site is about.
+// Structured data so search engines know the site's name (shown above the
+// link in Google results), who runs it and where else it lives. Profile links
+// appear in "sameAs" automatically once they're filled in, in src/lib/site.ts.
 // "<" is escaped so the JSON can never close the script tag early.
+const profiles = contactChannels()
+  .filter((channel) => ["linkedin", "github", "instagram"].includes(channel.id))
+  .map((channel) => channel.href);
+
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  url: siteUrl,
-  description: site.intro,
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: site.name,
+      url: `${siteUrl}/`,
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: site.name,
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/icon-512.png`,
+      slogan: site.tagline,
+      description: site.description,
+      founder: { "@type": "Person", name: site.founder },
+      ...(profiles.length > 0 ? { sameAs: profiles } : {}),
+    },
+  ],
 }).replace(/</g, "\\u003c");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

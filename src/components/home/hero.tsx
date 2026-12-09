@@ -31,13 +31,13 @@ export function Hero() {
         <div className="lg:col-span-6">
           {site.available ? (
             <p className="rise inline-flex items-center gap-2.5 rounded-full border border-line py-1.5 pl-3 pr-4 text-sm font-semibold">
-              <span aria-hidden="true" className="size-2 rounded-full bg-blue" />
+              <span aria-hidden="true" className="size-2 rounded-full bg-violet" />
               Taking new projects
             </p>
           ) : null}
 
           <h1 id="hero-title" className="title-xl rise mt-6" style={delay(80)}>
-            Turning ideas into <span className="block text-blue">digital reality.</span>
+            Turning ideas into <span className="block text-violet">digital reality.</span>
           </h1>
 
           <p className="lead rise mt-6" style={delay(160)}>
@@ -59,7 +59,7 @@ export function Hero() {
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="size-4 shrink-0 text-blue"
+                  className="size-4 shrink-0 text-violet"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
@@ -87,11 +87,11 @@ export function Hero() {
           </div>
           <p className="mt-5 text-sm text-slate">
             Recent work:{" "}
-            <Link href={`/work/${first.slug}`} className="font-semibold text-navy underline underline-offset-4 hover:text-blue">
+            <Link href={`/work/${first.slug}`} className="font-semibold text-navy underline underline-offset-4 hover:text-violet">
               {first.name}
             </Link>{" "}
             ({first.kind.toLowerCase()}) and{" "}
-            <Link href={`/work/${second.slug}`} className="font-semibold text-navy underline underline-offset-4 hover:text-blue">
+            <Link href={`/work/${second.slug}`} className="font-semibold text-navy underline underline-offset-4 hover:text-violet">
               {second.name}
             </Link>{" "}
             ({second.kind.toLowerCase()}).

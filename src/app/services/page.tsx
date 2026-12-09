@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { ContactCta } from "@/components/home/contact-cta";
 import { Faq } from "@/components/home/faq";
@@ -12,12 +13,12 @@ import { Section } from "@/components/ui/section";
 import { getPackage } from "@/lib/pricing";
 import { services } from "@/lib/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Landing pages, multi-page business websites and AI chatbots, designed and built from scratch, with clear starting prices.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
@@ -54,7 +55,7 @@ export default function ServicesPage() {
                   {service.title}
                 </h2>
                 <p className="prose-copy mt-5">{service.description}</p>
-                <p className="mt-6 border-l-2 border-blue pl-4 text-[0.975rem] leading-relaxed">
+                <p className="mt-6 border-l-2 border-violet pl-4 text-[0.975rem] leading-relaxed">
                   <span className="font-bold">Best for: </span>
                   <span className="muted">{service.fit}</span>
                 </p>

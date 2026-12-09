@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Logo } from "@/components/logo";
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/section";
 import { commitments } from "@/lib/services";
 import { site } from "@/lib/site";
+
+// "V. Abhiram" -> "VA", shown until there is a photo.
+const initials = site.founder.replace(/[^A-Z]/g, "");
 
 export function Why() {
   return (
@@ -17,10 +19,15 @@ export function Why() {
 
           <div className="mt-10 border-t pt-8 rule">
             <div className="flex items-center gap-4">
-              <Logo className="size-12 shrink-0" />
+              <span
+                aria-hidden="true"
+                className="grid size-12 shrink-0 place-items-center rounded-lg bg-violet text-base font-extrabold tracking-[0.04em] text-white"
+              >
+                {initials}
+              </span>
               <div>
-                <p className="font-bold">{site.name}</p>
-                <p className="muted text-sm">{site.role}</p>
+                <p className="font-bold">{site.founder}</p>
+                <p className="muted text-sm">Founder, {site.name}</p>
               </div>
             </div>
             <p className="prose-copy mt-5">

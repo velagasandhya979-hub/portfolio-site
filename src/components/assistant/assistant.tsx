@@ -161,7 +161,7 @@ export function Assistant() {
                 message.from === "user" ? (
                   <p
                     key={message.id}
-                    className="max-w-[85%] self-end rounded-lg rounded-br-sm bg-blue px-3.5 py-2.5 text-[0.925rem] leading-snug text-white [overflow-wrap:anywhere]"
+                    className="max-w-[85%] self-end rounded-lg rounded-br-sm bg-violet px-3.5 py-2.5 text-[0.925rem] leading-snug text-white [overflow-wrap:anywhere]"
                   >
                     <span className="sr-only">You: </span>
                     {message.reply.text}
@@ -180,7 +180,7 @@ export function Assistant() {
                                 href={link.href}
                                 target={link.href.startsWith("http") ? "_blank" : undefined}
                                 rel="noopener noreferrer"
-                                className="inline-flex h-8 items-center rounded-md border border-blue px-3 text-[0.8rem] font-bold text-blue transition-colors hover:bg-blue hover:text-white"
+                                className="inline-flex h-8 items-center rounded-md border border-violet px-3 text-[0.8rem] font-bold text-violet transition-colors hover:bg-violet hover:text-white"
                               >
                                 {link.label}
                               </a>
@@ -188,7 +188,7 @@ export function Assistant() {
                               <Link
                                 href={link.href}
                                 onClick={() => close(false)}
-                                className="inline-flex h-8 items-center rounded-md border border-blue px-3 text-[0.8rem] font-bold text-blue transition-colors hover:bg-blue hover:text-white"
+                                className="inline-flex h-8 items-center rounded-md border border-violet px-3 text-[0.8rem] font-bold text-violet transition-colors hover:bg-violet hover:text-white"
                               >
                                 {link.label}
                               </Link>
@@ -243,12 +243,12 @@ export function Assistant() {
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 placeholder="Ask about prices, timelines…"
-                className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-white px-3.5 text-[0.95rem] text-navy placeholder:text-slate focus-visible:border-blue"
+                className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-white px-3.5 text-[0.95rem] text-navy placeholder:text-slate focus-visible:border-violet"
               />
               <button
                 type="submit"
                 disabled={draft.trim().length === 0}
-                className="grid size-11 shrink-0 place-items-center rounded-lg bg-blue text-white transition-colors hover:bg-navy disabled:bg-line disabled:text-slate"
+                className="grid size-11 shrink-0 place-items-center rounded-lg bg-violet text-white transition-colors hover:bg-navy disabled:bg-line disabled:text-slate"
               >
                 <span className="sr-only">Send</span>
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -271,7 +271,7 @@ export function Assistant() {
         aria-controls="site-assistant"
         aria-label={open ? "Close quick answers" : "Questions? Open quick answers"}
         onClick={() => (open ? close(false) : setOpen(true))}
-        className="fixed bottom-4 right-3 z-40 inline-flex h-13 items-center gap-2 rounded-full border-2 border-white bg-navy px-4 text-[0.95rem] font-bold text-white transition-colors hover:bg-blue sm:bottom-6 sm:right-6 sm:pr-5"
+        className="fixed bottom-4 right-3 z-40 inline-flex h-13 items-center gap-2 rounded-full border-2 border-white bg-navy px-4 text-[0.95rem] font-bold text-white transition-colors hover:bg-violet sm:bottom-6 sm:right-6 sm:pr-5"
       >
         {open ? <CloseIcon className="size-5" /> : <ChatIcon className="size-5" />}
         <span aria-hidden="true" className="hidden sm:inline">

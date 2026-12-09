@@ -96,10 +96,9 @@ export function SiteNav() {
             href="/"
             onClick={() => setOpen(false)}
             aria-label={`${site.name} — home`}
-            className="flex items-center gap-3 rounded-lg"
+            className="flex items-center rounded-lg"
           >
-            <Logo className="size-9" />
-            <span className="text-[0.95rem] font-extrabold tracking-[0.04em]">{site.name}</span>
+            <Logo />
           </Link>
 
           <nav aria-label="Primary" className="hidden md:block">
@@ -113,8 +112,8 @@ export function SiteNav() {
                       aria-current={active ? "page" : undefined}
                       className={`border-b-2 py-1 text-[0.95rem] font-semibold transition-colors duration-200 ${
                         active
-                          ? "border-blue text-blue"
-                          : "border-transparent hover:text-blue"
+                          ? "border-violet text-violet"
+                          : "border-transparent hover:text-violet"
                       }`}
                     >
                       {item.label}
@@ -185,7 +184,7 @@ export function SiteNav() {
                           aria-current={active ? "page" : undefined}
                           onClick={() => setOpen(false)}
                           className={`flex items-baseline gap-4 py-4 text-2xl font-extrabold tracking-tight ${
-                            active ? "text-blue" : ""
+                            active ? "text-violet" : ""
                           }`}
                         >
                           <span className="font-mono text-xs font-medium text-slate">

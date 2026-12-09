@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { AssistantTrigger } from "@/components/assistant/assistant-trigger";
 import { BriefForm } from "@/components/contact/brief-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { contactChannels } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Start a project",
   description:
     "Send a short project brief for a landing page, website or AI chatbot, and get a reply with questions or a fixed quote.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const nextSteps = [
   { title: "I read your brief", text: "And reply personally, usually with a few questions about your business." },
@@ -73,7 +74,7 @@ export default function ContactPage() {
                           <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] muted">
                             {channel.label}
                           </span>
-                          <span className="font-bold [overflow-wrap:anywhere] group-hover:text-blue">
+                          <span className="font-bold [overflow-wrap:anywhere] group-hover:text-violet">
                             {channel.display}
                           </span>
                         </a>

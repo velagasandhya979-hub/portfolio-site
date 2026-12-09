@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export type ButtonVariant = "primary" | "secondary";
 
 // Colours come from the surrounding band (see globals.css), so the same
-// button is blue on white, amber on navy and white on blue.
+// button is violet on white, amber on navy and white on violet.
 const variants: Record<ButtonVariant, string> = {
   primary:
     "bg-[var(--btn-bg)] text-[var(--btn-fg)] hover:bg-[var(--btn-hover-bg)] hover:text-[var(--btn-hover-fg)]",

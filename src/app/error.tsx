@@ -33,7 +33,7 @@ export default function ErrorPage({
           <button
             type="button"
             onClick={() => retry()}
-            className="mt-9 h-12 cursor-pointer rounded-lg bg-blue px-6 text-[0.95rem] font-bold text-white transition-colors duration-200 hover:bg-navy"
+            className="mt-9 h-12 cursor-pointer rounded-lg bg-violet px-6 text-[0.95rem] font-bold text-white transition-colors duration-200 hover:bg-navy"
           >
             Try again
           </button>

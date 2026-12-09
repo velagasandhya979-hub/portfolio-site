@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/home/contact-cta";
@@ -26,12 +27,11 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
 
-  return {
+  return pageMetadata({
     title: `${project.name}: case study`,
     description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { title: project.name, description: project.summary },
-  };
+    path: `/work/${project.slug}`,
+  });
 }
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;

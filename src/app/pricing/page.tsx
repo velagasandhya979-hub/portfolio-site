@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ContactCta } from "@/components/home/contact-cta";
 import { Faq } from "@/components/home/faq";
 import { Reveal } from "@/components/motion/reveal";
@@ -9,12 +10,12 @@ import { Section } from "@/components/ui/section";
 import { extras, pricing } from "@/lib/pricing";
 import { faq } from "@/lib/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
     "Starting prices for landing pages, AI chatbots and business websites, with a fixed quote before any work starts.",
-  alternates: { canonical: "/pricing" },
-};
+  path: "/pricing",
+});
 
 // The pricing page answers the money questions first.
 const pricingIds = ["cost", "time", "revisions", "ownership", "international"];

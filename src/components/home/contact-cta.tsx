@@ -12,7 +12,7 @@ export function ContactCta({
   href?: string;
 }) {
   return (
-    <Section tone="blue" aria-labelledby="cta-title" className="section-y">
+    <Section tone="violet" aria-labelledby="cta-title" className="section-y">
       <div className="wrap">
         <Reveal className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <div>

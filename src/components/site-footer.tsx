@@ -12,14 +12,13 @@ export function SiteFooter() {
     <footer data-band="navy" className="band">
       <div className="wrap grid gap-12 pb-12 pt-16 sm:pt-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Link href="/" aria-label={`${site.name} — home`} className="inline-flex items-center gap-3">
-            <Logo variant="white" className="size-9" />
-            <span className="text-[0.95rem] font-extrabold tracking-[0.04em]">{site.name}</span>
+          <Link href="/" aria-label={`${site.name} — home`} className="inline-flex rounded-lg">
+            <Logo tone="light" />
           </Link>
           <p className="mt-6 max-w-xs text-xl font-bold leading-snug tracking-tight">
             {site.headline}
           </p>
-          <p className="eyebrow mt-4">{site.role}</p>
+          <p className="eyebrow mt-4">{site.tagline}</p>
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
@@ -82,11 +81,19 @@ export function SiteFooter() {
       </div>
 
       <div className="wrap">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t rule py-6 text-sm">
-          <p className="muted">&copy; 2026 {site.name}. All rights reserved.</p>
-          <a href="#main" className="font-semibold underline-offset-4 hover:underline">
-            Back to top
-          </a>
+        {/* Kept to the left: the floating "Questions?" button sits bottom-right. */}
+        <div className="flex flex-wrap items-center gap-x-10 gap-y-3 border-t rule py-6 text-sm">
+          <p className="muted">
+            &copy; 2026 {site.name} &middot; Founded by {site.founder}
+          </p>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="font-semibold underline-offset-4 hover:underline">
+              Privacy
+            </Link>
+            <a href="#main" className="font-semibold underline-offset-4 hover:underline">
+              Back to top
+            </a>
+          </div>
         </div>
       </div>
     </footer>

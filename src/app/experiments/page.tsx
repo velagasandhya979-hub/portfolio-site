@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Magnetic } from "@/components/experiments/magnetic-button";
@@ -11,12 +12,12 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Section, type Tone } from "@/components/ui/section";
 import { TextRoll } from "@/components/ui/text-roll";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Experiments",
   description:
     "A small lab of interface experiments: magnetic buttons, rolling text, tilt cards, hover masks and drag-to-reorder lists.",
-  alternates: { canonical: "/experiments" },
-};
+  path: "/experiments",
+});
 
 function Lab({
   tone,
@@ -90,7 +91,7 @@ export default function ExperimentsPage() {
             <li key={label} className="border-b rule">
               <Link
                 href="/contact"
-                className="roll-host flex items-center justify-between py-5 text-[clamp(1.5rem,3.5vw,2.5rem)] font-extrabold leading-none tracking-tight transition-colors duration-200 hover:text-blue"
+                className="roll-host flex items-center justify-between py-5 text-[clamp(1.5rem,3.5vw,2.5rem)] font-extrabold leading-none tracking-tight transition-colors duration-200 hover:text-violet"
               >
                 <TextRoll>{label}</TextRoll>
                 <span aria-hidden="true" className="text-2xl">&rarr;</span>

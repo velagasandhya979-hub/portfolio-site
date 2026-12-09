@@ -5,12 +5,12 @@
    transparent tints, no coloured shadows.
 
      navy    #0B1B34  text, dark sections, footer
-     blue    #1F4FDB  brand colour: buttons, links, small accents
+     violet  #6230F6  brand colour (from the logo): buttons, links, accents
      white   #FFFFFF  page background
      mist    #EEF2F8  alternate section background, mockups
      slate   #526078  secondary text
      line    #D2D9E5  hairline borders (never text)
-     amber   #FFB020  highlight, used on navy only (and the logo dot)
+     amber   #FFB020  highlight, used on navy only
 
    Tailwind's default colours are switched off below (`--color-*: initial`),
    so these seven are the only colours the utilities can produce. Anything
@@ -20,10 +20,11 @@
    focus and button colours, so the right pairing is chosen per background
    instead of per component. Measured contrast (WCAG):
      navy on white 17.2 · navy on mist 15.3 · slate on white 6.4 · slate on mist 5.7
-     blue on white 6.6 · blue on mist 5.8 · white on blue 6.6 · white on navy 17.2
-     amber on navy 9.4 · navy on amber 9.4 · mist on navy 15.3 · mist on blue 5.8
-   Rules that follow from it: never white on amber, never slate or blue text
-   on navy, amber only as a fill or text on navy.
+     violet on white 6.4 · violet on mist 5.7 · white on violet 6.4 · white on navy 17.2
+     amber on navy 9.4 · navy on amber 9.4 · mist on navy 15.3 · mist on violet 5.7
+   Rules that follow from it: never white on amber, never slate or violet text
+   on navy (violet on navy is only 2.7), never navy or amber on violet, amber
+   only as a fill or text on navy.
    ------------------------------------------------------------------ */
 
 @theme inline {
@@ -35,7 +36,7 @@
   --color-*: initial;
 
   --color-navy: #0b1b34;
-  --color-blue: #1f4fdb;
+  --color-violet: #6230f6;
   --color-white: #ffffff;
   --color-mist: #eef2f8;
   --color-slate: #526078;
@@ -56,9 +57,9 @@
   --fg: var(--color-navy);
   --muted: var(--color-slate);
   --rule: var(--color-line);
-  --accent: var(--color-blue);
-  --ring: var(--color-blue);
-  --btn-bg: var(--color-blue);
+  --accent: var(--color-violet);
+  --ring: var(--color-violet);
+  --btn-bg: var(--color-violet);
   --btn-fg: var(--color-white);
   --btn-hover-bg: var(--color-navy);
   --btn-hover-fg: var(--color-white);
@@ -72,7 +73,7 @@
   --bg: var(--color-navy);
   --fg: var(--color-white);
   --muted: var(--color-mist);
-  --rule: var(--color-blue);
+  --rule: var(--color-violet);
   --accent: var(--color-amber);
   --ring: var(--color-amber);
   --btn-bg: var(--color-amber);
@@ -81,8 +82,8 @@
   --btn-hover-fg: var(--color-navy);
 }
 
-[data-band="blue"] {
-  --bg: var(--color-blue);
+[data-band="violet"] {
+  --bg: var(--color-violet);
   --fg: var(--color-white);
   --muted: var(--color-mist);
   --rule: var(--color-mist);
@@ -121,18 +122,18 @@
   }
 
   ::selection {
-    background: var(--color-blue);
+    background: var(--color-violet);
     color: var(--color-white);
   }
 
   /* Every element already carries its band's ring colour, so buttons with
      transition-colors don't fade the ring in from their text colour on focus. */
   * {
-    outline-color: var(--ring, var(--color-blue));
+    outline-color: var(--ring, var(--color-violet));
   }
 
   :focus-visible {
-    outline: 3px solid var(--ring, var(--color-blue));
+    outline: 3px solid var(--ring, var(--color-violet));
     outline-offset: 3px;
   }
 

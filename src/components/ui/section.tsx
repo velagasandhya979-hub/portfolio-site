@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-export type Tone = "white" | "mist" | "navy" | "blue";
+export type Tone = "white" | "mist" | "navy" | "violet";
 
 type SectionProps = ComponentPropsWithoutRef<"section"> & {
   /** Which colour band this section sits on (see [data-band] in globals.css). */

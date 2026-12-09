@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Capabilities } from "@/components/home/capabilities";
 import { ContactCta } from "@/components/home/contact-cta";
 import { Reveal } from "@/components/motion/reveal";
@@ -7,11 +8,11 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: `${site.name} is a creative technologist who designs and builds websites, landing pages and AI chatbots.`,
-  alternates: { canonical: "/about" },
-};
+  description: `${site.name} is the one-person studio of ${site.founder}, who designs and builds websites, landing pages and AI chatbots for small businesses.`,
+  path: "/about",
+});
 
 const principles = [
   {
@@ -36,8 +37,8 @@ export default function AboutPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="About"
-        title="A creative technologist."
-        intro={`I’m ${site.firstName}. I design and build websites, landing pages and AI chatbots for small businesses, and I handle every project myself, from the first sketch to launch day.`}
+        title="The person behind Pixel Studios."
+        intro={`I’m ${site.founder}. ${site.name} is my one-person studio: I design and build websites, landing pages and AI chatbots for small businesses, and I handle every project myself, from the first sketch to launch day.`}
       >
         <ButtonLink href="/contact" arrow>
           Start a project

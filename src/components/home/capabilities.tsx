@@ -20,7 +20,7 @@ export function Capabilities() {
               <ul className="mt-5 flex flex-col gap-2.5">
                 {group.items.map((item) => (
                   <li key={item} className="flex items-center gap-3 text-[0.975rem] font-medium">
-                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-blue" />
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-violet" />
                     {item}
                   </li>
                 ))}

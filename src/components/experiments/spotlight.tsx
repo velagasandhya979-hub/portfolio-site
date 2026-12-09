@@ -39,7 +39,7 @@ export function Spotlight() {
       <p className={textClass}>{words}</p>
       <motion.p
         aria-hidden="true"
-        className={`${textClass} bg-blue text-white`}
+        className={`${textClass} bg-violet text-white`}
         style={{ clipPath: clip }}
       >
         {words}

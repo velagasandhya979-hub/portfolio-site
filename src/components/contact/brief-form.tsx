@@ -23,10 +23,10 @@ const timelines = ["As soon as possible", "Within a month", "In 1–3 months", "
 const LIMITS = { name: 80, business: 120, message: 1500 };
 
 const chip =
-  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-[0.925rem] font-semibold transition-colors hover:border-navy peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue";
+  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-[0.925rem] font-semibold transition-colors hover:border-navy peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-violet";
 
 const field =
-  "w-full rounded-lg border border-line bg-white px-4 text-base text-navy placeholder:text-slate focus-visible:border-blue";
+  "w-full rounded-lg border border-line bg-white px-4 text-base text-navy placeholder:text-slate focus-visible:border-violet";
 
 function Choices({
   legend,

@@ -231,9 +231,9 @@ const intents: Intent[] = [
   },
   {
     id: "who",
-    keywords: ["who are you", "who is", "about you", "yourself", "abhiram", "experience", "background", "freelancer", "team", "agency"],
+    keywords: ["who are you", "who is", "about you", "yourself", "abhiram", "experience", "background", "freelancer", "team", "agency", "pixel studios", "pixel studio", "your studio", "founder", "who runs", "who built", "who made"],
     reply: () => ({
-      text: `${site.name} is a creative technologist who designs and builds websites, landing pages and AI chatbots, and handles every project personally, from the first sketch to launch day.`,
+      text: `${site.name} is the one-person studio of ${site.founder}. ${site.firstName} designs and builds websites, landing pages and AI chatbots for small businesses, and handles every project personally, from the first sketch to launch day.`,
       links: [{ label: "About", href: "/about" }],
     }),
   },
