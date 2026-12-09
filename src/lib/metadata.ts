@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
-/** The share image drawn by src/app/opengraph-image.tsx (same size and alt text). */
+/** The share image drawn by src/app/share-image.png/route.tsx. */
 const shareImage = {
-  url: "/opengraph-image",
+  url: "/share-image.png",
   width: 1200,
   height: 630,
   type: "image/png",

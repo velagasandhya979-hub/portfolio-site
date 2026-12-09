@@ -4,7 +4,7 @@ Website for **Pixel Studios**, the one-person studio of **V. Abhiram**:
 websites, landing pages and AI chatbots for small businesses.
 Tagline: *Build · Automate · Grow*.
 
-Built with **Next.js 16 (App Router, Cache Components)**, **TypeScript**,
+Built with **Next.js 16 (App Router)**, **TypeScript**,
 **Tailwind CSS v4** and **Motion** (the Framer Motion library).
 
 The site is built to win clients from a single visit. Every page leads to one
@@ -81,6 +81,28 @@ Open [http://localhost:3000](http://localhost:3000).
    add analytics, a form that posts to a server or an embedded chatbot, update
    `src/app/privacy/page.tsx` (and its date) first.
 
+## Deploy on GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds the site as static files and
+publishes it to `https://velagasandhya979-hub.github.io/portfolio-site/`.
+
+1. Repo **Settings → Pages → Source: GitHub Actions** (one time).
+2. Merge the work into `main`. Every push to `main` deploys; you can also run
+   it from the **Actions** tab ("Deploy to GitHub Pages" → Run workflow).
+
+The Pages build (`GITHUB_PAGES=true`) is a static export under `/portfolio-site/`
+with trailing-slash URLs. GitHub Pages can't send custom response headers, so
+the security headers in `next.config.ts` (CSP, X-Frame-Options and so on) and
+the old `/work/chandras-estates` redirect only apply on Vercel or `next start`.
+
+To try the Pages build locally:
+
+```bash
+GITHUB_PAGES=true PAGES_BASE_PATH=/portfolio-site npx next build
+```
+
+The files land in `out/`.
+
 ## Pages
 
 | Route           | What it does                                                    |
@@ -110,7 +132,7 @@ The old `/work/chandras-estates` address redirects permanently to
 | Colours, type scale, section bands       | `src/app/globals.css`                         |
 | Logo (mark and lockup)                   | `src/components/logo.tsx`, `src/app/icon.svg` |
 | Page titles, descriptions, link previews | each page's `metadata`, `src/lib/metadata.ts` |
-| Social-share image                       | `src/app/opengraph-image.tsx`                 |
+| Social-share image                       | `src/app/share-image.png/route.tsx`                 |
 
 **Pricing switches** (`src/lib/pricing.ts`): set `showPrices: false` to hide
 every price at once (each one then reads "Custom quote"). Each package's `from`
@@ -133,7 +155,7 @@ value is its starting price in US dollars.
   icon): change both together.
 - **Founder card**: the "Working together" section shows initials (VA) in a
   violet tile until there is a photo.
-- **Share image** (`opengraph-image.tsx`): drawn at build time in Manrope,
+- **Share image** (`share-image.png/route.tsx`): drawn at build time in Manrope,
   from static font files in `assets/fonts/` (Open Font License, see
   `assets/fonts/OFL.txt`).
 
@@ -149,10 +171,9 @@ src/
 │   ├── work/page.tsx              # project list
 │   ├── work/[slug]/page.tsx       # case study (prerendered per project)
 │   ├── not-found.tsx · error.tsx · global-error.tsx
-│   ├── robots.ts · sitemap.ts · manifest.ts · opengraph-image.tsx
+│   ├── robots.ts · sitemap.ts · manifest.ts · share-image.png/
 │   ├── icon.svg · favicon.ico · apple-icon.png
 │   └── globals.css                # the palette, band themes, type scale, motion
-├── proxy.ts                       # real HTTP 404 for unknown /work/<slug>
 ├── components/
 │   ├── site-nav.tsx · site-footer.tsx · logo.tsx
 │   ├── home/                      # hero, selected work, services, chatbot spotlight,
@@ -212,7 +233,7 @@ Rules:
   or text on navy only.
 - **Changing the palette** means editing the `@theme` tokens and the
   `[data-band]` blocks in `globals.css`, plus the hex values in `icon.svg`
-  (then `npm run icons`), `opengraph-image.tsx`, `global-error.tsx`,
+  (then `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
   `manifest.ts` and the `themeColor` in `layout.tsx`.
 
 Typography: **Manrope** for headings and body (weight and size create the
@@ -311,7 +332,7 @@ to the right page.
   `frame-src`) for exactly the hosts it needs, test it on a production build,
   and update the privacy page.
 - **Input handling:**
-  - `/work/<slug>` is checked against a fixed allow-list in `src/proxy.ts`.
+  - `/work/<slug>` is limited to the known slugs (`dynamicParams = false`); anything else is a 404.
   - `?package=` is checked against the package list.
   - Form and assistant inputs have length limits. Brief text is passed through
     `encodeURIComponent` before it goes into a `mailto:` or `wa.me` link.

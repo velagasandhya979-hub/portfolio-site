@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/base-path";
 import type { Shot } from "@/lib/projects";
 
 /**
@@ -18,7 +19,7 @@ export function ShotImage({
 }) {
   return (
     <Image
-      src={shot.src}
+      src={withBasePath(shot.src)}
       alt={shot.alt}
       fill
       sizes={sizes}

@@ -4,9 +4,17 @@ import { ImageResponse } from "next/og";
 import { MARK_HEIGHT, MARK_PATH, MARK_WIDTH } from "@/components/logo";
 import { site } from "@/lib/site";
 
-export const alt = `${site.name} — ${site.offer}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+/**
+ * The link-preview image, written to /share-image.png at build time.
+ *
+ * A route handler instead of the opengraph-image file convention, so the URL
+ * ends in ".png": GitHub Pages picks the content type from the extension, and
+ * some preview crawlers skip images not sent as image/png.
+ * src/lib/metadata.ts points every page at it.
+ */
+export const dynamic = "force-static";
+
+const size = { width: 1200, height: 630 };
 
 const MARK_SIZE = 58;
 
@@ -17,8 +25,8 @@ const fonts = Promise.all(
   ["manrope-600.ttf", "manrope-800.ttf"].map((file) => readFile(join(process.cwd(), "assets/fonts", file))),
 );
 
-/** Social-share preview, drawn at build time from the same palette and type as the site. */
-export default async function OpengraphImage() {
+/** Social-share preview, drawn from the same palette and type as the site. */
+export async function GET() {
   const [semiBold, extraBold] = await fonts;
 
   return new ImageResponse(

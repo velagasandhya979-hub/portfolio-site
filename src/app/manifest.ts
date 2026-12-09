@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
+import { withBasePath } from "@/lib/base-path";
 import { site } from "@/lib/site";
+
+// Generated once at build time (required for the GitHub Pages static export).
+export const dynamic = "force-static";
 
 /**
  * Name, colours and icons used when someone adds the site to a phone's home
@@ -11,14 +15,14 @@ export default function manifest(): MetadataRoute.Manifest {
     name: site.name,
     short_name: site.name,
     description: site.description,
-    start_url: "/",
+    start_url: withBasePath("/"),
     display: "browser",
     background_color: "#FFFFFF",
     theme_color: "#FFFFFF",
     icons: [
-      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: withBasePath("/icon-192.png"), sizes: "192x192", type: "image/png" },
+      { src: withBasePath("/icon-512.png"), sizes: "512x512", type: "image/png" },
+      { src: withBasePath("/icon-maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/base-path";
 import { Reveal } from "@/components/motion/reveal";
 import { PriceTag } from "@/components/pricing/price-tag";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -59,7 +60,7 @@ export function ChatbotSpotlight() {
           <figure className="mx-auto w-full max-w-[22rem]">
             <div className="overflow-hidden rounded-[1.1rem] border-4 border-white bg-white">
               <Image
-                src="/work/chandra-estates/assistant-panel.webp"
+                src={withBasePath("/work/chandra-estates/assistant-panel.webp")}
                 alt="A chat window titled Chandra Estates. The visitor asks: What kinds of properties can I look at? The assistant replies: Hi, I’m Chandra Estates’ AI assistant. You can explore houses, apartments, land, plots, and farmhouses. Are you looking to buy or rent?"
                 width={640}
                 height={1137}

@@ -13,9 +13,10 @@ import { Section } from "@/components/ui/section";
 import { ShotImage } from "@/components/work/shot-image";
 import { getNextProject, getProject, projects, type Shot } from "@/lib/projects";
 
-// Known slugs are prerendered at build time. Any other slug is turned into a
-// real 404 by src/proxy.ts before it gets here; notFound() below is the
-// backstop. (`dynamicParams` isn't available with Cache Components.)
+// Only the known slugs exist: each is prerendered at build time and any other
+// /work/<slug> is a real 404 (also on GitHub Pages, which serves 404.html).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
