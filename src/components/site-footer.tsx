@@ -1,36 +1,100 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { site } from "@/lib/site";
+import { contactChannels, site } from "@/lib/site";
+import { services } from "@/lib/services";
+
+const linkClass = "text-[0.95rem] font-medium underline-offset-4 hover:underline";
 
 export function SiteFooter() {
+  const channels = contactChannels();
+
   return (
-    <footer className="relative mt-auto border-t border-silver/10">
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <div className="flex items-center gap-3">
-          <Logo className="h-7 w-7" />
-          <div className="flex flex-col">
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.26em] text-pearl/85">
-              {site.name}
-            </span>
-            <span className="eyebrow mt-1 text-[0.6rem]">{site.role}</span>
-          </div>
+    <footer data-band="navy" className="band">
+      <div className="wrap grid gap-12 pb-12 pt-16 sm:pt-20 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Link href="/" aria-label={`${site.name} — home`} className="inline-flex rounded-lg">
+            <Logo tone="light" />
+          </Link>
+          <p className="mt-6 max-w-xs text-xl font-bold leading-snug tracking-tight">
+            {site.headline}
+          </p>
+          <p className="eyebrow mt-4">{site.tagline}</p>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {site.nav.slice(1).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-xs text-smoke transition-colors hover:text-pearl"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
+          <p className="eyebrow">Pages</p>
+          <ul className="mt-5 flex flex-col gap-3">
+            {site.nav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/experiments" className={linkClass}>
+                Experiments
+              </Link>
+            </li>
+          </ul>
         </nav>
 
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-smoke/70">
-          © {site.name}
-        </p>
+        <div className="lg:col-span-2">
+          <p className="eyebrow">Services</p>
+          <ul className="mt-5 flex flex-col gap-3">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services#${service.slug}`} className={linkClass}>
+                  {service.short}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <p className="eyebrow">Contact</p>
+          {channels.length > 0 ? (
+            <ul className="mt-5 flex flex-col gap-3">
+              {channels.map((channel) => (
+                <li key={channel.id}>
+                  <a
+                    href={channel.href}
+                    target={channel.href.startsWith("https://") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {channel.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted mt-5 text-[0.95rem] leading-relaxed">
+              Contact details are being set up.
+            </p>
+          )}
+          <Link href="/contact" className="mt-3 inline-block text-[0.95rem] font-bold accent underline-offset-4 hover:underline">
+            Start a project &rarr;
+          </Link>
+        </div>
+      </div>
+
+      <div className="wrap">
+        {/* Kept to the left: the floating "Questions?" button sits bottom-right. */}
+        <div className="flex flex-wrap items-center gap-x-10 gap-y-3 border-t rule py-6 text-sm">
+          <p className="muted">
+            &copy; 2026 {site.name} &middot; Founded by {site.founder}
+          </p>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="font-semibold underline-offset-4 hover:underline">
+              Privacy
+            </Link>
+            <a href="#main" className="font-semibold underline-offset-4 hover:underline">
+              Back to top
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

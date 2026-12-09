@@ -1,86 +1,62 @@
+import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
-
-const services = [
-  {
-    index: "01",
-    title: "Premium website design & development",
-    description:
-      "Distinctive, responsive websites with considered layouts, polished visuals, and purposeful interactions.",
-  },
-  {
-    index: "02",
-    title: "Business landing pages",
-    description:
-      "Clear, focused landing pages that explain a business or offer and guide visitors toward an action.",
-  },
-  {
-    index: "03",
-    title: "AI chatbot development",
-    description:
-      "Conversational assistants that can answer common questions, share information, and support basic customer interactions.",
-  },
-];
+import { PriceTag } from "@/components/pricing/price-tag";
+import { CheckList } from "@/components/ui/check-list";
+import { Section } from "@/components/ui/section";
+import { getPackage } from "@/lib/pricing";
+import { services } from "@/lib/services";
 
 export function ServicesPreview() {
   return (
-    <section
-      id="services"
-      aria-labelledby="services-title"
-      className="relative border-t border-silver/10"
-    >
-      <div className="mx-auto w-full max-w-[1600px] px-5 py-24 sm:px-8 sm:py-32">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-3">
-            <Reveal>
-              <p className="eyebrow mb-4 flex items-center gap-3">
-                <span className="h-px w-8 bg-ice/50" aria-hidden="true" />
-                03 — What I do
-              </p>
-            </Reveal>
-            <Reveal delay={100}>
-              <h2
-                id="services-title"
-                className="font-display text-4xl leading-none text-pearl"
-              >
-                Three ways
-                <br />
-                <span className="italic text-silver">to work together.</span>
-              </h2>
-            </Reveal>
+    <Section tone="white" aria-labelledby="services-title" className="section-y">
+      <div className="wrap">
+        <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="eyebrow">Services</p>
+            <h2 id="services-title" className="title-lg mt-4 max-w-xl">
+              Three ways I can help your business online
+            </h2>
           </div>
+          <Link
+            href="/services"
+            className="shrink-0 text-[0.95rem] font-bold accent underline-offset-4 hover:underline"
+          >
+            All services &rarr;
+          </Link>
+        </Reveal>
 
-          <ul className="lg:col-span-9">
-            {services.map((service, index) => (
+        <ul className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-3">
+          {services.map((service, i) => {
+            const item = getPackage(service.pricedBy);
+            return (
               <Reveal
-                key={service.index}
                 as="li"
-                delay={index * 90}
-                className="group border-t border-silver/10 last:border-b"
+                key={service.slug}
+                delay={i * 0.08}
+                className="flex flex-col border-t-2 border-navy pt-6"
               >
-                <div className="flex flex-col gap-4 py-8 transition-colors duration-500 sm:flex-row sm:items-baseline sm:gap-10 sm:py-10">
-                  <span className="font-mono text-[0.65rem] text-smoke transition-colors group-hover:text-ice">
-                    {service.index}
-                  </span>
-                  <div className="flex-1">
-                    <h3 className="font-display text-2xl leading-tight text-pearl sm:text-3xl">
-                      {service.title}
-                    </h3>
-                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-smoke">
-                      {service.description}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="hidden font-mono text-smoke transition-all duration-500 ease-out-soft group-hover:translate-x-1 group-hover:text-pearl sm:block"
+                <p className="font-mono text-xs font-medium accent">{service.index}</p>
+                <h3 className="title-md mt-4">{service.title}</h3>
+                <p className="prose-copy mt-3">{service.summary}</p>
+                <CheckList
+                  items={service.includes.slice(0, 3)}
+                  className="mt-6 flex flex-col gap-2.5"
+                  itemClassName="text-[0.95rem] font-medium"
+                />
+                <div className="mt-auto flex items-end justify-between gap-4 pt-8">
+                  {item ? <PriceTag item={item} /> : <span />}
+                  <Link
+                    href={`/services#${service.slug}`}
+                    className="pb-1 text-[0.95rem] font-bold accent underline-offset-4 hover:underline"
                   >
-                    →
-                  </span>
+                    Details<span className="sr-only">: {service.title}</span> &rarr;
+                  </Link>
                 </div>
               </Reveal>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
       </div>
-    </section>
+    </Section>
   );
 }

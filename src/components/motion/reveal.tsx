@@ -1,87 +1,59 @@
 "use client";
 
-import {
-  createElement,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ElementType,
-  type ReactNode,
-} from "react";
-
-type Variant = "up" | "fade" | "clip";
+import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode, type Ref } from "react";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
-  /** Stagger in milliseconds. */
+  /** Stagger, in seconds. */
   delay?: number;
-  variant?: Variant;
-  as?: ElementType;
+  as?: "div" | "p" | "h1" | "h2" | "h3" | "li" | "span" | "section" | "ul";
   id?: string;
 };
 
 /**
- * Reveals content once it enters the viewport.
+ * Fades its content in (with a small upward move) once it scrolls into view.
+ * Runs once. Deliberately subtle.
  *
- * Content is only hidden while scripts are available (`@media (scripting: enabled)`
- * in globals.css), so the page stays readable without JavaScript.
- * `prefers-reduced-motion` disables the transition in CSS.
+ * Visible by default: the server HTML never hides anything, so content shows
+ * at first paint even on a slow phone or with scripts off. After hydration,
+ * only blocks that are still below the fold are hidden, and they fade in as
+ * they arrive. Anything already on screen is left alone. The styles live in
+ * globals.css under "Scroll reveal".
  */
-export function Reveal({
-  children,
-  className = "",
-  delay = 0,
-  variant = "up",
-  as = "div",
-  id,
-}: RevealProps) {
-  const ref = useRef<HTMLElement | null>(null);
-  const [shown, setShown] = useState(false);
+export function Reveal({ children, className, delay = 0, as = "div", id }: RevealProps) {
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Already on screen (or scrolled past): never hide what someone can see.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
-    if (typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setShown(true);
-            observer.disconnect();
-          }
-        }
-      },
-      {
-        // The large top margin reveals anything the reader has already
-        // scrolled past — without it, a jump to the bottom of the page
-        // (End key, anchor link, restored scroll) skips sections and leaves
-        // them hidden forever.
-        rootMargin: "100000px 0px -10% 0px",
-        threshold: 0.12,
-      },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
+    el.dataset.reveal = "hidden";
+    const show = () => {
+      el.dataset.reveal = "shown";
+      observer.disconnect();
+      el.removeEventListener("focusin", show);
+    };
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && show(), {
+      rootMargin: "0px 0px -10% 0px",
+    });
+    observer.observe(el);
+    // Keyboard users can tab into a block that is only just on screen: show it at once.
+    el.addEventListener("focusin", show);
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("focusin", show);
+    };
   }, []);
 
-  return createElement(
-    as,
-    {
-      ref,
-      id,
-      "data-reveal": variant,
-      "data-reveal-shown": shown,
-      className,
-      style: { "--reveal-delay": `${delay}ms` } as CSSProperties,
-    },
-    children,
+  const Tag = as as ElementType;
+  const style = delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined;
+
+  return (
+    <Tag ref={ref as Ref<HTMLElement>} id={id} className={className} style={style}>
+      {children}
+    </Tag>
   );
 }

@@ -1,64 +1,116 @@
-import type { Metadata } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { ScrollProgress } from "@/components/motion/scroll-progress";
-import { site } from "@/lib/site";
+import { Assistant } from "@/components/assistant/assistant";
+import { MotionProvider } from "@/components/motion/providers";
+import { contactChannels, site } from "@/lib/site";
+import { siteUrl } from "@/lib/site-url";
+import { baseOpenGraph } from "@/lib/metadata";
 
-const sans = Inter({
+// One text family (Manrope) for headings and body, DM Mono for small labels.
+// Both are self-hosted by next/font at build time.
+const sans = Manrope({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const display = Instrument_Serif({
+const mono = DM_Mono({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
+const title = `${site.name} — ${site.offer}`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} — ${site.role}`,
+    default: title,
     template: `%s — ${site.name}`,
   },
-  description: site.intro,
+  description: site.description,
   applicationName: site.name,
-  openGraph: {
-    title: `${site.name} — ${site.role}`,
-    description: site.intro,
-    type: "website",
-  },
+  authors: [{ name: site.founder }],
+  creator: site.founder,
+  publisher: site.name,
+  appleWebApp: { title: site.name },
+  // Defaults for pages that set nothing themselves (each page sets its own
+  // canonical URL and preview through pageMetadata in src/lib/metadata.ts).
+  openGraph: { ...baseOpenGraph, title, description: site.description },
+  // X reads the Open Graph title and description when these are absent.
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = {
+  themeColor: "#FFFFFF",
+  colorScheme: "light",
+};
+
+// Structured data so search engines know the site's name (shown above the
+// link in Google results), who runs it and where else it lives. Profile links
+// appear in "sameAs" automatically once they're filled in, in src/lib/site.ts.
+// "<" is escaped so the JSON can never close the script tag early.
+const profiles = contactChannels()
+  .filter((channel) => ["linkedin", "github", "instagram"].includes(channel.id))
+  .map((channel) => channel.href);
+
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: site.name,
+      url: `${siteUrl}/`,
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: site.name,
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/icon-512.png`,
+      slogan: site.tagline,
+      description: site.description,
+      founder: { "@type": "Person", name: site.founder },
+      ...(profiles.length > 0 ? { sameAs: profiles } : {}),
+    },
+  ],
+}).replace(/</g, "\\u003c");
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${display.variable} ${mono.variable} h-full`}
-    >
-      <body className="flex min-h-full flex-col bg-void text-pearl">
-        <ScrollProgress />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-full focus:bg-pearl focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-void"
-        >
-          Skip to content
-        </a>
-        <SiteNav />
-        <div id="page-content" className="flex flex-1 flex-col">
-          {children}
-          <SiteFooter />
-        </div>
+    <html lang="en" className={`${sans.variable} ${mono.variable} h-full`}>
+      <head>
+        {/* If scripts never run, hide the controls that need them. */}
+        <noscript>
+          <style>{`[data-requires-js]{display:none!important}`}</style>
+        </noscript>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredData }}
+        />
+      </head>
+      <body className="flex min-h-full flex-col bg-white text-navy">
+        <MotionProvider>
+          <a
+            id="skip-link"
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
+          >
+            Skip to content
+          </a>
+          <SiteNav />
+          <div id="page-content" className="flex flex-1 flex-col">
+            {children}
+            <SiteFooter />
+            <Assistant />
+          </div>
+        </MotionProvider>
       </body>
     </html>
   );

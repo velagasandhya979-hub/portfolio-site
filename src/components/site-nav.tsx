@@ -2,191 +2,228 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, m } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
-import { site } from "@/lib/site";
+import { ButtonLink } from "@/components/ui/button-link";
+import { contactChannels, site } from "@/lib/site";
 
+const channels = contactChannels();
+
+// Desktop links: everything except Home (the logo) and Contact (the button).
+const navLinks = site.nav.filter((item) => item.href !== "/" && item.href !== "/contact");
+
+/**
+ * Sticky top bar: logo on the left, links in the middle, one button on the
+ * right. On small screens the links move into a full-screen menu.
+ *
+ * Accessibility of the menu:
+ * - The toggle's label and aria-expanded both change; the menu is a modal dialog.
+ * - While open, the page content and skip link are `inert`, so Tab can't
+ *   escape into them and screen readers ignore them.
+ * - Escape closes it and returns focus to the toggle; page scroll is locked
+ *   while it is open and restored on close; it closes if the window grows
+ *   to the desktop layout.
+ */
 export function SiteNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const panelRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const lastFocused = useRef<HTMLElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
-  const close = useCallback(() => setOpen(false), []);
-
-  /* Lock scroll while the menu is open, and take the page out of the
-     accessibility tree. */
   useEffect(() => {
-    const pageContent = document.getElementById("page-content");
-    if (!open) {
-      pageContent?.removeAttribute("inert");
-      return;
-    }
-
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    pageContent?.setAttribute("inert", "");
-
-    return () => {
-      document.body.style.overflow = previous;
-      pageContent?.removeAttribute("inert");
+    const query = window.matchMedia("(min-width: 768px)");
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
     };
-  }, [open]);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
 
-  /* Move focus into the menu, and restore it on close. */
-  useEffect(() => {
-    if (!open) {
-      lastFocused.current?.focus();
-      return;
-    }
-
-    lastFocused.current = document.activeElement as HTMLElement | null;
-    const frame = requestAnimationFrame(() => {
-      panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [open]);
-
-  /* Escape to close, Tab cycles inside the menu. */
   useEffect(() => {
     if (!open) return;
 
-    function onKeyDown(event: KeyboardEvent) {
+    const outside = [
+      document.getElementById("page-content"),
+      document.getElementById("skip-link"),
+    ];
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+
+    for (const element of outside) element?.setAttribute("inert", "");
+    root.style.overflow = "hidden";
+
+    headerRef.current?.querySelector<HTMLElement>("#site-menu a")?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        event.preventDefault();
-        close();
+        setOpen(false);
+        toggleRef.current?.focus();
         return;
       }
 
-      if (event.key !== "Tab" || !panelRef.current) return;
-
-      const focusable = Array.from(
-        panelRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        ),
-      ).filter((element) => element.offsetParent !== null);
-
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+      // Keep Tab cycling inside the header (logo, toggle, menu links).
+      if (event.key === "Tab" && headerRef.current) {
+        const focusable = Array.from(
+          headerRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+        ).filter((element) => element.getClientRects().length > 0);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
-    }
+    };
+    window.addEventListener("keydown", onKeyDown);
 
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, close]);
+    return () => {
+      for (const element of outside) element?.removeAttribute("inert");
+      root.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
 
   return (
-    <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto flex max-w-[1600px] items-start justify-between px-5 py-5 sm:px-8 sm:py-7">
+    <header ref={headerRef} data-band="white" className="sticky top-0 z-50">
+      <div className="band relative z-10 border-b rule">
+        <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
           <Link
             href="/"
+            onClick={() => setOpen(false)}
             aria-label={`${site.name} — home`}
-            className="pointer-events-auto inline-flex items-center gap-3 rounded-full py-1 pr-2 transition-opacity hover:opacity-80"
+            className="flex items-center rounded-lg"
           >
-            <Logo className="h-8 w-8" />
-            <span className="hidden font-mono text-[0.7rem] uppercase tracking-[0.28em] text-silver/90 sm:inline">
-              {site.name}
-            </span>
+            <Logo />
           </Link>
 
-          <button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
-            className="glass pointer-events-auto group inline-flex items-center gap-3 rounded-full px-4 py-2.5 transition-colors hover:border-ice/40 sm:px-5 sm:py-3"
-          >
-            <span className="font-mono text-[0.65rem] uppercase tracking-[0.24em] text-pearl/90 group-hover:text-pearl">
-              {open ? "Close" : "Menu"}
-            </span>
-            <span className="relative block h-3 w-5 text-pearl/90" aria-hidden="true">
-              <span
-                className={`absolute inset-x-0 top-0 h-px bg-current transition-transform duration-300 ease-out-soft ${
-                  open ? "translate-y-[5.5px] rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-300 ease-out-soft ${
-                  open ? "-translate-y-[5.5px] -rotate-45" : ""
-                }`}
-              />
-            </span>
-          </button>
-        </div>
-      </header>
-
-      <div
-        id="site-menu"
-        ref={panelRef}
-        inert={!open}
-        aria-hidden={!open}
-        data-open={open}
-        className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-void/80 bg-[radial-gradient(90rem_50rem_at_20%_-10%,rgba(140,171,192,0.14),transparent_65%)] px-5 pb-8 pt-24 opacity-0 backdrop-blur-2xl transition-opacity duration-300 ease-out-soft data-[open=true]:opacity-100 sm:px-8 sm:pb-12 sm:pt-28"
-        style={{ pointerEvents: open ? "auto" : "none" }}
-      >
-        <nav aria-label="Primary" className="mx-auto w-full max-w-[1600px]">
-          <ul className="flex flex-col gap-1 sm:gap-2">
-            {site.nav.map((item, index) => {
-              const active = pathname === item.href;
-              return (
-                <li key={item.href} className="overflow-hidden">
-                  <Link
-                    href={item.href}
-                    onClick={close}
-                    aria-current={active ? "page" : undefined}
-                    style={{
-                      transitionDelay: open ? `${90 + index * 45}ms` : "0ms",
-                    }}
-                    className={`group flex items-start gap-4 py-1 font-display text-[clamp(1.75rem,7vmin,4.25rem)] leading-[1.02] text-pearl/85 transition-all duration-500 ease-out-soft hover:text-pearl sm:gap-6 ${
-                      open
-                        ? "translate-y-0 opacity-100"
-                        : "translate-y-[0.6em] opacity-0"
-                    } ${active ? "text-pearl" : ""}`}
-                  >
-                    <span className="pt-2 font-mono text-[0.65rem] tracking-[0.2em] text-smoke transition-colors group-hover:text-ice sm:pt-3">
-                      {item.index}
-                    </span>
-                    <span className="relative">
+          <nav aria-label="Primary" className="hidden md:block">
+            <ul className="flex items-center gap-8">
+              {navLinks.map((item) => {
+                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`border-b-2 py-1 text-[0.95rem] font-semibold transition-colors duration-200 ${
+                        active
+                          ? "border-violet text-violet"
+                          : "border-transparent hover:text-violet"
+                      }`}
+                    >
                       {item.label}
-                      <span
-                        className={`absolute -bottom-1 left-0 h-px bg-ice/70 transition-all duration-500 ease-out-soft ${
-                          active ? "w-full" : "w-0 group-hover:w-full"
-                        }`}
-                      />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-        <div
-          className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 border-t border-silver/10 pt-6 transition-all duration-500 ease-out-soft sm:flex-row sm:items-end sm:justify-between"
-          style={{
-            transitionDelay: open ? "380ms" : "0ms",
-            opacity: open ? 1 : 0,
-          }}
-        >
-          <p className="eyebrow">{site.role}</p>
-          <p className="max-w-sm font-display text-lg italic leading-snug text-silver/80">
-            {site.headline}
-          </p>
+          <div className="flex items-center gap-3">
+            {/* Hidden by a wrapper: ButtonLink's own display class would beat `hidden`. */}
+            <div className="hidden md:block">
+              <ButtonLink href="/contact" className="h-11">
+                Start a project
+              </ButtonLink>
+            </div>
+
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              onClick={() => setOpen((value) => !value)}
+              className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-lg border-2 border-navy px-4 text-sm font-bold text-navy transition-colors duration-200 hover:bg-navy hover:text-white md:hidden"
+            >
+              <span>{open ? "Close" : "Menu"}</span>
+              <span aria-hidden="true" className="relative block h-[8px] w-4">
+                <m.span
+                  className="absolute left-0 top-0 block h-0.5 w-full bg-current"
+                  animate={open ? { y: 3, rotate: 45 } : { y: 0, rotate: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <m.span
+                  className="absolute bottom-0 left-0 block h-0.5 w-full bg-current"
+                  animate={open ? { y: -3, rotate: -45 } : { y: 0, rotate: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
-    </>
+
+      <AnimatePresence>
+        {open ? (
+          <m.div
+            id="site-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            data-band="white"
+            className="band fixed inset-0 z-0 overflow-y-auto md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="wrap flex min-h-full flex-col gap-10 pb-10 pt-[6.5rem]">
+              <nav aria-label="Menu">
+                <ul className="flex flex-col">
+                  {site.nav.map((item) => {
+                    const active = pathname === item.href;
+                    return (
+                      <li key={item.href} className="border-b rule first:border-t">
+                        <Link
+                          href={item.href}
+                          aria-current={active ? "page" : undefined}
+                          onClick={() => setOpen(false)}
+                          className={`flex items-baseline gap-4 py-4 text-2xl font-extrabold tracking-tight ${
+                            active ? "text-violet" : ""
+                          }`}
+                        >
+                          <span className="font-mono text-xs font-medium text-slate">
+                            {item.index}
+                          </span>
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <div className="mt-auto flex flex-col gap-5">
+                <ButtonLink href="/contact" arrow onClick={() => setOpen(false)}>
+                  Start a project
+                </ButtonLink>
+                <p className="muted max-w-xs text-sm leading-relaxed">{site.headline}</p>
+                {channels.length > 0 ? (
+                  <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                    {channels.map((channel) => (
+                      <li key={channel.id}>
+                        <a
+                          href={channel.href}
+                          target={channel.href.startsWith("https://") ? "_blank" : undefined}
+                          rel="noopener noreferrer"
+                          className="font-semibold underline underline-offset-4"
+                        >
+                          {channel.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            </div>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </header>
   );
 }

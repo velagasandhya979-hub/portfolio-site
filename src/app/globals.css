@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens — graphite + ice blue
+   Design tokens: ONE palette of seven solid colours. No gradients, no
+   transparent tints, no coloured shadows.
+
+     navy    #0B1B34  text, dark sections, footer
+     violet  #6230F6  brand colour (from the logo): buttons, links, accents
+     white   #FFFFFF  page background
+     mist    #EEF2F8  alternate section background, mockups
+     slate   #526078  secondary text
+     line    #D2D9E5  hairline borders (never text)
+     amber   #FFB020  highlight, used on navy only
+
+   Tailwind's default colours are switched off below (`--color-*: initial`),
+   so these seven are the only colours the utilities can produce. Anything
+   else fails to compile into a colour, which keeps the palette honest.
+
+   Every section is a "band" that sets its own text, muted, rule, accent,
+   focus and button colours, so the right pairing is chosen per background
+   instead of per component. Measured contrast (WCAG):
+     navy on white 17.2 · navy on mist 15.3 · slate on white 6.4 · slate on mist 5.7
+     violet on white 6.4 · violet on mist 5.7 · white on violet 6.4 · white on navy 17.2
+     amber on navy 9.4 · navy on amber 9.4 · mist on navy 15.3 · mist on violet 5.7
+   Rules that follow from it: never white on amber, never slate or violet text
+   on navy (violet on navy is only 2.7), never navy or amber on violet, amber
+   only as a fill or text on navy.
    ------------------------------------------------------------------ */
 
 @theme inline {
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @theme {
-  --color-void: #0b0c0f;
-  --color-abyss: #12141a;
-  --color-graphite: #252830;
-  --color-smoke: #777d88;
-  --color-silver: #c5c8ce;
-  --color-pearl: #f3f3f0;
-  --color-ice: #8cabc0;
-  --color-ice-bright: #a9c6d8;
+  --color-*: initial;
+
+  --color-navy: #0b1b34;
+  --color-violet: #6230f6;
+  --color-white: #ffffff;
+  --color-mist: #eef2f8;
+  --color-slate: #526078;
+  --color-line: #d2d9e5;
+  --color-amber: #ffb020;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------
+   Bands (section colour themes)
+   ------------------------------------------------------------------ */
+
+:root,
+[data-band="white"],
+[data-band="mist"] {
+  --bg: var(--color-white);
+  --fg: var(--color-navy);
+  --muted: var(--color-slate);
+  --rule: var(--color-line);
+  --accent: var(--color-violet);
+  --ring: var(--color-violet);
+  --btn-bg: var(--color-violet);
+  --btn-fg: var(--color-white);
+  --btn-hover-bg: var(--color-navy);
+  --btn-hover-fg: var(--color-white);
+}
+
+[data-band="mist"] {
+  --bg: var(--color-mist);
+}
+
+[data-band="navy"] {
+  --bg: var(--color-navy);
+  --fg: var(--color-white);
+  --muted: var(--color-mist);
+  --rule: var(--color-violet);
+  --accent: var(--color-amber);
+  --ring: var(--color-amber);
+  --btn-bg: var(--color-amber);
+  --btn-fg: var(--color-navy);
+  --btn-hover-bg: var(--color-white);
+  --btn-hover-fg: var(--color-navy);
+}
+
+[data-band="violet"] {
+  --bg: var(--color-violet);
+  --fg: var(--color-white);
+  --muted: var(--color-mist);
+  --rule: var(--color-mist);
+  --accent: var(--color-white);
+  --ring: var(--color-white);
+  --btn-bg: var(--color-white);
+  --btn-fg: var(--color-navy);
+  --btn-hover-bg: var(--color-navy);
+  --btn-hover-fg: var(--color-white);
 }
 
 /* ------------------------------------------------------------------
@@ -29,19 +101,20 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-tap-highlight-color: transparent;
   }
 
   html {
+    background-color: var(--color-white);
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    background-color: var(--color-void);
-    color: var(--color-pearl);
+    background-color: var(--color-white);
+    color: var(--color-navy);
     font-family: var(--font-sans);
-    font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -49,14 +122,19 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-ice) 34%, transparent);
-    color: var(--color-pearl);
+    background: var(--color-violet);
+    color: var(--color-white);
+  }
+
+  /* Every element already carries its band's ring colour, so buttons with
+     transition-colors don't fade the ring in from their text colour on focus. */
+  * {
+    outline-color: var(--ring, var(--color-violet));
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ice);
+    outline: 3px solid var(--ring, var(--color-violet));
     outline-offset: 3px;
-    border-radius: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -75,312 +153,225 @@
 }
 
 /* ------------------------------------------------------------------
-   Reusable surfaces & type helpers
+   Layout + type helpers
    ------------------------------------------------------------------ */
 
-@utility glass {
-  background-image: linear-gradient(
-    152deg,
-    rgba(37, 40, 48, 0.72),
-    rgba(11, 12, 15, 0.5)
-  );
-  border: 1px solid rgba(197, 200, 206, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(243, 243, 240, 0.06),
-    0 24px 60px -32px rgba(0, 0, 0, 0.9);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  backdrop-filter: blur(22px) saturate(140%);
+/* One page column for the whole site. */
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-@utility hairline {
-  border-color: rgba(197, 200, 206, 0.14);
+/* Consistent vertical rhythm between sections. */
+@utility section-y {
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
-/* Editorial eyebrow used across sections */
+/* A section that paints its own colour theme (see [data-band] above). */
+@utility band {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+@utility muted {
+  color: var(--muted);
+}
+
+@utility rule {
+  border-color: var(--rule);
+}
+
+@utility accent {
+  color: var(--accent);
+}
+
+/* Small mono label above headings. */
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-smoke);
+  color: var(--accent);
+}
+
+/* Headings: one family (Manrope), weight and size do the work. */
+@utility title-xl {
+  font-weight: 800;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+@utility title-lg {
+  font-weight: 800;
+  font-size: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@utility title-md {
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+@utility lead {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 38rem;
+}
+
+@utility prose-copy {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 38rem;
 }
 
 /* ------------------------------------------------------------------
-   Hero scroll choreography
-   Motion is opt-in via [data-motion="on"], set only on large screens
-   with motion allowed. Without it the hero renders as a static,
-   fully-readable composition.
+   Entrance
+   Pure CSS so the first paint never waits on JavaScript, and content is
+   visible even if scripts fail. Reduced-motion users get the final state
+   immediately via the global rule above.
    ------------------------------------------------------------------ */
 
-.hero {
-  position: relative;
-}
-
-.hero__sticky {
-  position: relative;
-  display: flex;
-  min-height: 100svh;
-  align-items: center;
-}
-
-[data-motion="on"].hero {
-  height: 190vh;
-}
-
-[data-motion="on"] .hero__sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-}
-
-.hero__part {
-  will-change: transform, opacity;
-}
-
-[data-motion="on"] .hero__mark {
-  opacity: calc(1 - var(--p, 0) * 5);
-}
-
-[data-motion="on"] .hero__eyebrow {
-  opacity: min(1, calc(0.12 + var(--p, 0) * 3.4));
-  transform: translate3d(0, calc(16px - var(--p, 0) * 16px), 0);
-}
-
-[data-motion="on"] .hero__title {
-  transform: translate3d(0, calc(var(--p, 0) * -36px), 0);
-  opacity: calc(1 - max(0, var(--p, 0) - 0.74) * 3.2);
-}
-
-[data-motion="on"] .hero__copy {
-  opacity: calc(0.45 + var(--p, 0) * 1.1);
-  transform: translate3d(0, calc(20px - var(--p, 0) * 20px), 0);
-}
-
-[data-motion="on"] .hero__actions {
-  opacity: min(1, calc(0.2 + var(--p, 0) * 2.4));
-  transform: translate3d(0, calc(18px - var(--p, 0) * 18px), 0);
-}
-
-[data-motion="on"] .hero__visual {
-  opacity: clamp(0, calc((var(--p, 0) - 0.16) * 5), 1);
-  transform: translate3d(
-      calc(var(--p, 0) * 2vw),
-      calc(56px - var(--p, 0) * 56px),
-      0
-    )
-    scale(calc(1 - var(--p, 0) * 0.06));
-}
-
-[data-motion="on"] .hero__panel {
-  opacity: clamp(0, calc((var(--p, 0) - 0.32) * 4), 1);
-  transform: translate3d(
-    0,
-    calc((1 - min(1, calc((var(--p, 0) - 0.32) * 3))) * 26px),
-    0
-  );
-}
-
-[data-motion="on"] .hero__cue {
-  opacity: calc(1 - var(--p, 0) * 6);
-}
-
-/* ------------------------------------------------------------------
-   Scroll reveals
-   ------------------------------------------------------------------ */
-
-/* Hidden state is gated on JavaScript being available, via the `scripting`
-   media feature — no hydration flag, no flash, and the content stays
-   readable when scripts are blocked or unsupported. */
-@media (scripting: enabled) {
-  [data-reveal] {
+@keyframes rise {
+  from {
     opacity: 0;
-    transform: translate3d(0, 26px, 0);
-    transition:
-      opacity 900ms var(--ease-out-soft),
-      transform 900ms var(--ease-out-soft);
-    transition-delay: var(--reveal-delay, 0ms);
+    transform: translate3d(0, 0.75rem, 0);
   }
-
-  [data-reveal="fade"] {
-    transform: none;
-  }
-
-  /* Wipe variant. A mask is paint-only, so the element keeps its real
-     geometry and IntersectionObserver can still detect it. `clip-path`
-     cannot be used here: a fully clipped box has zero intersection area,
-     so the observer would never reveal it. */
-  [data-reveal="clip"] {
-    --wipe: 100%;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 42%,
-      transparent 76%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 42%,
-      transparent 76%
-    );
-    -webkit-mask-size: 100% 300%;
-    mask-size: 100% 300%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: 50% var(--wipe);
-    mask-position: 50% var(--wipe);
-    transform: translate3d(0, 14px, 0);
-    transition:
-      opacity 800ms var(--ease-out-soft),
-      transform 900ms var(--ease-out-soft),
-      -webkit-mask-position 1100ms var(--ease-out-soft),
-      mask-position 1100ms var(--ease-out-soft);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  [data-reveal][data-reveal-shown="true"] {
+  to {
     opacity: 1;
     transform: none;
-    --wipe: 0%;
+  }
+}
+
+@utility rise {
+  animation: rise 0.7s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@utility page-enter {
+  animation: rise 0.45s var(--ease-out-soft) both;
+}
+
+/* Scroll reveal (components/motion/reveal.tsx). Content is visible by default;
+   JavaScript only hides blocks that are still below the fold, then fades them
+   in. Layered so a component's own utilities still win. */
+@layer components {
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+  }
+
+  [data-reveal="shown"] {
+    transition:
+      opacity 0.6s var(--ease-out-soft),
+      transform 0.6s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 }
 
 /* ------------------------------------------------------------------
-   Motion primitives
+   Accordion panel (height animates via grid rows: no JS measuring)
    ------------------------------------------------------------------ */
 
-.parallax {
-  transform: translate3d(0, var(--shift, 0px), 0);
-  will-change: transform;
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s var(--ease-out-soft),
+    visibility 0s linear 0.35s;
 }
 
-@keyframes floatY {
+.acc-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.35s var(--ease-out-soft),
+    visibility 0s linear 0s;
+}
+
+/* ------------------------------------------------------------------
+   Text roll (Experiments page only): label slides up, a copy rolls in
+   ------------------------------------------------------------------ */
+
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+.roll > span {
+  display: block;
+  transition: transform 0.45s var(--ease-out-soft);
+}
+
+.roll > span:last-child {
+  position: absolute;
+  inset: 0.1em 0 auto 0;
+  transform: translate3d(0, 130%, 0);
+}
+
+.roll-host:hover .roll > span:first-child,
+.roll-host:focus-visible .roll > span:first-child {
+  transform: translate3d(0, -130%, 0);
+}
+
+.roll-host:hover .roll > span:last-child,
+.roll-host:focus-visible .roll > span:last-child {
+  transform: none;
+}
+
+/* ------------------------------------------------------------------
+   Site assistant: the three "typing" dots
+   ------------------------------------------------------------------ */
+
+@keyframes typing-dot {
   0%,
+  80%,
   100% {
-    translate: 0 0;
+    opacity: 0.3;
   }
-  50% {
-    translate: 0 -10px;
-  }
-}
-
-@keyframes spinSlow {
-  to {
-    transform: rotate(360deg);
+  40% {
+    opacity: 1;
   }
 }
 
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translate3d(2%, -3%, 0) scale(1.08);
-    opacity: 0.8;
-  }
+.typing > span {
+  animation: typing-dot 1s ease-in-out infinite both;
 }
 
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+.typing > span:nth-child(2) {
+  animation-delay: 0.15s;
 }
 
-@keyframes ruleDraw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+.typing > span:nth-child(3) {
+  animation-delay: 0.3s;
 }
 
-@keyframes glowPulse {
-  0%,
-  100% {
-    opacity: 0.06;
-  }
-  50% {
-    opacity: 0.16;
-  }
-}
-
-.motion-pulse {
-  animation: glowPulse 6.5s ease-in-out infinite;
-}
-
-.motion-float {
-  animation: floatY 7s ease-in-out infinite;
-}
-
-.motion-marquee {
-  animation: marquee 38s linear infinite;
-}
-
-.motion-drift {
-  animation: drift 18s ease-in-out infinite;
-}
-
-.motion-spin-slow {
-  animation: spinSlow 80s linear infinite;
-  transform-box: view-box;
-  transform-origin: 330px 360px;
-}
+/* ------------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  [data-reveal="clip"] {
-    opacity: 1 !important;
-    transform: none !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
-  }
-
-  .parallax {
-    transform: none !important;
-  }
-
-  .motion-float,
-  .motion-marquee,
-  .motion-drift,
-  .motion-pulse,
-  .motion-spin-slow {
-    animation: none !important;
-  }
-}
-
-@keyframes scrollCue {
-  0% {
-    transform: translateY(-100%);
-  }
-  55%,
-  100% {
-    transform: translateY(260%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-motion="on"].hero {
-    height: auto;
-  }
-
-  [data-motion="on"] .hero__sticky {
-    position: relative;
-    height: auto;
-    padding-block: 6rem;
-  }
-
-  [data-motion="on"] .hero__part,
-  [data-motion="on"] .hero__visual,
-  [data-motion="on"] .hero__panel {
-    opacity: 1 !important;
+  [data-parallax] {
     transform: none !important;
   }
 }
