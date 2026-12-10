@@ -27,7 +27,7 @@ function Block({ id, title, children }: { id: string; title: string; children: R
   );
 }
 
-const linkClass = "font-semibold text-navy underline underline-offset-4 hover:text-violet";
+const linkClass = "font-semibold text-ink underline underline-offset-4 hover:decoration-ember hover:decoration-2";
 
 /**
  * Plain-language privacy notice. Every statement here describes how the site
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
         intro="The short version: this site doesn’t track you. There are no cookies, no analytics, no ads and no third-party scripts."
       />
 
-      <Section tone="white" className="section-y">
+      <Section tone="paper" className="section-y">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <p className="eyebrow">Last updated</p>

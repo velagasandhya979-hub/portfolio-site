@@ -1,49 +1,49 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens: ONE palette of seven solid colours. No gradients, no
-   transparent tints, no coloured shadows.
+   Design tokens: ONE palette of seven solid colours, taken from warm
+   editorial brand palettes (near-black ink, warm off-whites, one vivid
+   ember). No gradients, no transparent tints, no coloured shadows.
 
-     navy    #0B1B34  text, dark sections, footer
-     violet  #6230F6  brand colour (from the logo): buttons, links, accents
-     white   #FFFFFF  page background
-     mist    #EEF2F8  alternate section background, mockups
-     slate   #526078  secondary text
-     line    #D2D9E5  hairline borders (never text)
-     amber   #FFB020  highlight, used on navy only
+     ink     #262422  text, dark sections, header and footer
+     paper   #FCFCF5  page background
+     sand    #F4F3EF  alternate section background
+     stone   #6D6D6D  secondary text on paper and sand
+     ash     #D6D2C8  hairlines on light bands, soft text on ink
+     ember   #FF5024  the action colour: buttons, pixels, highlights
+     clay    #CC7240  second warm accent, for illustration only (never text)
 
    Tailwind's default colours are switched off below (`--color-*: initial`),
-   so these seven are the only colours the utilities can produce. Anything
-   else fails to compile into a colour, which keeps the palette honest.
+   so these seven are the only colours the utilities can produce.
 
    Every section is a "band" that sets its own text, muted, rule, accent,
-   focus and button colours, so the right pairing is chosen per background
-   instead of per component. Measured contrast (WCAG):
-     navy on white 17.2 · navy on mist 15.3 · slate on white 6.4 · slate on mist 5.7
-     violet on white 6.4 · violet on mist 5.7 · white on violet 6.4 · white on navy 17.2
-     amber on navy 9.4 · navy on amber 9.4 · mist on navy 15.3 · mist on violet 5.7
-   Rules that follow from it: never white on amber, never slate or violet text
-   on navy (violet on navy is only 2.7), never navy or amber on violet, amber
-   only as a fill or text on navy.
+   pixel, focus and button colours, so the right pairing is chosen per
+   background instead of per component. Measured contrast (WCAG):
+     ink on paper 15.0 · ink on sand 13.9 · stone on paper 5.0 · stone on sand 4.7
+     paper on ink 15.0 · ash on ink 10.3 · ember on ink 4.7 · ink on ember 4.7
+   Rules that follow from it: ember is never text on paper or sand (2.9–3.2),
+   only a fill (with ink text on it) or text on ink. Never paper text on
+   ember (3.2), never stone text on ink (3.0), clay never carries text.
    ------------------------------------------------------------------ */
 
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @theme {
   --color-*: initial;
 
-  --color-navy: #0b1b34;
-  --color-violet: #6230f6;
-  --color-white: #ffffff;
-  --color-mist: #eef2f8;
-  --color-slate: #526078;
-  --color-line: #d2d9e5;
-  --color-amber: #ffb020;
+  --color-ink: #262422;
+  --color-paper: #fcfcf5;
+  --color-sand: #f4f3ef;
+  --color-stone: #6d6d6d;
+  --color-ash: #d6d2c8;
+  --color-ember: #ff5024;
+  --color-clay: #cc7240;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ------------------------------------------------------------------
@@ -51,48 +51,51 @@
    ------------------------------------------------------------------ */
 
 :root,
-[data-band="white"],
-[data-band="mist"] {
-  --bg: var(--color-white);
-  --fg: var(--color-navy);
-  --muted: var(--color-slate);
-  --rule: var(--color-line);
-  --accent: var(--color-violet);
-  --ring: var(--color-violet);
-  --btn-bg: var(--color-violet);
-  --btn-fg: var(--color-white);
-  --btn-hover-bg: var(--color-navy);
-  --btn-hover-fg: var(--color-white);
+[data-band="paper"],
+[data-band="sand"] {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --muted: var(--color-stone);
+  --rule: var(--color-ash);
+  --accent: var(--color-ink);
+  --pixel: var(--color-ember);
+  --ring: var(--color-ink);
+  --btn-bg: var(--color-ember);
+  --btn-fg: var(--color-ink);
+  --btn-hover-bg: var(--color-ink);
+  --btn-hover-fg: var(--color-paper);
 }
 
-[data-band="mist"] {
-  --bg: var(--color-mist);
+[data-band="sand"] {
+  --bg: var(--color-sand);
 }
 
-[data-band="navy"] {
-  --bg: var(--color-navy);
-  --fg: var(--color-white);
-  --muted: var(--color-mist);
-  --rule: var(--color-violet);
-  --accent: var(--color-amber);
-  --ring: var(--color-amber);
-  --btn-bg: var(--color-amber);
-  --btn-fg: var(--color-navy);
-  --btn-hover-bg: var(--color-white);
-  --btn-hover-fg: var(--color-navy);
+[data-band="ink"] {
+  --bg: var(--color-ink);
+  --fg: var(--color-paper);
+  --muted: var(--color-ash);
+  --rule: var(--color-stone);
+  --accent: var(--color-ember);
+  --pixel: var(--color-ember);
+  --ring: var(--color-ember);
+  --btn-bg: var(--color-ember);
+  --btn-fg: var(--color-ink);
+  --btn-hover-bg: var(--color-paper);
+  --btn-hover-fg: var(--color-ink);
 }
 
-[data-band="violet"] {
-  --bg: var(--color-violet);
-  --fg: var(--color-white);
-  --muted: var(--color-mist);
-  --rule: var(--color-mist);
-  --accent: var(--color-white);
-  --ring: var(--color-white);
-  --btn-bg: var(--color-white);
-  --btn-fg: var(--color-navy);
-  --btn-hover-bg: var(--color-navy);
-  --btn-hover-fg: var(--color-white);
+[data-band="ember"] {
+  --bg: var(--color-ember);
+  --fg: var(--color-ink);
+  --muted: var(--color-ink);
+  --rule: var(--color-ink);
+  --accent: var(--color-ink);
+  --pixel: var(--color-ink);
+  --ring: var(--color-ink);
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-paper);
+  --btn-hover-bg: var(--color-paper);
+  --btn-hover-fg: var(--color-ink);
 }
 
 /* ------------------------------------------------------------------
@@ -106,15 +109,16 @@
   }
 
   html {
-    background-color: var(--color-white);
+    background-color: var(--color-paper);
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
 
   body {
-    background-color: var(--color-white);
-    color: var(--color-navy);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    font-feature-settings: "ss01" 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -122,18 +126,18 @@
   }
 
   ::selection {
-    background: var(--color-violet);
-    color: var(--color-white);
+    background: var(--color-ember);
+    color: var(--color-ink);
   }
 
   /* Every element already carries its band's ring colour, so buttons with
      transition-colors don't fade the ring in from their text colour on focus. */
   * {
-    outline-color: var(--ring, var(--color-violet));
+    outline-color: var(--ring, var(--color-ink));
   }
 
   :focus-visible {
-    outline: 3px solid var(--ring, var(--color-violet));
+    outline: 3px solid var(--ring, var(--color-ink));
     outline-offset: 3px;
   }
 
@@ -154,19 +158,26 @@
 
 /* ------------------------------------------------------------------
    Layout + type helpers
+
+   Type: one family (Geist) with Geist Mono for small labels. Sizes are
+   fluid (clamp of rem + vw, so browser zoom still scales them), on a scale
+   that is about 1.2 on phones and 1.33 on wide screens. Big headings are
+   tracked tighter (-0.02em to -0.04em), body text is never tracked, and
+   running text is held to about 65 characters a line.
+   Spacing: multiples of 8px (4px for fine adjustments).
    ------------------------------------------------------------------ */
 
 /* One page column for the whole site. */
 @utility wrap {
   width: 100%;
-  max-width: 76rem;
+  max-width: 78rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Consistent vertical rhythm between sections. */
+/* Consistent vertical rhythm between sections: 80px on phones, 144px wide. */
 @utility section-y {
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(5rem, 3.4rem + 6.4vw, 9rem);
 }
 
 /* A section that paints its own colour theme (see [data-band] above). */
@@ -187,49 +198,67 @@
   color: var(--accent);
 }
 
-/* Small mono label above headings. */
+/* Small mono label above headings, led by one square "pixel". */
 @utility eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--muted);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--pixel);
+  }
 }
 
-/* Headings: one family (Manrope), weight and size do the work. */
+/* Hero headline only. */
+@utility title-display {
+  font-weight: 600;
+  font-size: clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
 @utility title-xl {
-  font-weight: 800;
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
-  line-height: 1.04;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 1.65rem + 3.6vw, 4.75rem);
+  line-height: 1;
   letter-spacing: -0.035em;
 }
 
 @utility title-lg {
-  font-weight: 800;
-  font-size: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
-  line-height: 1.1;
+  font-weight: 600;
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
 @utility title-md {
-  font-weight: 700;
-  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 @utility lead {
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  line-height: 1.6;
+  font-size: clamp(1.0625rem, 0.99rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
   color: var(--muted);
-  max-width: 38rem;
+  max-width: 36rem;
 }
 
 @utility prose-copy {
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--muted);
   max-width: 38rem;
 }
@@ -257,6 +286,61 @@
   animation-delay: var(--d, 0ms);
 }
 
+/* Hero headline: each word rises out of its own mask. Transform only, so
+   the words are never transparent, and reduced motion shows them at once. */
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.06em 0.16em;
+  margin-block: -0.06em -0.16em;
+}
+
+.word {
+  display: inline-block;
+  animation: word-rise 1.1s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* "Taking new projects": the ember pixel gently pulses. */
+@keyframes pulse-pixel {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.45);
+  }
+}
+
+.pulse-pixel {
+  animation: pulse-pixel 2.4s ease-in-out infinite;
+}
+
+/* "Scroll": a pixel drops through a short window, again and again. */
+@keyframes scroll-cue {
+  0% {
+    transform: translate3d(0, -0.5rem, 0);
+  }
+  70%,
+  100% {
+    transform: translate3d(0, 1.25rem, 0);
+  }
+}
+
+.scroll-cue > span {
+  animation: scroll-cue 1.8s var(--ease-out-soft) infinite;
+}
+
 @utility page-enter {
   animation: rise 0.45s var(--ease-out-soft) both;
 }
@@ -282,6 +366,41 @@
       opacity: 1 !important;
       transform: none !important;
     }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Workflow track (components/home/process.tsx). Finished by default; only
+   a list that Reveal hid below the fold starts empty and draws itself in.
+   ------------------------------------------------------------------ */
+
+.workflow-fill {
+  transform-origin: top;
+}
+
+[data-reveal="hidden"] .workflow-fill {
+  transform: scaleY(0);
+}
+
+[data-reveal="shown"] .workflow-fill {
+  transition: transform 1.8s var(--ease-out-soft) 0.15s;
+}
+
+[data-reveal="hidden"] .workflow-marker {
+  background-color: var(--bg);
+}
+
+[data-reveal="shown"] .workflow-marker {
+  transition: background-color 0.25s ease calc(0.3s + var(--i, 0) * 0.3s);
+}
+
+@media (min-width: 64rem) {
+  .workflow-fill {
+    transform-origin: left;
+  }
+
+  [data-reveal="hidden"] .workflow-fill {
+    transform: scaleX(0);
   }
 }
 
@@ -373,5 +492,10 @@
 @media (prefers-reduced-motion: reduce) {
   [data-parallax] {
     transform: none !important;
+  }
+
+  .scroll-cue > span,
+  .pulse-pixel {
+    animation: none;
   }
 }

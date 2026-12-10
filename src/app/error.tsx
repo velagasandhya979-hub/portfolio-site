@@ -22,7 +22,7 @@ export default function ErrorPage({
 
   return (
     <main id="main" className="flex flex-1 flex-col">
-      <section data-band="mist" className="band flex flex-1 items-center">
+      <section data-band="sand" className="band flex flex-1 items-center">
         <div className="wrap py-24 sm:py-32">
           <p className="eyebrow">Something went wrong</p>
           <h1 className="title-xl mt-5 max-w-2xl">That didn&rsquo;t load.</h1>
@@ -33,7 +33,7 @@ export default function ErrorPage({
           <button
             type="button"
             onClick={() => retry()}
-            className="mt-9 h-12 cursor-pointer rounded-lg bg-violet px-6 text-[0.95rem] font-bold text-white transition-colors duration-200 hover:bg-navy"
+            className="mt-9 h-12 cursor-pointer rounded-lg bg-ember px-6 text-[0.95rem] font-bold text-ink transition-colors duration-200 hover:bg-ink hover:text-paper"
           >
             Try again
           </button>

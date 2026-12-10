@@ -4,7 +4,7 @@ import { formatPrice, hasPrice, pricing, type Package } from "@/lib/pricing";
 export function PriceTag({ item, size = "md" }: { item: Package; size?: "md" | "lg" }) {
   if (!hasPrice(item)) {
     return (
-      <p className={size === "lg" ? "text-2xl font-extrabold tracking-tight" : "text-lg font-extrabold"}>
+      <p className={size === "lg" ? "text-2xl font-semibold tracking-tight" : "text-lg font-semibold"}>
         Custom quote
       </p>
     );
@@ -16,8 +16,8 @@ export function PriceTag({ item, size = "md" }: { item: Package; size?: "md" | "
       <span
         className={
           size === "lg"
-            ? "text-[2.5rem] font-extrabold leading-none tracking-[-0.04em]"
-            : "text-2xl font-extrabold tracking-tight"
+            ? "text-[2.5rem] font-semibold leading-none tracking-[-0.04em]"
+            : "text-2xl font-semibold tracking-tight"
         }
       >
         {formatPrice(item)}

@@ -125,17 +125,17 @@ export function Assistant() {
             role="dialog"
             aria-modal="false"
             aria-labelledby="assistant-title"
-            data-band="white"
+            data-band="paper"
             onKeyDown={onKeyDown}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="band fixed inset-x-3 bottom-[5.25rem] z-40 flex outline-none max-h-[min(38rem,calc(100dvh-7rem))] flex-col overflow-hidden rounded-xl border border-navy sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem]"
+            className="band fixed inset-x-3 bottom-[5.25rem] z-40 flex outline-none max-h-[min(38rem,calc(100dvh-7rem))] flex-col overflow-hidden rounded-xl border border-ink sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem]"
           >
-            <div data-band="navy" className="band flex items-start justify-between gap-4 px-5 py-4">
+            <div data-band="ink" className="band flex items-start justify-between gap-4 px-5 py-4">
               <div>
-                <h2 id="assistant-title" className="text-base font-bold">
+                <h2 id="assistant-title" className="text-base font-semibold">
                   Quick answers
                 </h2>
                 <p className="muted mt-0.5 text-[0.8rem]">About services, prices and how projects work</p>
@@ -144,7 +144,7 @@ export function Assistant() {
                 type="button"
                 onClick={() => close()}
                 aria-label="Close quick answers"
-                className="-mr-1.5 -mt-0.5 grid size-9 shrink-0 place-items-center rounded-md transition-colors hover:bg-white hover:text-navy"
+                className="-mr-1.5 -mt-0.5 grid size-9 shrink-0 place-items-center rounded-md transition-colors hover:bg-paper hover:text-ink"
               >
                 <CloseIcon className="size-5" />
               </button>
@@ -161,14 +161,14 @@ export function Assistant() {
                 message.from === "user" ? (
                   <p
                     key={message.id}
-                    className="max-w-[85%] self-end rounded-lg rounded-br-sm bg-violet px-3.5 py-2.5 text-[0.925rem] leading-snug text-white [overflow-wrap:anywhere]"
+                    className="max-w-[85%] self-end rounded-lg rounded-br-sm bg-ember px-3.5 py-2.5 text-[0.925rem] leading-snug text-ink [overflow-wrap:anywhere]"
                   >
                     <span className="sr-only">You: </span>
                     {message.reply.text}
                   </p>
                 ) : (
                   <div key={message.id} className="max-w-[92%] self-start">
-                    <p className="rounded-lg rounded-bl-sm bg-mist px-3.5 py-2.5 text-[0.925rem] leading-relaxed text-navy">
+                    <p className="rounded-lg rounded-bl-sm bg-sand px-3.5 py-2.5 text-[0.925rem] leading-relaxed text-ink">
                       {message.reply.text}
                     </p>
                     {message.reply.links?.length ? (
@@ -180,7 +180,7 @@ export function Assistant() {
                                 href={link.href}
                                 target={link.href.startsWith("http") ? "_blank" : undefined}
                                 rel="noopener noreferrer"
-                                className="inline-flex h-8 items-center rounded-md border border-violet px-3 text-[0.8rem] font-bold text-violet transition-colors hover:bg-violet hover:text-white"
+                                className="inline-flex h-8 items-center rounded-md border border-ink px-3 text-[0.8rem] font-bold text-ink transition-colors hover:border-ember hover:bg-ember hover:text-ink"
                               >
                                 {link.label}
                               </a>
@@ -188,7 +188,7 @@ export function Assistant() {
                               <Link
                                 href={link.href}
                                 onClick={() => close(false)}
-                                className="inline-flex h-8 items-center rounded-md border border-violet px-3 text-[0.8rem] font-bold text-violet transition-colors hover:bg-violet hover:text-white"
+                                className="inline-flex h-8 items-center rounded-md border border-ink px-3 text-[0.8rem] font-bold text-ink transition-colors hover:border-ember hover:bg-ember hover:text-ink"
                               >
                                 {link.label}
                               </Link>
@@ -201,16 +201,16 @@ export function Assistant() {
                 ),
               )}
               {typing ? (
-                <span aria-hidden="true" className="typing flex gap-1 self-start rounded-lg rounded-bl-sm bg-mist px-3.5 py-3.5">
-                  <span className="size-1.5 rounded-full bg-slate" />
-                  <span className="size-1.5 rounded-full bg-slate" />
-                  <span className="size-1.5 rounded-full bg-slate" />
+                <span aria-hidden="true" className="typing flex gap-1 self-start rounded-lg rounded-bl-sm bg-sand px-3.5 py-3.5">
+                  <span className="size-1.5 rounded-full bg-stone" />
+                  <span className="size-1.5 rounded-full bg-stone" />
+                  <span className="size-1.5 rounded-full bg-stone" />
                 </span>
               ) : null}
             </div>
 
             {remaining.length > 0 ? (
-              <div className="border-t border-line px-4 pt-3">
+              <div className="border-t border-ash px-4 pt-3">
                 <p id="assistant-suggestions" className="sr-only">
                   Suggested questions
                 </p>
@@ -220,7 +220,7 @@ export function Assistant() {
                       <button
                         type="button"
                         onClick={() => ask(item)}
-                        className="h-8 rounded-full border border-line px-3 text-[0.8rem] font-semibold transition-colors hover:border-navy"
+                        className="h-8 rounded-full border border-ash px-3 text-[0.8rem] font-semibold transition-colors hover:border-ink"
                       >
                         {item}
                       </button>
@@ -230,7 +230,7 @@ export function Assistant() {
               </div>
             ) : null}
 
-            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-line p-3">
+            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-ash p-3">
               <label htmlFor="assistant-input" className="sr-only">
                 Ask a question
               </label>
@@ -243,12 +243,12 @@ export function Assistant() {
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 placeholder="Ask about prices, timelines…"
-                className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-white px-3.5 text-[0.95rem] text-navy placeholder:text-slate focus-visible:border-violet"
+                className="h-11 min-w-0 flex-1 rounded-lg border border-ash bg-paper px-3.5 text-[0.95rem] text-ink placeholder:text-stone focus-visible:border-ink"
               />
               <button
                 type="submit"
                 disabled={draft.trim().length === 0}
-                className="grid size-11 shrink-0 place-items-center rounded-lg bg-violet text-white transition-colors hover:bg-navy disabled:bg-line disabled:text-slate"
+                className="grid size-11 shrink-0 place-items-center rounded-lg bg-ember text-ink transition-colors hover:bg-ink hover:text-paper disabled:bg-ash disabled:text-stone"
               >
                 <span className="sr-only">Send</span>
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -256,7 +256,7 @@ export function Assistant() {
                 </svg>
               </button>
             </form>
-            <p className="px-4 pb-3 text-[0.72rem] leading-snug text-slate">
+            <p className="px-4 pb-3 text-[0.72rem] leading-snug text-stone">
               Answers come from this site. Nothing you type is sent or stored.
             </p>
           </m.div>
@@ -271,7 +271,7 @@ export function Assistant() {
         aria-controls="site-assistant"
         aria-label={open ? "Close quick answers" : "Questions? Open quick answers"}
         onClick={() => (open ? close(false) : setOpen(true))}
-        className="fixed bottom-4 right-3 z-40 inline-flex h-13 items-center gap-2 rounded-full border-2 border-white bg-navy px-4 text-[0.95rem] font-bold text-white transition-colors hover:bg-violet sm:bottom-6 sm:right-6 sm:pr-5"
+        className="fixed bottom-4 right-3 z-40 inline-flex h-13 items-center gap-2 rounded-full border-2 border-paper bg-ink px-4 text-[0.95rem] font-bold text-paper transition-colors hover:bg-ember hover:text-ink sm:bottom-6 sm:right-6 sm:pr-5"
       >
         {open ? <CloseIcon className="size-5" /> : <ChatIcon className="size-5" />}
         <span aria-hidden="true" className="hidden sm:inline">

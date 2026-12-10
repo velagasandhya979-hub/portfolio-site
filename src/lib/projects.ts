@@ -44,7 +44,7 @@ export type Project = {
   year: string;
   /** Must be https. Shown as "Visit the live site". */
   liveUrl: string;
-  /** Shown in the browser frame's address bar. Leave out to show an empty bar. */
+  /** Shown in the browser frame's address bar. Leave out and the frame has no address bar. */
   domain?: string;
   /** Only features that exist on the live site, checked by hand. */
   features: string[];

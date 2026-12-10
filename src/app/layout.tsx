@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Manrope } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,18 +9,18 @@ import { contactChannels, site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 import { baseOpenGraph } from "@/lib/metadata";
 
-// One text family (Manrope) for headings and body, DM Mono for small labels.
+// One text family (Geist) for headings and body, Geist Mono for small labels.
 // Both are self-hosted by next/font at build time.
-const sans = Manrope({
+const sans = Geist({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const mono = DM_Mono({
+const mono = Geist_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-dm-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#262422",
   colorScheme: "light",
 };
 
@@ -95,12 +95,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: structuredData }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-white text-navy">
+      <body className="flex min-h-full flex-col bg-paper text-ink">
         <MotionProvider>
           <a
             id="skip-link"
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-paper"
           >
             Skip to content
           </a>

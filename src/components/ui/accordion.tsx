@@ -38,7 +38,7 @@ export function Accordion({
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left"
               >
-                <span className="text-lg font-bold leading-snug tracking-tight transition-colors duration-200 group-hover:text-[var(--accent)]">
+                <span className="text-lg font-semibold leading-snug tracking-tight transition-colors duration-200 group-hover:text-[var(--accent)]">
                   {item.q}
                 </span>
                 <svg

@@ -9,13 +9,13 @@ export function SiteFooter() {
   const channels = contactChannels();
 
   return (
-    <footer data-band="navy" className="band">
+    <footer data-band="ink" className="band">
       <div className="wrap grid gap-12 pb-12 pt-16 sm:pt-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Link href="/" aria-label={`${site.name} — home`} className="inline-flex rounded-lg">
             <Logo tone="light" />
           </Link>
-          <p className="mt-6 max-w-xs text-xl font-bold leading-snug tracking-tight">
+          <p className="mt-6 max-w-xs text-xl font-semibold leading-snug tracking-tight">
             {site.headline}
           </p>
           <p className="eyebrow mt-4">{site.tagline}</p>

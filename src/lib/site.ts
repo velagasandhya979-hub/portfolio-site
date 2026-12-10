@@ -33,6 +33,16 @@ export const site = {
 } as const;
 
 /**
+ * Splits the headline before its last two words, which are set in the accent
+ * colour: "Turning ideas into" + "digital reality.".
+ */
+export function headlineParts(headline: string): [string, string] {
+  const words = headline.trim().split(/\s+/);
+  if (words.length < 3) return [headline, ""];
+  return [words.slice(0, -2).join(" "), words.slice(-2).join(" ")];
+}
+
+/**
  * ---------------------------------------------------------------------
  * CONTACT DETAILS — fill these in, nothing else needs to change.
  * ---------------------------------------------------------------------

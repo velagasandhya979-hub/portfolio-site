@@ -122,34 +122,6 @@ export const capabilities = [
   },
 ] as const;
 
-/** Commitments, not results: each one is something you control. */
-export const commitments = [
-  {
-    title: "A fixed quote first",
-    text: "Scope, price and timeline agreed in writing before any work starts. No surprise invoices.",
-  },
-  {
-    title: "Designed for phones",
-    text: "Most visitors arrive on a phone, so every page is designed and tested on small screens first.",
-  },
-  {
-    title: "You own everything",
-    text: "The code, design and content are yours at hand-over, with notes on how it all fits together.",
-  },
-  {
-    title: "Security as standard",
-    text: "HTTPS, security headers and no exposed keys, on every site, without an upsell.",
-  },
-  {
-    title: "One person, start to finish",
-    text: "You talk to the person who designs and builds your site. No hand-offs, no account managers.",
-  },
-  {
-    title: "Plain-English updates",
-    text: "Previews you can open on your phone and progress notes that don’t need a developer to read.",
-  },
-] as const;
-
 const startingPrice = (slug: PackageSlug) => {
   const item = getPackage(slug);
   return item ? formatPrice(item) : "";

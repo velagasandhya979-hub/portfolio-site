@@ -28,18 +28,18 @@ export function Spotlight() {
 
   const words = "Move your mouse across me.";
   const textClass =
-    "absolute inset-0 grid place-items-center p-8 text-center text-[clamp(1.75rem,4.5vw,3.5rem)] font-extrabold leading-[1.05] tracking-tight";
+    "absolute inset-0 grid place-items-center p-8 text-center text-[clamp(1.75rem,4.5vw,3.5rem)] font-semibold leading-[1.05] tracking-tight";
 
   return (
     <div
       onPointerMove={onMove}
       onPointerLeave={leave}
-      className="relative min-h-64 overflow-hidden rounded-xl border border-line bg-mist text-navy sm:min-h-80"
+      className="relative min-h-64 overflow-hidden rounded-xl border border-ash bg-sand text-ink sm:min-h-80"
     >
       <p className={textClass}>{words}</p>
       <motion.p
         aria-hidden="true"
-        className={`${textClass} bg-violet text-white`}
+        className={`${textClass} bg-ember text-ink`}
         style={{ clipPath: clip }}
       >
         {words}

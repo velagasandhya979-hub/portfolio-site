@@ -34,7 +34,7 @@ export default function PricingPage() {
         </ButtonLink>
       </PageHeader>
 
-      <Section tone="white" aria-labelledby="packages-title" className="section-y">
+      <Section tone="paper" aria-labelledby="packages-title" className="section-y">
         <div className="wrap">
           <h2 id="packages-title" className="sr-only">
             Packages
@@ -43,7 +43,7 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Section tone="mist" aria-labelledby="extras-title" className="section-y">
+      <Section tone="sand" aria-labelledby="extras-title" className="section-y">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Extras</p>
@@ -57,8 +57,8 @@ export default function PricingPage() {
           </Reveal>
           <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
             {extras.map((extra, i) => (
-              <Reveal as="li" key={extra.title} delay={(i % 2) * 0.06} className="border-t-2 border-navy pt-5">
-                <h3 className="text-lg font-bold tracking-tight">{extra.title}</h3>
+              <Reveal as="li" key={extra.title} delay={(i % 2) * 0.06} className="border-t-2 border-ink pt-5">
+                <h3 className="text-lg font-semibold tracking-tight">{extra.title}</h3>
                 <p className="muted mt-2 text-[0.975rem] leading-relaxed">{extra.text}</p>
               </Reveal>
             ))}
@@ -66,10 +66,11 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Faq tone="white" items={pricingQuestions} title="Pricing questions" />
+      <Faq tone="paper" items={pricingQuestions} title="Pricing questions" />
       <ContactCta
         title="Not sure which package fits?"
         text="Describe your project and I’ll suggest the right starting point, with a fixed quote. No obligation."
+        secondary={{ href: "/services", label: "See services" }}
       />
     </main>
   );

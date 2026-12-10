@@ -89,7 +89,7 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header ref={headerRef} data-band="white" className="sticky top-0 z-50">
+    <header ref={headerRef} data-band="ink" className="sticky top-0 z-50">
       <div className="band relative z-10 border-b rule">
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
           <Link
@@ -98,7 +98,7 @@ export function SiteNav() {
             aria-label={`${site.name} — home`}
             className="flex items-center rounded-lg"
           >
-            <Logo />
+            <Logo tone="light" />
           </Link>
 
           <nav aria-label="Primary" className="hidden md:block">
@@ -110,10 +110,10 @@ export function SiteNav() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`border-b-2 py-1 text-[0.95rem] font-semibold transition-colors duration-200 ${
+                      className={`border-b-2 py-1 text-[0.95rem] font-medium transition-colors duration-200 ${
                         active
-                          ? "border-violet text-violet"
-                          : "border-transparent hover:text-violet"
+                          ? "border-ember text-ember"
+                          : "border-transparent hover:text-ember"
                       }`}
                     >
                       {item.label}
@@ -138,7 +138,7 @@ export function SiteNav() {
               aria-expanded={open}
               aria-controls="site-menu"
               onClick={() => setOpen((value) => !value)}
-              className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-lg border-2 border-navy px-4 text-sm font-bold text-navy transition-colors duration-200 hover:bg-navy hover:text-white md:hidden"
+              className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-lg border-2 border-[var(--fg)] px-4 text-sm font-semibold text-[var(--fg)] transition-colors duration-200 hover:bg-[var(--fg)] hover:text-[var(--bg)] md:hidden"
             >
               <span>{open ? "Close" : "Menu"}</span>
               <span aria-hidden="true" className="relative block h-[8px] w-4">
@@ -165,7 +165,7 @@ export function SiteNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            data-band="white"
+            data-band="ink"
             className="band fixed inset-0 z-0 overflow-y-auto md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -183,11 +183,11 @@ export function SiteNav() {
                           href={item.href}
                           aria-current={active ? "page" : undefined}
                           onClick={() => setOpen(false)}
-                          className={`flex items-baseline gap-4 py-4 text-2xl font-extrabold tracking-tight ${
-                            active ? "text-violet" : ""
+                          className={`flex items-baseline gap-4 py-4 text-3xl font-semibold tracking-[-0.03em] ${
+                            active ? "text-ember" : ""
                           }`}
                         >
-                          <span className="font-mono text-xs font-medium text-slate">
+                          <span className="muted font-mono text-xs font-medium tracking-normal">
                             {item.index}
                           </span>
                           {item.label}

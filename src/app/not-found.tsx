@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <main id="main" className="flex flex-1 flex-col">
-      <Section tone="mist" className="flex flex-1 items-center">
+      <Section tone="sand" className="flex flex-1 items-center">
         <div className="wrap py-24 sm:py-32">
           <p className="eyebrow">404 &mdash; Page not found</p>
           <h1 className="title-xl mt-5 max-w-2xl">This page doesn&rsquo;t exist.</h1>
