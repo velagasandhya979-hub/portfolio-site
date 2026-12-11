@@ -1,4 +1,4 @@
-import type { PackageSlug } from "@/lib/pricing";
+import type { OfferSlug } from "@/lib/pricing";
 
 /** A real screenshot of the project, stored in /public/work/<slug>/. */
 export type Shot = {
@@ -53,8 +53,8 @@ export type Project = {
   cover: Shot;
   phone: Shot;
   gallery: Shot[];
-  /** Which package the "Want something similar?" button pre-selects. */
-  similar: PackageSlug;
+  /** Which service the "Want something similar?" button pre-selects. */
+  similar: OfferSlug;
 };
 
 /**
@@ -193,7 +193,7 @@ export const projects: Project[] = [
         "Listings on a phone",
       ),
     ],
-    similar: "landing-chatbot",
+    similar: "combo",
   },
 ];
 

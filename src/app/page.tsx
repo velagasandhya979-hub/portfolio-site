@@ -7,7 +7,7 @@ import { Offerings } from "@/components/home/offerings";
 import { Process } from "@/components/home/process";
 import { SelectedWork } from "@/components/home/selected-work";
 import { baseOpenGraph } from "@/lib/metadata";
-import { faq } from "@/lib/services";
+import { faqItems } from "@/lib/services";
 import { site } from "@/lib/site";
 
 // The title and description come from the layout; this adds the canonical URL
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     ...baseOpenGraph,
-    title: `${site.name} — ${site.offer}`,
+    title: `${site.name} — ${site.tagline}`,
     description: site.description,
     url: "/",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 // Prices live on /pricing. On the home page the FAQ opens on timing and the
 // cost question comes last, so nothing here leads with numbers.
-const homeFaq = [...faq.filter((item) => item.id !== "cost"), ...faq.filter((item) => item.id === "cost")];
+const homeFaq = faqItems(["time", "provide", "chatbot", "revisions", "international", "ownership", "promises", "cost"]);
 
 export default function HomePage() {
   return (

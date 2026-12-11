@@ -9,17 +9,17 @@ export const site = {
   founder: "V. Abhiram",
   /** Used in conversational copy ("message Abhiram"). */
   firstName: "Abhiram",
-  /** The line from the logo artwork. */
-  tagline: "Build · Automate · Grow",
-  /** What the studio offers, in a few words: page title and share image. */
-  offer: "Websites, Landing Pages & AI Chatbots",
+  /** The brand line: page titles, footer, share image and client documents. */
+  tagline: "Build. Automate. Grow.",
+  /** The four services in a few words: share image and its alt text. */
+  offer: "AI Websites, Chatbots & Automation",
   headline: "Turning ideas into digital reality.",
   /** For search results and link previews (about 150 characters). */
   description:
-    "Websites, landing pages and AI chatbots for small businesses, designed and built by V. Abhiram. Clear prices and a fixed quote before any work starts.",
+    "AI website development, AI chatbots and automation for small businesses, by V. Abhiram. Clear price ranges and a written quote before any work starts.",
   /** The first paragraph of the home page. */
   intro:
-    "I’m Abhiram, founder of Pixel Studios. I design and build websites, landing pages and AI chatbots for small businesses, from the first sketch to launch day.",
+    "I’m Abhiram, founder of Pixel Studios. I design and build websites, AI chatbots and automations for small businesses, from the first conversation to launch day and the support after it.",
   /** Shows "Taking new projects" in the hero. Set to false when you're fully booked. */
   available: true,
   nav: [
@@ -30,6 +30,27 @@ export const site = {
     { label: "About", href: "/about", index: "05" },
     { label: "Contact", href: "/contact", index: "06" },
   ],
+  legal: [
+    { label: "Terms & Conditions", href: "/terms" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Refund & Cancellation", href: "/refund-policy" },
+  ],
+} as const;
+
+/**
+ * ---------------------------------------------------------------------
+ * LEGAL DETAILS — used by the Terms, Privacy and Refund pages.
+ * ---------------------------------------------------------------------
+ * Have the legal pages reviewed before relying on them. Until a value is
+ * filled in, the pages fall back to neutral wording, never a raw placeholder.
+ *
+ *   jurisdiction  e.g. "Telangana, India": the law that governs the terms.
+ *                 Empty → "the governing law named in your project agreement".
+ *   updated       the date shown on all three pages.
+ */
+export const legal = {
+  jurisdiction: "",
+  updated: "10 December 2026",
 } as const;
 
 /**

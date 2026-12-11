@@ -1,0 +1,491 @@
+/*
+ * Print styles for the Pixel Studios client documents (HTML and PDF).
+ * White paper, ink text, ember only as a fill or a line, never as text.
+ * The running header and footer (@page boxes) are added by scripts/docs.mjs,
+ * because they carry each document's reference.
+ */
+:root {
+  --ink: #262422;
+  --stone: #6d6d6d;
+  --ash: #d6d2c8;
+  --sand: #f4f3ef;
+  --ember: #ff5024;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 10pt/1.55 "Instrument Sans", Arial, sans-serif;
+  font-kerning: normal;
+}
+
+/* On screen, show the document as a sheet of paper. */
+@media screen {
+  html {
+    background: var(--sand);
+  }
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    padding: 20mm 18mm;
+    border: 1px solid var(--ash);
+  }
+}
+
+p {
+  margin: 0 0 3mm;
+}
+p,
+li {
+  orphans: 2;
+  widows: 2;
+}
+/* A line that introduces something stays on the same page as it, and a
+   list never leaves its last item alone at the top of a page. */
+/* An intro line moves with what it introduces. break-inside too: without it Chromium splits the
+   intro and leaves its last line ("worked out:") alone at the top of the next page. */
+p:has(+ :is(.data, .fields, .list, .steps, .checks, .note, .signatures)) {
+  break-after: avoid;
+  break-inside: avoid;
+}
+:is(.list, .checks, .steps) > li:last-child {
+  break-before: avoid;
+}
+
+/* One-page documents (the invoice, the thank-you): tighter spacing. */
+.compact .draft {
+  margin-top: 5mm;
+}
+.compact .doc-title {
+  margin-top: 8mm;
+}
+.compact .draft + .doc-title {
+  margin-top: 4mm;
+}
+.compact h2 {
+  margin-top: 6mm;
+  padding-top: 3mm;
+}
+.compact th,
+.compact td {
+  padding-top: 1.6mm;
+  padding-bottom: 1.6mm;
+}
+.compact .fields th {
+  padding-top: 2.1mm;
+}
+.compact .steps li {
+  padding: 2.2mm 0;
+}
+.compact .pair {
+  margin-bottom: 6mm;
+}
+
+/* ---------- First-page header ---------- */
+.doc-head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12mm;
+  padding-bottom: 6mm;
+  border-bottom: 1px solid var(--ink);
+}
+.doc-head::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 18mm;
+  height: 3px;
+  background: var(--ember);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 3.5mm;
+}
+.brand img {
+  width: auto;
+  height: 8.5mm;
+}
+.brand-name {
+  margin: 0;
+  font-size: 11.5pt;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+}
+.brand-tag {
+  margin: 1mm 0 0;
+  color: var(--stone);
+  font-size: 8pt;
+  letter-spacing: 0.02em;
+}
+.doc-meta {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1mm 5mm;
+  margin: 0;
+  font-size: 8.5pt;
+}
+.doc-meta dt {
+  align-self: center;
+  color: var(--stone);
+  font-size: 7pt;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.doc-meta dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.draft {
+  display: inline-block;
+  margin: 7mm 0 0;
+  padding: 1.2mm 2.4mm;
+  background: var(--ember);
+  color: var(--ink);
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.doc-title {
+  margin: 11mm 0 4mm;
+  font-size: 24pt;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.draft + .doc-title {
+  margin-top: 5mm;
+}
+.lead {
+  max-width: 155mm;
+  margin: 0 0 8mm;
+  font-size: 11.5pt;
+  line-height: 1.5;
+}
+
+/* Welcome and thank-you: the same system, a little more expressive. */
+.friendly .doc-title {
+  max-width: 150mm;
+  font-size: 30pt;
+  letter-spacing: -0.03em;
+}
+.friendly .lead {
+  font-size: 12.5pt;
+}
+
+/* ---------- Sections ---------- */
+h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 8mm 0 3mm;
+  padding-top: 4mm;
+  border-top: 1px solid var(--ash);
+  font-size: 12.5pt;
+  font-weight: 600;
+  line-height: 1.25;
+  break-after: avoid;
+}
+h2 .num {
+  min-width: 7mm;
+  color: var(--stone);
+  font-size: 8.5pt;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+h2:not(:has(.num))::before {
+  content: "";
+  flex: none;
+  width: 2.2mm;
+  height: 2.2mm;
+  background: var(--ember);
+}
+
+.small {
+  color: var(--stone);
+  font-size: 9pt;
+}
+.signoff {
+  margin-top: 8mm;
+  font-weight: 600;
+}
+
+/* Lists use small ember squares: the pixels of the logo. */
+.list {
+  margin: 0 0 3.5mm;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  position: relative;
+  margin: 0 0 1.3mm;
+  padding-left: 5mm;
+  break-inside: avoid;
+}
+.list li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.4mm;
+  width: 1.6mm;
+  height: 1.6mm;
+  background: var(--ember);
+}
+
+.note {
+  margin: 2mm 0 4mm;
+  padding: 0.8mm 0 0.8mm 4mm;
+  border-left: 2px solid var(--ember);
+  font-weight: 500;
+  break-inside: avoid;
+}
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  margin: 0 0 4mm;
+  border-collapse: collapse;
+}
+tr {
+  break-inside: avoid;
+}
+/* Item lists here are short: move one whole to the next page rather than strand its header. A list
+   longer than a page still breaks. */
+.data {
+  break-inside: avoid;
+}
+thead {
+  display: table-header-group;
+}
+th,
+td {
+  padding: 2.2mm 3mm 2.2mm 0;
+  text-align: left;
+  vertical-align: top;
+}
+td:last-child,
+th:last-child {
+  padding-right: 0;
+}
+thead th {
+  padding-top: 0;
+  padding-bottom: 2mm;
+  border-bottom: 1.2px solid var(--ink);
+  color: var(--stone);
+  font-size: 7.5pt;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+tbody td {
+  border-bottom: 1px solid var(--ash);
+}
+.right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.empty td {
+  height: 9mm;
+}
+
+/* Label and value rows. */
+.fields {
+  border-top: 1px solid var(--ash);
+}
+.fields th {
+  width: 50mm;
+  border-bottom: 1px solid var(--ash);
+  color: var(--stone);
+  font-size: 7.5pt;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  padding-top: 2.7mm;
+}
+.fields td {
+  border-bottom: 1px solid var(--ash);
+  font-weight: 500;
+}
+
+.totals {
+  width: 82mm;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.totals td {
+  border-bottom: 1px solid var(--ash);
+}
+.totals .strong td {
+  border-top: 1.2px solid var(--ink);
+  border-bottom: 0;
+  font-size: 11.5pt;
+  font-weight: 600;
+}
+
+/* From / Bill to. */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10mm;
+  margin: 2mm 0 8mm;
+}
+.pair h3,
+.sig h3 {
+  margin: 0 0 2.5mm;
+  padding-bottom: 2mm;
+  border-bottom: 1.2px solid var(--ink);
+  color: var(--stone);
+  font-size: 7.5pt;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pair p {
+  margin: 0 0 1mm;
+}
+.pair p:first-of-type:not(.kv) {
+  font-weight: 600;
+}
+/* Label / value rows (Payment summary). */
+.pair .kv {
+  display: grid;
+  grid-template-columns: 31mm 1fr;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 0;
+  padding: 1.3mm 0;
+  border-bottom: 1px solid var(--ash);
+}
+.pair .k {
+  color: var(--stone);
+  font-size: 7.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Steps ---------- */
+.steps {
+  margin: 0 0 4mm;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ash);
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 11mm 1fr;
+  gap: 0 3mm;
+  padding: 3mm 0;
+  border-bottom: 1px solid var(--ash);
+  break-inside: avoid;
+}
+.steps .n {
+  display: grid;
+  place-items: center;
+  width: 7mm;
+  height: 7mm;
+  background: var(--ember);
+  color: var(--ink);
+  font-size: 8.5pt;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.steps .t {
+  display: block;
+  font-weight: 600;
+}
+
+/* ---------- Forms ---------- */
+.q {
+  margin: 0 0 3mm;
+  break-inside: avoid;
+}
+.q-label {
+  margin: 0;
+  font-weight: 500;
+}
+.q-line {
+  height: 7.5mm;
+  border-bottom: 1px solid var(--ash);
+}
+
+.checks {
+  margin: 0 0 4mm;
+  padding: 0;
+  list-style: none;
+}
+.checks li {
+  display: flex;
+  gap: 3mm;
+  margin: 0 0 2mm;
+  break-inside: avoid;
+}
+.box {
+  flex: none;
+  width: 3.6mm;
+  height: 3.6mm;
+  margin-top: 0.3mm;
+  border: 1.2px solid var(--ink);
+}
+
+.signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12mm;
+  margin-top: 6mm;
+  break-inside: avoid;
+}
+.sig-line {
+  height: 11mm;
+  border-bottom: 1px solid var(--ink);
+}
+.sig-line.short {
+  height: 9mm;
+}
+.sig-label {
+  margin: 1.2mm 0 3mm;
+  color: var(--stone);
+  font-size: 7.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sig-value {
+  display: flex;
+  align-items: flex-end;
+  height: 9mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 500;
+}
+
+/* An empty {{PLACEHOLDER}}: fill it in before the document is sent. */
+.ph {
+  padding: 0 0.8mm;
+  border-bottom: 1px solid var(--ember);
+  background: var(--sand);
+  font-size: 0.92em;
+  font-weight: 500;
+  white-space: nowrap;
+}

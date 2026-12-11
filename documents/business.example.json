@@ -1,0 +1,17 @@
+{
+  "_note": "Copy this file to documents/business.json (git ignores that copy) and fill it in there. Leave a value empty rather than guessing: it shows as {{KEY}} until it is filled. Only add TAX_DETAILS if the business is actually registered for tax.",
+  "REPRESENTATIVE_NAME": "V. Abhiram",
+  "REPRESENTATIVE_ROLE": "Founder",
+  "BUSINESS_EMAIL": "",
+  "BUSINESS_WHATSAPP": "",
+  "BUSINESS_ADDRESS": "",
+  "TAX_DETAILS": "",
+  "CURRENCY": "USD",
+  "PAYMENT_SCHEDULE": "50% in advance before work starts, and 50% before final handover",
+  "PAYMENT_METHOD": "",
+  "PAYMENT_BANK": "",
+  "PAYMENT_ACCOUNT_HOLDER": "",
+  "PAYMENT_ACCOUNT_DETAILS": "",
+  "GOVERNING_LAW": "",
+  "JURISDICTION": ""
+}

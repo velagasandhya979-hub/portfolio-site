@@ -1,8 +1,8 @@
 # Pixel Studios
 
 Website for **Pixel Studios**, the one-person studio of **V. Abhiram**:
-websites, landing pages and AI chatbots for small businesses.
-Tagline: *Build · Automate · Grow*.
+websites, AI chatbots and automations for small businesses.
+Tagline: *Build. Automate. Grow.*
 
 Built with **Next.js 16 (App Router)**, **TypeScript**,
 **Tailwind CSS v4** and **Motion** (the Framer Motion library).
@@ -13,9 +13,12 @@ getting in touch:
 
 - **Real work**: screenshots of two live sites (one client project, one demo),
   with links to the live sites and honest case studies.
-- **Clear offers**: every package on the home page with what it includes, and
-  starting prices on the services and pricing pages. The home page shows no
-  prices on purpose: it leads with the work and the offer.
+- **Clear offers**: four services (AI website development, basic and advanced
+  AI chatbots, automation) and the website + chatbot combo, each with what it
+  includes, and price ranges on the services and pricing pages. The home page
+  shows no prices on purpose: it leads with the work and the offer.
+- **Clear terms**: Terms, Privacy and Refund & Cancellation pages, and a set of
+  client documents for running a project (see `documents/README.md`).
 - **A working demo** of the chatbot service: the real chatbot on the Chandra
   Estates demo, and a small rule-based assistant on this site.
 - **An easy brief**: a two-minute form that opens in the visitor's own email or
@@ -47,6 +50,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm start`     | Serve the production build                           |
 | `npm run lint`  | Run ESLint                                           |
 | `npm run icons` | Rebuild the favicon and app icons from `icon.svg`    |
+| `npm run docs`  | Make client documents (see `documents/README.md`)    |
+| `npm run docs:check` | Self-check for the document generator          |
 
 > This repo uses a Next.js version with breaking changes. Read the bundled docs
 > in `node_modules/next/dist/docs/` before changing Next-specific code
@@ -65,12 +70,13 @@ Open [http://localhost:3000](http://localhost:3000).
    - Use public, professional details only. Everything here is visible to
      every visitor.
 2. **Prices and promises.**
-   - `src/lib/pricing.ts` holds the packages, starting prices, "Every project
-     includes" and the extras.
-   - `src/lib/services.ts` holds the services, the workflow steps and the FAQ.
-   - Promise only what you will really do on every project: two revision
-     rounds, hand-over notes, hosting and domain in the client's name, a
-     fixed quote before work starts.
+   - `src/lib/pricing.ts` holds every price: the services, the combo, the
+     maintenance plans, the extras and the extra revision round. The site, the
+     assistant and the client documents all read it.
+   - `src/lib/services.ts` holds the services, the How We Work steps and the FAQ.
+   - Promise only what you will really do on every project: the revisions each
+     service includes, the free month of website maintenance, and a written
+     quote before work starts.
 3. **Project facts.** Check `src/lib/projects.ts` against the live sites:
    status, features and stack. The case studies say only what was verified
    when they were written.
@@ -81,7 +87,11 @@ Open [http://localhost:3000](http://localhost:3000).
 5. **Privacy page.** `/privacy` describes exactly what the site does today: no
    cookies, no analytics, a brief that opens in the visitor's own apps. If you
    add analytics, a form that posts to a server or an embedded chatbot, update
-   `src/app/privacy/page.tsx` (and its date) first.
+   `src/app/privacy/page.tsx` (and its date) first. There is no cookie policy
+   because there are no cookies; add one if that changes.
+6. **Legal review.** The Terms, Privacy and Refund & Cancellation pages and the
+   Client Service Agreement are templates, not legal advice. Have them reviewed
+   by a qualified professional, such as a lawyer, before you rely on them.
 
 ## Deploy on GitHub Pages
 
@@ -109,15 +119,19 @@ The files land in `out/`.
 
 | Route           | What it does                                                    |
 | --------------- | --------------------------------------------------------------- |
-| `/`             | Live hero, workflow, selected work, "I can help you with" (every package, no prices), chatbot demo, FAQ, CTA |
+| `/`             | Live hero, How We Work, selected work, "I can help you with" (every service and the combo, no prices), chatbot demo, FAQ, CTA |
 | `/work`         | Both projects with screenshots                                  |
 | `/work/[slug]`  | Case study: live-site gallery, what was built, stack            |
-| `/services`     | Landing pages, websites and chatbots, each with its price       |
-| `/pricing`      | Packages, extras, pricing FAQ                                   |
+| `/services`     | The four services and the combo, How We Work, FAQ               |
+| `/pricing`      | Service prices, the combo, maintenance plans, extras, pricing FAQ |
 | `/about`        | The person behind the studio and how the work is done           |
 | `/contact`      | The project brief form                                          |
-| `/privacy`      | Plain-language privacy notice (linked from the footer)          |
+| `/terms`        | Terms & Conditions                                              |
+| `/privacy`      | Plain-language privacy notice                                   |
+| `/refund-policy` | Refund & Cancellation Policy                                   |
 | `/experiments`  | Motion experiments (linked from the footer only)                |
+
+The footer's Legal column links the three legal pages.
 
 The old `/work/chandras-estates` address redirects permanently to
 `/work/chandra-estates`, and unknown `/work/<slug>` addresses return a real 404.
@@ -127,8 +141,10 @@ The old `/work/chandras-estates` address redirects permanently to
 | To change…                               | Edit                                          |
 | ---------------------------------------- | --------------------------------------------- |
 | Studio name, founder, tagline, intro, navigation, contact | `src/lib/site.ts`            |
-| Prices, packages, extras                 | `src/lib/pricing.ts`                          |
-| Services, process, FAQ, promises         | `src/lib/services.ts`                         |
+| Prices, combo, plans, extras             | `src/lib/pricing.ts`                          |
+| Services, How We Work steps, FAQ         | `src/lib/services.ts`                         |
+| Legal pages                              | `src/app/terms`, `src/app/privacy`, `src/app/refund-policy` |
+| Client documents                         | `documents/` (see its README)                 |
 | Projects and their screenshots           | `src/lib/projects.ts`, `public/work/`         |
 | Site assistant answers                   | `src/lib/assistant.ts`                        |
 | Colours, type scale, section bands       | `src/app/globals.css`                         |
@@ -136,9 +152,9 @@ The old `/work/chandras-estates` address redirects permanently to
 | Page titles, descriptions, link previews | each page's `metadata`, `src/lib/metadata.ts` |
 | Social-share image                       | `src/app/share-image.png/route.tsx`                 |
 
-**Pricing switches** (`src/lib/pricing.ts`): set `showPrices: false` to hide
-every price at once (each one then reads "Custom quote"). Each package's `from`
-value is its starting price in US dollars.
+**Prices** (`src/lib/pricing.ts`) are in US dollars. A price is a range
+(`$180–$900`), a monthly fee, or custom with a typical range; `formatPrice()`
+writes them all the same way everywhere.
 
 ## Brand
 
@@ -156,9 +172,9 @@ value is its starting price in US dollars.
   `apple-icon.png` and the manifest icons in `public/`. The mark's path is in
   two files, `logo.tsx` (header, footer, share image) and `icon.svg` (every
   icon): change both together.
-- **Share image** (`share-image.png/route.tsx`): drawn at build time in Geist,
-  from static font files in `assets/fonts/` (Open Font License, see
-  `assets/fonts/OFL.txt`).
+- **Share image** (`share-image.png/route.tsx`): drawn at build time in
+  Instrument Sans, from static font files in `assets/fonts/` (Open Font
+  License, see `assets/fonts/OFL.txt`). The client documents use the same files.
 
 ## Structure
 
@@ -168,7 +184,8 @@ src/
 │   ├── layout.tsx                 # fonts, default metadata, JSON-LD, nav + footer + assistant
 │   ├── template.tsx               # short fade on every navigation
 │   ├── page.tsx                   # home
-│   ├── about | services | pricing | experiments | contact | privacy /page.tsx
+│   ├── about | services | pricing | experiments | contact /page.tsx
+│   ├── terms | privacy | refund-policy /page.tsx   # legal pages
 │   ├── work/page.tsx              # project list
 │   ├── work/[slug]/page.tsx       # case study (prerendered per project)
 │   ├── not-found.tsx · error.tsx · global-error.tsx
@@ -177,28 +194,31 @@ src/
 │   └── globals.css                # the palette, band themes, type scale, motion
 ├── components/
 │   ├── site-nav.tsx · site-footer.tsx · logo.tsx
-│   ├── home/                      # hero + pixel-field (canvas), process (workflow),
+│   ├── home/                      # hero + pixel-field (canvas), process (How We Work),
 │   │                              # selected work, offerings, chatbot spotlight, FAQ, CTA
 │   ├── work/                      # project row, screenshot image
-│   ├── pricing/                   # package grid, price tag
+│   ├── pricing/                   # service cards, combo offer, plans, price tag
 │   ├── contact/                   # brief form
 │   ├── assistant/                 # site assistant panel + "Ask a question" trigger
 │   ├── experiments/               # magnetic, tilt, hover reveal, drag-to-reorder
 │   ├── motion/                    # Motion provider, scroll reveal
-│   └── ui/                        # section, button-link, page-header, accordion,
+│   └── ui/                        # section, button-link, page-header, accordion, legal-page,
 │                                  # browser-frame, phone-frame, check-list, text-roll
 └── lib/
     ├── site.ts                    # identity, navigation, CONTACT DETAILS
     ├── site-url.ts                # canonical origin (server-only)
     ├── metadata.ts                # per-page title, canonical URL and link preview
-    ├── pricing.ts                 # packages and prices
+    ├── pricing.ts                 # every price (site, assistant and documents)
     ├── projects.ts                # project data and screenshots
-    ├── services.ts                # services, process, FAQ
+    ├── services.ts                # services, How We Work steps, FAQ
     └── assistant.ts               # the site assistant's answers (no AI, no network)
 public/work/                       # real screenshots of the two live sites (WebP)
 public/icon-*.png                  # manifest icons (generated)
-assets/fonts/                      # Geist for the share image + licence
+assets/fonts/                      # Instrument Sans for the share image and documents + licence
 scripts/make-icons.mjs             # builds every bitmap icon from icon.svg
+scripts/docs.mjs                   # builds the client documents (PDF + Word)
+scripts/docs-check.mjs             # self-check for the document generator
+documents/                         # client document wording, styles, templates (not on the site)
 ```
 
 ## Colour system
@@ -242,8 +262,9 @@ Rules:
   (then `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
   `manifest.ts`, `home/pixel-field.tsx` and the `themeColor` in `layout.tsx`.
 
-Typography: **Geist** for headings and body, **Geist Mono** for small labels
-(both through `next/font`, self-hosted at build time). Sizes are fluid
+Typography: **Instrument Sans** for headings and body, **JetBrains Mono** for
+small labels and eyebrows (both Open Font License, through `next/font`,
+self-hosted at build time). Sizes are fluid
 (`clamp()` from a `rem` value plus a little `vw`, so zoom still works);
 headings are semibold with tighter tracking the larger they get (−0.02 to
 −0.04em), body text is never tracked, and paragraphs stop at about 65
@@ -257,11 +278,12 @@ characters. Spacing steps are multiples of 8px. Helpers: `title-display`,
 | ---------------------------------------- | ------------------------------------------ |
 | Sticky top bar + one CTA button          | `site-nav.tsx`                             |
 | Full-screen hero with a live pixel field | `home/hero.tsx`, `home/pixel-field.tsx`    |
-| Workflow line that draws itself          | `home/process.tsx`                         |
+| How We Work line that fills as you scroll | `home/process.tsx`                        |
 | Project rows with browser + phone frames | `work/project-row.tsx`                     |
 | Ruled rows, not boxed cards              | `home/offerings.tsx`                       |
-| Pricing cards aligned row by row         | `pricing/package-grid.tsx` (CSS subgrid)   |
+| Service cards aligned row by row         | `pricing/service-cards.tsx` (CSS subgrid)  |
 | Two-column FAQ + accordion               | `home/faq.tsx`, `ui/accordion.tsx`         |
+| Legal text beside a sticky page list     | `ui/legal-page.tsx`                        |
 | Closing CTA band                         | `home/contact-cta.tsx`                     |
 
 ## Motion
@@ -296,13 +318,13 @@ Deliberately restrained, and nothing waits on JavaScript to become visible.
 `src/components/contact/brief-form.tsx`. There is no backend: nothing is sent
 to or stored on this site.
 
-- The visitor picks a package, budget and timeline, then writes a short
-  description (the only required field).
+- The visitor picks a service (or the combo), budget and timeline, then
+  writes a short description (the only required field).
 - **Send by email** opens their email app with the brief filled in.
   **Send on WhatsApp** opens WhatsApp with the same text. "Copy the brief" is
   there in case nothing opens.
 - The "Get started" buttons link to `/contact?package=<slug>#brief`, which
-  selects that package. Unknown values are ignored.
+  selects that service. Unknown values are ignored.
 - The form is server-rendered and hydrated in place, so anything typed before
   the scripts finish loading is kept.
 
@@ -322,10 +344,21 @@ to the right page.
   with an `id`, its `keywords` and a `reply`. Phrases of two or more words
   score higher than single words.
 
+## Client documents
+
+`documents/` holds seven documents for running a project, from "Thank you for
+connecting" to the maintenance policy. Each comes as PDF and Word. They are
+not part of the website and never go in `public/`. Blank templates are in
+`documents/templates/`. `npm run docs` makes a filled-in set for one client
+from a details file that git ignores. Prices come from `src/lib/pricing.ts`,
+so a document never quotes a different price from the site. How to use it,
+the privacy rules and the legal note are in
+[`documents/README.md`](documents/README.md).
+
 ## Search and sharing
 
 - **Titles**: `Page — Pixel Studios`; the home page is
-  `Pixel Studios — Websites, Landing Pages & AI Chatbots`.
+  `Pixel Studios — Build. Automate. Grow.`
 - **Every page** sets its own description, canonical URL and Open Graph title
   through `pageMetadata()` in `src/lib/metadata.ts`, so a shared link previews
   as that page (with the share image), not as the home page. A page's own
@@ -353,7 +386,7 @@ to the right page.
   and update the privacy page.
 - **Input handling:**
   - `/work/<slug>` is limited to the known slugs (`dynamicParams = false`); anything else is a 404.
-  - `?package=` is checked against the package list.
+  - `?package=` is checked against the list of services and the combo.
   - Form and assistant inputs have length limits. Brief text is passed through
     `encodeURIComponent` before it goes into a `mailto:` or `wa.me` link.
   - WhatsApp opens with `noopener,noreferrer`.
@@ -368,36 +401,54 @@ to the right page.
 
 ## Verification
 
-Last full pass: 9 December 2026, after the palette and home page redesign, on
-a production build, in Chromium only (not yet tested in Safari or Firefox).
+Last full pass: 11 December 2026, after the new pricing, legal pages, client
+documents and typography, on a production build, in Chromium only (not yet
+tested in Safari or Firefox).
 
-- **Lighthouse** on `/` (DevTools throttling):
-  - Mobile (slow 4G, 4× slower CPU): Performance 96, Accessibility, Best
-    Practices and SEO 100. Largest Contentful Paint 1.7–1.8 s, layout shift 0.
-  - Desktop: 100 in all four categories.
-- **Contrast:** 1,957 text nodes on 11 pages at desktop and phone widths, all
-  at WCAG AA or better (checked after every scroll reveal has run). 353 more
-  checks covered hover states, focus rings, the open assistant, and the form's
-  error and confirmation messages: all passed.
+- **Lighthouse**, mobile:
+  - DevTools throttling (slow 4G, 4× slower CPU), three runs each: `/`
+    Performance 94–96, Largest Contentful Paint 1.8 s; `/pricing` 96–97,
+    1.9 s. Layout shift 0. (9 December: 1.7 s and 1.6 s. The larger body text
+    makes the intro paragraph, which fades in, the largest element now.)
+  - Simulated throttling (what PageSpeed Insights uses): `/`, `/pricing`,
+    `/contact`, `/services` and `/terms` score 94–97 for Performance and 100
+    for Accessibility, Best Practices and SEO. Largest Contentful Paint
+    2.6–3.1 s (`/` was 3.3 s on 9 December). Layout shift 0.
+  - Desktop `/`: 100 in all four categories.
+- **Contrast:** 2,383 text nodes on 11 pages at desktop and phone widths, and
+  294 more on the two new legal pages, all at WCAG AA or better (checked after
+  every scroll reveal has run). 334 more checks covered hover states, focus
+  rings, the open assistant and the brief form's choices: all passed.
 - **Palette:** every computed colour on every page is one of the seven tokens,
   with no gradients, transparency, shadows or filters.
 - **Behaviour:** navigation, the mobile menu, the FAQ, all links, the
-  assistant (including questions about the studio), the brief form (with and
-  without contact details) and the no-JavaScript fallbacks. Every page at 320,
-  390, 768, 1024 and 1440 px with no sideways scrolling.
-- **Home page:** sections in order (hero, workflow, work, services, chatbot,
-  FAQ, CTA); no prices, screenshots or project names in the hero; no prices
-  in "I can help you with"; the hero canvas animates, and stands still with
-  reduced motion; the chat button never covers the hero's bottom bar.
+  assistant, the brief form (including `?package=` for every service and the
+  combo) and the no-JavaScript fallbacks. Every page at 320, 390, 768, 1024
+  and 1440 px with no sideways scrolling.
+- **Home page:** sections in order (hero, How We Work, work, services,
+  chatbot, FAQ, CTA); no prices in the hero or in "I can help you with"; the
+  hero canvas animates, and stands still with reduced motion.
 - **GitHub Pages export:** built with `GITHUB_PAGES=true` and served under
-  `/portfolio-site/` like Pages does: every page, asset and link works.
+  `/portfolio-site/` like Pages does: every page, asset and link works, the
+  sitemap lists the legal pages, and no client document is in the export.
 - **Metadata:** every page has its own title, description, canonical URL and
   share image; unknown pages return a real 404 titled "Page not found".
+- **Client documents:** `npm run docs:check` passes. Every Word file passes an
+  Office file-format validator. Page layout was checked in PDF and in a
+  LibreOffice render of each Word file (not yet in Microsoft Word). Made-up
+  values in hostile shapes (HTML, script tags, CSS breakouts) render as plain
+  text, and a test confirmed that no business detail leaks into the blank
+  templates.
 
 ## Still to do
 
 - **Contact details** are empty (see "Before you publish").
+- **Legal review** of the Terms, Privacy and Refund pages and the Client
+  Service Agreement, including the governing law and jurisdiction.
+- **Confirm the plan and refund rules** on the pricing page and in the refund
+  policy before the first client relies on them.
 - **A photo** on the About page would build more trust.
 - The Chandra Estates demo is hosted on GitHub Pages, so its address shows the
   GitHub account name. A custom domain or a Vercel deploy would look more
   professional.
+- **Test** in Safari, Firefox and Microsoft Word.

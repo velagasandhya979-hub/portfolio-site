@@ -26,11 +26,11 @@ const CLAY = "#CC7240";
 
 const MARK_SIZE = 64;
 
-// The site's own typeface (static cuts of Geist, see assets/fonts/OFL.txt),
+// The site's own typeface (static cuts of Instrument Sans, see assets/fonts/OFL.txt),
 // so the preview matches the pages. next/font only serves WOFF2, which the
 // image renderer can't read.
 const fonts = Promise.all(
-  ["geist-500.ttf", "geist-600.ttf"].map((file) => readFile(join(process.cwd(), "assets/fonts", file))),
+  ["instrument-sans-500.ttf", "instrument-sans-600.ttf"].map((file) => readFile(join(process.cwd(), "assets/fonts", file))),
 );
 
 // A small, fixed "pixel field" for the right-hand side: the same idea as the
@@ -61,7 +61,7 @@ export async function GET() {
           background: INK,
           color: PAPER,
           padding: "64px 72px",
-          fontFamily: "Geist",
+          fontFamily: "Instrument Sans",
           position: "relative",
         }}
       >
@@ -77,7 +77,7 @@ export async function GET() {
             </svg>
             <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
               <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: 4.8, lineHeight: 1 }}>PIXEL</div>
-              <div style={{ fontSize: 15, fontWeight: 500, letterSpacing: 6.2, lineHeight: 1, color: ASH, paddingLeft: 1 }}>
+              <div style={{ fontSize: 15, fontWeight: 500, letterSpacing: 6.5, lineHeight: 1, color: ASH, paddingLeft: 1 }}>
                 STUDIOS
               </div>
             </div>
@@ -117,8 +117,8 @@ export async function GET() {
     {
       ...size,
       fonts: [
-        { name: "Geist", data: medium, weight: 500, style: "normal" },
-        { name: "Geist", data: semiBold, weight: 600, style: "normal" },
+        { name: "Instrument Sans", data: medium, weight: 500, style: "normal" },
+        { name: "Instrument Sans", data: semiBold, weight: 600, style: "normal" },
       ],
     },
   );

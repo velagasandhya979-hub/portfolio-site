@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,22 +9,22 @@ import { contactChannels, site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 import { baseOpenGraph } from "@/lib/metadata";
 
-// One text family (Geist) for headings and body, Geist Mono for small labels.
-// Both are self-hosted by next/font at build time.
-const sans = Geist({
+// Two families: Instrument Sans for headings and text, JetBrains Mono for small
+// labels and step numbers. Both are self-hosted by next/font at build time.
+const sans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-instrument-sans",
   display: "swap",
 });
 
-const mono = Geist_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-geist-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-const title = `${site.name} — ${site.offer}`;
+const title = `${site.name} — ${site.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

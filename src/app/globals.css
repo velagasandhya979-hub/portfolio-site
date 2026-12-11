@@ -27,8 +27,8 @@
    ------------------------------------------------------------------ */
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @theme {
@@ -118,7 +118,6 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01" 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -159,7 +158,7 @@
 /* ------------------------------------------------------------------
    Layout + type helpers
 
-   Type: one family (Geist) with Geist Mono for small labels. Sizes are
+   Type: Instrument Sans for everything, JetBrains Mono for small labels. Sizes are
    fluid (clamp of rem + vw, so browser zoom still scales them), on a scale
    that is about 1.2 on phones and 1.33 on wide screens. Big headings are
    tracked tighter (-0.02em to -0.04em), body text is never tracked, and
@@ -370,37 +369,39 @@
 }
 
 /* ------------------------------------------------------------------
-   Workflow track (components/home/process.tsx). Finished by default; only
-   a list that Reveal hid below the fold starts empty and draws itself in.
+   How We Work track (components/home/process.tsx). Complete by default:
+   only once the script adds data-live does the line follow the scroll
+   (--p, 0 to 1) and each node fill as the line reaches it (data-on).
    ------------------------------------------------------------------ */
 
-.workflow-fill {
+.how-fill {
   transform-origin: top;
 }
 
-[data-reveal="hidden"] .workflow-fill {
-  transform: scaleY(0);
+.how-node {
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
-[data-reveal="shown"] .workflow-fill {
-  transition: transform 1.8s var(--ease-out-soft) 0.15s;
+[data-live] .how-fill {
+  transform: scaleY(var(--p, 0));
 }
 
-[data-reveal="hidden"] .workflow-marker {
+[data-live] .how-node:not([data-on]) {
   background-color: var(--bg);
+  color: var(--fg);
 }
 
-[data-reveal="shown"] .workflow-marker {
-  transition: background-color 0.25s ease calc(0.3s + var(--i, 0) * 0.3s);
-}
-
-@media (min-width: 64rem) {
-  .workflow-fill {
+@media (min-width: 80rem) {
+  .how-fill {
     transform-origin: left;
   }
 
-  [data-reveal="hidden"] .workflow-fill {
-    transform: scaleX(0);
+  [data-live] .how-fill {
+    transform: scaleX(var(--p, 0));
   }
 }
 

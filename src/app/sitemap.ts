@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const extras = [
     { url: pageUrl("/experiments"), priority: 0.3 },
-    { url: pageUrl("/privacy"), priority: 0.2 },
+    ...site.legal.map((item) => ({ url: pageUrl(item.href), priority: 0.2 })),
   ];
 
   return [...pages, ...caseStudies, ...extras];

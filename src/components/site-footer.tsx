@@ -10,8 +10,8 @@ export function SiteFooter() {
 
   return (
     <footer data-band="ink" className="band">
-      <div className="wrap grid gap-12 pb-12 pt-16 sm:pt-20 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="wrap grid gap-12 pb-12 pt-16 sm:grid-cols-2 sm:pt-20 lg:grid-cols-12">
+        <div className="sm:col-span-2 lg:col-span-4">
           <Link href="/" aria-label={`${site.name} — home`} className="inline-flex rounded-lg">
             <Logo tone="light" />
           </Link>
@@ -21,7 +21,7 @@ export function SiteFooter() {
           <p className="eyebrow mt-4">{site.tagline}</p>
         </div>
 
-        <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
+        <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-5">
           <p className="eyebrow">Pages</p>
           <ul className="mt-5 flex flex-col gap-3">
             {site.nav.map((item) => (
@@ -45,7 +45,20 @@ export function SiteFooter() {
             {services.map((service) => (
               <li key={service.slug}>
                 <Link href={`/services#${service.slug}`} className={linkClass}>
-                  {service.short}
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-2">
+          <p className="eyebrow">Legal</p>
+          <ul className="mt-5 flex flex-col gap-3">
+            {site.legal.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
                 </Link>
               </li>
             ))}
@@ -86,14 +99,9 @@ export function SiteFooter() {
           <p className="muted">
             &copy; 2026 {site.name} &middot; Founded by {site.founder}
           </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="font-semibold underline-offset-4 hover:underline">
-              Privacy
-            </Link>
-            <a href="#main" className="font-semibold underline-offset-4 hover:underline">
-              Back to top
-            </a>
-          </div>
+          <a href="#main" className="font-semibold underline-offset-4 hover:underline">
+            Back to top
+          </a>
         </div>
       </div>
     </footer>

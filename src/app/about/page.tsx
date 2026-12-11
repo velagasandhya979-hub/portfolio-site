@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: `${site.name} is the one-person studio of ${site.founder}, who designs and builds websites, landing pages and AI chatbots for small businesses.`,
+  description: `${site.name} is the one-person studio of ${site.founder}, who designs and builds websites, AI chatbots and automations for small businesses.`,
   path: "/about",
 });
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
       <PageHeader
         label="About"
         title="The person behind Pixel Studios."
-        intro={`I’m ${site.founder}. ${site.name} is my one-person studio: I design and build websites, landing pages and AI chatbots for small businesses, and I handle every project myself, from the first sketch to launch day.`}
+        intro={`I’m ${site.founder}. ${site.name} is my one-person studio: I design and build websites, AI chatbots and automations for small businesses, and I handle every project myself, from the first conversation to launch day.`}
       >
         <ButtonLink href="/contact" arrow>
           Start a project

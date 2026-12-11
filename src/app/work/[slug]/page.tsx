@@ -213,7 +213,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       <ContactCta
         title="Want something similar?"
-        text={`Tell me about your business and I’ll come back with a fixed quote for a site like ${project.name}.`}
+        text={`Tell me about your business and I’ll come back with a written quote for a site like ${project.name}.`}
         href={`/contact?package=${project.similar}#brief`}
       />
 

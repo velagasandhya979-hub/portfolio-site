@@ -73,7 +73,7 @@ export function Hero() {
           ) : (
             <p className="muted">{site.tagline}</p>
           )}
-          <a href="#workflow" className="hidden items-center gap-3 rounded-sm sm:flex">
+          <a href="#how-we-work" className="hidden items-center gap-3 rounded-sm sm:flex">
             Scroll
             <span aria-hidden="true" className="scroll-cue relative block h-5 w-2 overflow-hidden">
               <span className="absolute left-0 top-0 block size-2 bg-[var(--pixel)]" />

@@ -9,13 +9,13 @@ import { contactChannels } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Start a project",
   description:
-    "Send a short project brief for a landing page, website or AI chatbot, and get a reply with questions or a fixed quote.",
+    "Send a short project brief for a website, AI chatbot or automation, and get a reply with questions or a written quote.",
   path: "/contact",
 });
 
 const nextSteps = [
   { title: "I read your brief", text: "And reply personally, usually with a few questions about your business." },
-  { title: "You get a fixed quote", text: "Scope, price and timeline in writing, so you know exactly what you’re agreeing to." },
+  { title: "You get a written quote", text: "Scope, price and an estimated timeline in writing, so you know exactly what you’re agreeing to." },
   { title: "Work starts when you say yes", text: "Not before. If the quote isn’t right for you, there’s no obligation." },
 ];
 

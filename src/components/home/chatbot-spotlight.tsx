@@ -8,8 +8,8 @@ import { getProject } from "@/lib/projects";
 
 const points = [
   "Set up with your own FAQs, services and policies",
-  "Asks visitors for their contact details, so you can follow up",
-  "Styled to match your website, and honest when it can’t help",
+  "Connected to your website, and honest when it can’t help",
+  "Lead collection, WhatsApp or Instagram when you need more",
 ];
 
 /** The AI chatbot offer, proven with a real answer from a live site. */
@@ -36,7 +36,7 @@ export function ChatbotSpotlight() {
           />
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/contact?package=ai-chatbot#brief" arrow>
+            <ButtonLink href="/contact?package=basic-chatbot#brief" arrow>
               Get a chatbot
             </ButtonLink>
             {example ? (

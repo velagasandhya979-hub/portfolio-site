@@ -49,7 +49,7 @@ type LogoProps = {
 
 /**
  * Horizontal lockup: the mark beside "PIXEL" over "STUDIOS". The two lines
- * are tracked to the same width (measured in Geist), echoing the stacked
+ * are tracked to the same width (measured in Instrument Sans), echoing the stacked
  * wordmark of the original logo. It is decorative: the link around it
  * carries the accessible name.
  */
@@ -69,7 +69,7 @@ export function Logo({ tone = "dark", className = "" }: LogoProps) {
         {/* The space keeps the text "PIXEL STUDIOS", matching the link's name. */}
         <span
           data-logo-line="bottom"
-          className={`mr-[-0.43em] pl-px text-[0.6875rem] font-medium tracking-[0.43em] ${dark ? "text-stone" : "text-ash"}`}
+          className={`mr-[-0.438em] pl-px text-[0.6875rem] font-medium tracking-[0.438em] ${dark ? "text-stone" : "text-ash"}`}
         >
           STUDIOS
         </span>

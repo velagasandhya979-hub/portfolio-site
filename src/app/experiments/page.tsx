@@ -87,7 +87,7 @@ export default function ExperimentsPage() {
         note="Hover or focus a link and its label rolls up while a copy slides in. Screen readers hear it once."
       >
         <ul className="flex flex-col border-t rule">
-          {["Websites", "Landing pages", "AI chatbots", "Say hello"].map((label) => (
+          {["Websites", "AI chatbots", "Automation", "Say hello"].map((label) => (
             <li key={label} className="border-b rule">
               <Link
                 href="/contact"

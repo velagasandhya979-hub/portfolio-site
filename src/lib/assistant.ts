@@ -4,7 +4,7 @@
  * same files the pages use (pricing, services, projects), so an answer can
  * never disagree with the page it links to.
  */
-import { formatPrice, getPackage, packages, pricing, type PackageSlug } from "@/lib/pricing";
+import { addOns, comboOffer, comboPrice, formatPrice, plans, pricing, servicePrices, type ServiceSlug } from "@/lib/pricing";
 import { projects } from "@/lib/projects";
 import { capabilities, faq, processSteps } from "@/lib/services";
 import { contactChannels, site } from "@/lib/site";
@@ -29,10 +29,12 @@ const pricingLink: AssistantLink = { label: "See pricing", href: "/pricing" };
 
 const faqAnswer = (id: string) => faq.find((item) => item.id === id)?.a ?? "";
 
-const price = (slug: PackageSlug) => {
-  const item = getPackage(slug);
-  return item ? formatPrice(item) : "";
+const price = (slug: ServiceSlug) => formatPrice(servicePrices[slug]);
+const planPrice = (slug: string) => {
+  const plan = plans.find((item) => item.slug === slug);
+  return plan ? formatPrice(plan.price) : "quoted separately";
 };
+const leadsAddOn = addOns[0];
 
 /** Lowercase, straight quotes, letters/numbers/spaces only. */
 export function normalize(input: string): string {
@@ -50,48 +52,78 @@ function has(text: string, keyword: string): boolean {
   return new RegExp(` ${keyword.replace(/[$+]/g, "\\$&")}[a-z']{0,3} `).test(text);
 }
 
-type Topic = "chatbot" | "landing" | "website";
+type Topic = "external" | "chatbot" | "advanced" | "website" | "combo" | "maintenance" | "automation" | "leads";
+
+const topicKeywords: Record<Topic, string[]> = {
+  external: ["api", "apis", "token", "tokens", "subscription", "subscriptions", "hosting", "domain", "domains", "plugin", "plugins", "hidden", "external"],
+  chatbot: ["chatbot", "chat bot", "bot", "assistant"],
+  advanced: ["advanced", "whatsapp", "instagram", "custom chatbot", "integration", "integrations"],
+  website: ["website", "web site", "landing", "one page", "single page", "multi page", "shop", "store", "ecommerce", "catalogue", "catalog", "booking", "listing", "pages"],
+  combo: ["combo", "together", "bundle", "special offer"],
+  maintenance: ["maintenance", "maintain", "care", "monthly", "per month", "a month", "retainer", "after launch"],
+  automation: ["automation", "automate", "automations", "automating"],
+  leads: ["lead", "leads", "lead collection", "faq setup", "data setup"],
+};
 
 function topicsIn(text: string): Set<Topic> {
   const found = new Set<Topic>();
-  if (["chatbot", "chat bot", "bot", "ai", "assistant"].some((k) => has(text, k))) found.add("chatbot");
-  if (["landing", "one page", "single page", "one pager"].some((k) => has(text, k))) found.add("landing");
-  if (["website", "multi page", "shop", "store", "ecommerce", "catalogue", "catalog", "booking", "listing"].some((k) => has(text, k)))
-    found.add("website");
+  for (const [topic, keywords] of Object.entries(topicKeywords) as [Topic, string[]][]) {
+    if (keywords.some((k) => has(text, k))) found.add(topic);
+  }
   return found;
 }
 
 function pricingReply(text: string): AssistantReply {
-  if (!pricing.showPrices) {
-    return {
-      text: "Every project is quoted individually, and you get a fixed quote in writing before any work starts.",
-      links: [startLink],
-    };
-  }
-
   const topics = topicsIn(text);
-  if (topics.has("chatbot") && !topics.has("landing") && !topics.has("website")) {
+
+  if (topics.has("external")) {
+    return { text: faqAnswer("external"), links: [pricingLink] };
+  }
+  if (topics.has("maintenance")) {
     return {
-      text: `AI chatbots start at ${price("ai-chatbot")} (${pricing.currency}). A premium landing page with a chatbot built in starts at ${price("landing-chatbot")}. You get a fixed quote before any work starts.`,
-      links: [{ label: "Get a chatbot", href: "/contact?package=ai-chatbot#brief" }, pricingLink],
+      text: `Every website includes 1 free month of maintenance after completion. After that: Website Maintenance ${planPrice("website-maintenance")}, Basic Chatbot Maintenance ${planPrice("chatbot-maintenance")}, or Care+ ${planPrice("care-plus")} (a chatbot is on one plan at a time). Plans cover small ongoing work, not unlimited development.`,
+      links: [{ label: "Maintenance plans", href: "/pricing#maintenance" }, startLink],
     };
   }
-  if (topics.has("landing") && !topics.has("website")) {
+  if (topics.has("combo") || (topics.has("chatbot") && topics.has("website"))) {
     return {
-      text: `A landing page starts at ${price("landing-page")} and a premium landing page at ${price("premium-landing-page")} (${pricing.currency}). With an AI chatbot built in, it starts at ${price("landing-chatbot")}.`,
+      text: `${comboOffer.label}: ${comboOffer.title} for ${comboPrice.toLowerCase()}, with 4 website revisions and 4 chatbot revisions. AI subscriptions, API and token usage, platform costs, paid plugins, hosting and domains are separate.`,
+      links: [{ label: "Ask about the combo", href: `/contact?package=${comboOffer.slug}#brief` }, pricingLink],
+    };
+  }
+  if (topics.has("leads")) {
+    return {
+      text: `${leadsAddOn.name} is an add-on at ${formatPrice(leadsAddOn.price)}. ${leadsAddOn.text}`,
       links: [pricingLink, startLink],
+    };
+  }
+  if (topics.has("advanced")) {
+    return {
+      text: `Advanced AI chatbots are custom-priced, typically ${price("advanced-chatbot")} (${pricing.currency}), depending on the integrations and features you need. AI subscriptions, API and token costs are separate.`,
+      links: [{ label: "Ask about an advanced chatbot", href: "/contact?package=advanced-chatbot#brief" }, pricingLink],
+    };
+  }
+  if (topics.has("chatbot")) {
+    return {
+      text: `Basic AI chatbots are ${price("basic-chatbot")} (${pricing.currency}), depending on the setup. Advanced chatbots, for example on WhatsApp or Instagram, are custom-priced, typically ${price("advanced-chatbot")}. AI subscriptions, API and token costs are paid separately.`,
+      links: [{ label: "Get a chatbot", href: "/contact?package=basic-chatbot#brief" }, pricingLink],
+    };
+  }
+  if (topics.has("automation")) {
+    return {
+      text: "Automation is quoted per project: there are no fixed packages. Tell me what you’d like to automate and you’ll get an honest view of what’s possible, with a scope and a quote.",
+      links: [{ label: "Ask about automation", href: "/contact?package=automation#brief" }],
     };
   }
   if (topics.has("website")) {
     return {
-      text: `Multi-page websites are quoted individually, because the price depends on the pages and features you need. For comparison, a single landing page starts at ${price("landing-page")}.`,
+      text: `AI website development is ${price("website")} (${pricing.currency}), depending on complexity, pages, features and design. It includes 3 revision rounds and 1 free month of maintenance after completion.`,
       links: [{ label: "Get a quote", href: "/contact?package=website#brief" }, pricingLink],
     };
   }
 
-  const list = packages.map((item) => `${item.name}: from ${formatPrice(item)}`).join(" · ");
   return {
-    text: `Starting prices in ${pricing.currency}: ${list}. Multi-page websites are quoted individually. Whatever you choose, you get a fixed quote before any work starts.`,
+    text: `In ${pricing.currency}: websites ${price("website")} · basic AI chatbots ${price("basic-chatbot")} · advanced chatbots custom, typically ${price("advanced-chatbot")} · automation quoted per project · website + chatbot combo: ${comboPrice.toLowerCase()}. You get a written quote before any work starts.`,
     links: [pricingLink, startLink],
   };
 }
@@ -132,38 +164,46 @@ const intents: Intent[] = [
     reply: pricingReply,
   },
   {
+    id: "combo",
+    keywords: ["combo", "special offer", "bundle", "website and chatbot", "website and a chatbot"],
+    reply: () => pricingReply(normalize("combo")),
+  },
+  {
+    id: "maintenance",
+    keywords: ["maintenance", "maintain", "care+", "care plus", "after launch", "updates", "monthly", "retainer", "look after"],
+    reply: () => ({ text: faqAnswer("maintenance"), links: [{ label: "Maintenance plans", href: "/pricing#maintenance" }] }),
+  },
+  {
     id: "chatbot",
-    keywords: ["chatbot", "chat bot", "bot", "ai", "assistant", "botpress", "artificial intelligence", "faq bot"],
+    keywords: ["chatbot", "chat bot", "bot", "assistant", "botpress", "artificial intelligence", "faq bot", "whatsapp bot", "instagram bot"],
     reply: () => ({
-      text: `${site.firstName} sets up AI chatbots for business websites. They answer questions from your own FAQs, services and policies, ask visitors for their contact details, and point people to you when they can’t help. ${
-        pricing.showPrices ? `They start at ${price("ai-chatbot")}. ` : ""
-      }(I’m a simpler, rule-based helper that only knows this site.)`,
+      text: `${site.firstName} builds basic AI chatbots for websites (${price("basic-chatbot")}) and custom advanced chatbots that can work on WhatsApp, Instagram or with your business systems (typically ${price("advanced-chatbot")}). They answer from the information you provide and point people to you when they can’t help. (I’m a simpler, rule-based helper that only knows this site.)`,
       links: [
-        { label: "See one on Chandra Estates", href: "/work/chandra-estates" },
-        { label: "Chatbot details", href: "/services#chatbots" },
+        { label: "See the Chandra Estates demo", href: "/work/chandra-estates" },
+        { label: "Chatbot details", href: "/services#basic-chatbot" },
       ],
     }),
   },
   {
-    id: "landing",
-    keywords: ["landing", "landing page", "one page", "single page", "one pager"],
-    reply: () => ({
-      text: `A landing page is one focused page that explains your business or offer and makes it easy to get in touch. It’s designed from scratch, works on every screen size, and launches on your domain.${
-        pricing.showPrices ? ` From ${price("landing-page")}.` : ""
-      }`,
-      links: [{ label: "Landing page details", href: "/services#landing-pages" }, pricingLink],
-    }),
+    id: "automation",
+    keywords: ["automation", "automate", "automations", "automating", "repetitive", "workflow automation"],
+    reply: () => pricingReply(normalize("automation")),
   },
   {
     id: "website",
-    keywords: ["website", "web site", "multi page", "pages", "ecommerce", "e commerce", "shop", "store", "catalogue", "catalog", "booking", "listings", "redesign"],
+    keywords: ["website", "web site", "landing", "landing page", "one page", "single page", "multi page", "pages", "ecommerce", "e commerce", "shop", "store", "catalogue", "catalog", "booking", "listings", "redesign"],
     reply: () => ({
-      text: "Multi-page websites are for businesses with more to show: products, properties, services or bookings. They’re quoted individually. Sandya Silks (an online saree boutique) and Chandra Estates (real estate listings) are two examples.",
+      text: `AI website development covers anything from one focused landing page to a multi-page site with catalogues, listings or booking: ${price("website")}, depending on complexity, pages, features and design. Sandya Silks (an online saree boutique) is one example.`,
       links: [
-        { label: "Website details", href: "/services#websites" },
+        { label: "Website details", href: "/services#website" },
         { label: "Get a quote", href: "/contact?package=website#brief" },
       ],
     }),
+  },
+  {
+    id: "external",
+    keywords: ["subscription", "subscriptions", "api", "apis", "token", "tokens", "hosting", "host", "domain", "domains", "plugin", "plugins", "extra cost", "hidden", "external"],
+    reply: () => ({ text: faqAnswer("external"), links: [pricingLink] }),
   },
   {
     id: "time",
@@ -179,8 +219,8 @@ const intents: Intent[] = [
     id: "process",
     keywords: ["process", "steps", "how does it work", "how do you work", "how it works", "workflow", "start", "begin", "get started", "next step"],
     reply: () => ({
-      text: `Five steps: ${processSteps.map((s) => s.title).join(", ")}. Nothing starts until you’ve agreed to a fixed quote. The first step is a short brief on the contact page.`,
-      links: [startLink, { label: "How it works", href: "/services" }],
+      text: `Seven stages: ${processSteps.map((s) => s.title).join(", ")}. The plan comes with an estimated cost and delivery time, and nothing is built until you agree to it. It starts with a short brief on the contact page.`,
+      links: [startLink, { label: "How We Work", href: "/#how-we-work" }],
     }),
   },
   {
@@ -197,8 +237,8 @@ const intents: Intent[] = [
     id: "payment",
     keywords: ["payment", "pay", "paypal", "stripe", "upi", "invoice", "deposit", "advance", "currency", "refund", "wise", "bank"],
     reply: () => ({
-      text: `Prices are quoted in ${pricing.currency}. How and when you pay is agreed in writing with your quote, before any work starts.`,
-      links: [startLink],
+      text: `Prices are quoted in ${pricing.currency}. The payment schedule is agreed in writing with your quote before any work starts, for example 50% in advance and 50% before handover.`,
+      links: [startLink, { label: "Refund & Cancellation", href: "/refund-policy" }],
     }),
   },
   {
@@ -208,7 +248,7 @@ const intents: Intent[] = [
   },
   {
     id: "ownership",
-    keywords: ["own", "ownership", "code", "hosting", "host", "domain", "source", "transfer"],
+    keywords: ["own", "ownership", "code", "source", "transfer"],
     reply: () => ({ text: faqAnswer("ownership") }),
   },
   {
@@ -233,7 +273,7 @@ const intents: Intent[] = [
     id: "who",
     keywords: ["who are you", "who is", "about you", "yourself", "abhiram", "experience", "background", "freelancer", "team", "agency", "pixel studios", "pixel studio", "your studio", "founder", "who runs", "who built", "who made"],
     reply: () => ({
-      text: `${site.name} is the one-person studio of ${site.founder}. ${site.firstName} designs and builds websites, landing pages and AI chatbots for small businesses, and handles every project personally, from the first sketch to launch day.`,
+      text: `${site.name} is the one-person studio of ${site.founder}. ${site.firstName} designs and builds websites, AI chatbots and automations for small businesses, and handles every project personally, from the first conversation to launch day.`,
       links: [{ label: "About", href: "/about" }],
     }),
   },

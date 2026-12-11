@@ -3,21 +3,25 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/button-link";
-import { allPackages, formatPrice, getPackage, hasPrice, type PackageSlug } from "@/lib/pricing";
+import { comboOffer, comboPrice, formatPrice, type OfferSlug } from "@/lib/pricing";
+import { services } from "@/lib/services";
 import { briefTargets, site } from "@/lib/site";
 
 const NOT_SURE = "not-sure";
 
-const needs = [
-  ...allPackages.map((item) => ({
-    value: item.slug as string,
-    label: item.name,
-    note: hasPrice(item) ? `from ${formatPrice(item)}` : "custom quote",
+const needs: { value: string; label: string; note: string }[] = [
+  ...services.map((service) => ({
+    value: service.slug,
+    label: service.name,
+    note: service.price.type === "custom" ? `custom, typically ${formatPrice(service.price)}` : formatPrice(service.price).toLowerCase(),
   })),
+  { value: comboOffer.slug, label: comboOffer.title, note: comboPrice.toLowerCase() },
   { value: NOT_SURE, label: "Not sure yet", note: "" },
 ];
 
-const budgets = ["Under $100", "$100–$250", "$250–$500", "$500+", "Not sure yet"];
+const offerSlugs = new Set<string>(needs.map((need) => need.value).filter((value) => value !== NOT_SURE));
+
+const budgets = ["Under $150", "$150–$300", "$300–$600", "$600+", "Not sure yet"];
 const timelines = ["As soon as possible", "Within a month", "In 1–3 months", "Flexible"];
 
 const LIMITS = { name: 80, business: 120, message: 1500 };
@@ -89,8 +93,9 @@ function Field({ id, label, hint, children }: { id: string; label: string; hint?
  * this small means the form itself is server-rendered and hydrated in place,
  * never redrawn in the browser (which would wipe anything already typed).
  */
-function PackageFromUrl({ onPackage }: { onPackage: (slug: PackageSlug) => void }) {
-  const slug = getPackage(useSearchParams().get("package"))?.slug;
+function PackageFromUrl({ onPackage }: { onPackage: (slug: OfferSlug) => void }) {
+  const value = useSearchParams().get("package");
+  const slug = value && offerSlugs.has(value) ? (value as OfferSlug) : null;
   useEffect(() => {
     if (slug) onPackage(slug);
   }, [slug, onPackage]);

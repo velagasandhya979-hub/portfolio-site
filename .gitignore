@@ -42,3 +42,11 @@ next-env.d.ts
 
 # keep the documented template
 !.env.example
+
+# client documents (see documents/README.md): real details never go in git.
+# Any details file in documents/ or clients/ is ignored, except the two made-up examples.
+/documents/*.json
+!/documents/business.example.json
+/documents/clients/*
+!/documents/clients/example.json
+/documents/out/
