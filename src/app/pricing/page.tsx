@@ -16,7 +16,7 @@ import { faqItems } from "@/lib/services";
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   // Built from pricing.ts so the search-result text can't drift from the price cards.
-  description: `Price ranges for AI website development (${formatPrice(servicePrices.website)}), basic AI chatbots (${formatPrice(servicePrices["basic-chatbot"])}), advanced chatbots and automation, plus maintenance plans and add-ons.`,
+  description: `Starting prices for AI website development (${formatPrice(servicePrices.website)}), basic AI chatbots (${formatPrice(servicePrices["basic-chatbot"])}), advanced chatbots and automation, plus maintenance plans and add-ons.`,
   path: "/pricing",
 });
 
@@ -65,8 +65,8 @@ export default function PricingPage() {
                   className="grid gap-3 border-b py-6 rule sm:grid-cols-[1fr_auto] sm:gap-x-10"
                 >
                   <h3 className="text-lg font-semibold tracking-tight">{addOn.name}</h3>
-                  <div className="sm:row-span-2 sm:text-right">
-                    <PriceTag price={addOn.price} />
+                  <div className="sm:row-span-2">
+                    <PriceTag price={addOn.price} alignRight />
                   </div>
                   <p className="muted max-w-xl text-[0.975rem] leading-relaxed">{addOn.text}</p>
                 </Reveal>

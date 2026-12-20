@@ -36,8 +36,8 @@ export default function TermsPage() {
       <LegalBlock id="information" title="Information on this website">
         <p>
           The information here is general and kept as accurate as possible, but it isn&rsquo;t an offer
-          for a specific project. Prices are in US dollars and shown as ranges; the price for your
-          project is the one in your written quote. Prices on this site may change, but a change
+          for a specific project. Prices are in US dollars and shown as starting prices; the price
+          for your project is the one in your written quote. Prices on this site may change, but a change
           never alters a quote you have already agreed.
         </p>
       </LegalBlock>
@@ -69,10 +69,10 @@ export default function TermsPage() {
       <LegalBlock id="revisions" title="Revisions">
         <p>
           Websites include 3 revisions. Once a website is about 80&ndash;90% complete, an
-          additional round of 3 revisions costs {formatPrice(revisionRound)}: that price is for the
+          additional round of 3 revisions starts {formatPrice(revisionRound)}: that price is for the
           whole round, not for each revision. The website + AI chatbot combo includes 4
           website revisions and 4 chatbot revisions. Basic chatbots follow the agreed scope, with
-          additional rounds of 3 revisions at {formatPrice(revisionRound)} where applicable, and
+          additional rounds of 3 revisions {formatPrice(revisionRound)} where applicable, and
           advanced chatbots have a custom scope.
         </p>
       </LegalBlock>

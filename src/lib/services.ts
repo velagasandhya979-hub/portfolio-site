@@ -210,7 +210,7 @@ const websitePlan = plans.find((plan) => plan.slug === "website-maintenance");
 const websitePlanPrice = websitePlan ? formatPrice(websitePlan.price) : "quoted separately";
 
 /** Built from pricing.ts, so the answer never drifts from the price cards. */
-const costAnswer = `Websites are ${price("website")}, depending on complexity, pages, features and design. Basic AI chatbots are ${price("basic-chatbot")}, and advanced chatbots are custom-priced, typically ${price("advanced-chatbot")}. Automation is quoted per project. Prices are in ${pricing.currency}, and you get a written quote before any work starts.`;
+const costAnswer = `Websites start ${price("website")}, depending on complexity, pages, features and design. Basic AI chatbots start ${price("basic-chatbot")}, and advanced chatbots are custom-priced, starting ${price("advanced-chatbot")}. Automation is quoted per project. These are starting prices in ${pricing.currency}, and you get a written quote before any work starts.`;
 
 /**
  * Frequently asked questions. Answers restate the services and pricing:
@@ -245,7 +245,7 @@ export const faq = [
   {
     id: "revisions",
     q: "What if I want changes?",
-    a: `Websites include 3 revisions. Once a site is about 80–90% complete, you can add another round of 3 revisions for ${roundPrice}: that price is for the whole round, not each revision. The website + AI chatbot combo includes 4 website revisions and 4 chatbot revisions.`,
+    a: `Websites include 3 revisions. Once a site is about 80–90% complete, you can add another round of 3 revisions, ${roundPrice}: that price is for the whole round, not each revision. The website + AI chatbot combo includes 4 website revisions and 4 chatbot revisions.`,
   },
   {
     id: "maintenance",

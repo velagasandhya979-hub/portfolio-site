@@ -11,28 +11,37 @@
 export const pricing = {
   currency: "USD",
   promise:
-    "Prices in US dollars. The final price depends on your requirements, and you get a written quote before any work starts.",
+    "Prices are starting prices, in US dollars. The final price depends on your requirements, and you get a written quote before any work starts.",
 } as const;
 
-/** How a price is shown. */
+/**
+ * How a price is stored. A price with a top end (a range) is only ever shown as
+ * where it starts: "Starting from $180". A fixed monthly fee and a quote are
+ * shown as they are.
+ */
 export type Price =
-  | { type: "range"; min: number; max: number } // $180–$900
-  | { type: "custom"; min: number; max: number } // Custom pricing, typical range $150–$250+
-  | { type: "monthly"; min: number; max?: number } // $15–$30/month, $40/month
+  | { type: "range"; min: number; max: number } // shown "from $180"
+  | { type: "custom"; min: number; max: number } // custom pricing, shown "from $150"
+  | { type: "monthly"; min: number; max?: number } // "from $15/month" (a range) or "$35/month" (fixed)
   | { type: "quote" }; // Quoted per project
 
 const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 
-/** The amount alone: "$180–$900", "$150–$250+", "$15–$30" or "$40". */
-export function formatAmount(price: Exclude<Price, { type: "quote" }>): string {
-  if (price.type === "monthly" && !price.max) return usd(price.min);
-  return `${usd(price.min)}–${usd(price.max ?? price.min)}${price.type === "custom" ? "+" : ""}`;
+/** True when the price is shown as "starting from": a range, not a fixed fee or a quote. */
+export function startsAt(price: Price): boolean {
+  return price.type === "range" || price.type === "custom" || (price.type === "monthly" && price.max !== undefined);
 }
 
-/** "$180–$900", "$150–$250+", "$15–$30/month", "$40/month" or "Quoted per project". */
+/** The amount alone: where the price starts ("$180"), or a fixed fee ("$35"). */
+export function formatAmount(price: Exclude<Price, { type: "quote" }>): string {
+  return usd(price.min);
+}
+
+/** For use in a sentence: "from $180", "from $15/month", "$35/month" or "Quoted per project". */
 export function formatPrice(price: Price): string {
   if (price.type === "quote") return "Quoted per project";
-  return price.type === "monthly" ? `${formatAmount(price)}/month` : formatAmount(price);
+  const amount = price.type === "monthly" ? `${formatAmount(price)}/month` : formatAmount(price);
+  return startsAt(price) ? `from ${amount}` : amount;
 }
 
 /** The price of each service. Descriptions live in src/lib/services.ts. */
@@ -45,7 +54,7 @@ export const servicePrices = {
 
 export type ServiceSlug = keyof typeof servicePrices;
 
-/** One extra round of 3 revisions (the price is for the whole round). */
+/** One extra round of 3 revisions (the price is for the whole round, and starts from the lowest value). */
 export const revisionRound: Price = { type: "range", min: 10, max: 20 };
 
 /**
@@ -125,7 +134,7 @@ export const plans: Plan[] = [
     slug: "care-plus",
     name: "Care+ Maintenance",
     for: "AI chatbots",
-    price: { type: "monthly", min: 40 },
+    price: { type: "monthly", min: 35 },
     coverage: [
       "Chatbot maintenance",
       "Integration maintenance",
@@ -146,7 +155,7 @@ export const chatbotPlanNote =
 export const addOns: { name: string; price: Price; text: string }[] = [
   {
     name: "Lead Collection + Custom FAQ/Data Setup",
-    price: { type: "range", min: 60, max: 100 },
+    price: { type: "range", min: 80, max: 120 },
     text: "The final price depends on your requirements and complexity. It isn’t included in any service automatically.",
   },
   {

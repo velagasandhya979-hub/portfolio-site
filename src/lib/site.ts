@@ -16,7 +16,7 @@ export const site = {
   headline: "Turning ideas into digital reality.",
   /** For search results and link previews (about 150 characters). */
   description:
-    "AI website development, AI chatbots and automation for small businesses, by V. Abhiram. Clear price ranges and a written quote before any work starts.",
+    "AI website development, AI chatbots and automation for small businesses, by V. Abhiram. Clear starting prices and a written quote before any work starts.",
   /** The first paragraph of the home page. */
   intro:
     "I’m Abhiram, founder of Pixel Studios. I design and build websites, AI chatbots and automations for small businesses, from the first conversation to launch day and the support after it.",
@@ -79,7 +79,7 @@ export function headlineParts(headline: string): [string, string] {
  */
 export const contact = {
   email: "pixelstudios.service@gmail.com",
-  whatsapp: "",
+  whatsapp: "916303325044",
   linkedin: "",
   github: "",
   instagram: "",

@@ -1,24 +1,38 @@
-import { formatAmount, pricing, type Price } from "@/lib/pricing";
+import { formatAmount, pricing, startsAt, type Price } from "@/lib/pricing";
 
 /**
- * "$180–$900 USD", "$15–$30 /month", "Custom pricing · typical range
- * $150–$250+" or "Quoted per project". Colours follow the surrounding band.
+ * "Starting from $180 USD", "Custom pricing · starting from $150 USD",
+ * "Starting from $15 /month", a fixed "$35 /month", or "Quoted per project".
+ * Colours follow the surrounding band.
  */
-export function PriceTag({ price, size = "md" }: { price: Price; size?: "md" | "lg" }) {
+export function PriceTag({
+  price,
+  size = "md",
+  alignRight = false,
+}: {
+  price: Price;
+  size?: "md" | "lg";
+  /** Right-aligned from the sm breakpoint up (the add-ons list). */
+  alignRight?: boolean;
+}) {
   if (price.type === "quote") {
     return (
-      <p className={size === "lg" ? "text-2xl font-semibold tracking-tight" : "text-lg font-semibold"}>
+      <p
+        className={`${size === "lg" ? "text-2xl font-semibold tracking-tight" : "text-lg font-semibold"}${alignRight ? " sm:text-right" : ""}`}
+      >
         Quoted per project
       </p>
     );
   }
 
   return (
-    <div>
+    <div className={alignRight ? "sm:text-right" : undefined}>
       {price.type === "custom" ? (
-        <p className="muted mb-1.5 text-sm font-semibold">Custom pricing &middot; typical range</p>
+        <p className="muted mb-1.5 text-sm font-semibold">Custom pricing &middot; starting from</p>
+      ) : startsAt(price) ? (
+        <p className="muted mb-1.5 text-sm font-semibold">Starting from</p>
       ) : null}
-      <p className="flex flex-wrap items-baseline gap-x-1.5">
+      <p className={`flex flex-wrap items-baseline gap-x-1.5${alignRight ? " sm:justify-end" : ""}`}>
         <span
           className={
             size === "lg"

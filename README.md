@@ -15,8 +15,8 @@ getting in touch:
   with links to the live sites and honest case studies.
 - **Clear offers**: four services (AI website development, basic and advanced
   AI chatbots, automation) and the website + chatbot combo, each with what it
-  includes, and price ranges on the services and pricing pages. The home page
-  shows no prices on purpose: it leads with the work and the offer.
+  includes, and starting prices on the services and pricing pages. The home
+  page shows no prices on purpose: it leads with the work and the offer.
 - **Clear terms**: Terms, Privacy and Refund & Cancellation pages, and a set of
   client documents for running a project (see `documents/README.md`).
 - **A working demo** of the chatbot service: the real chatbot on the Chandra
@@ -60,7 +60,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Before you publish
 
 1. **Contact details** go in the `contact` object in `src/lib/site.ts`. The
-   business email is set; the WhatsApp number and profile links are still empty.
+   business email and the WhatsApp number are set; the profile links are still
+   empty.
    - An **email** and/or **WhatsApp number** turns on the brief form's send
      buttons. If both were empty, the form would say "The contact details for
      this form are being set up" and show no send buttons.
@@ -155,9 +156,11 @@ The old `/work/chandras-estates` address redirects permanently to
 | Page titles, descriptions, link previews | each page's `metadata`, `src/lib/metadata.ts` |
 | Social-share image                       | `src/app/share-image.png/route.tsx`                 |
 
-**Prices** (`src/lib/pricing.ts`) are in US dollars. A price is a range
-(`$180–$900`), a monthly fee, or custom with a typical range; `formatPrice()`
-writes them all the same way everywhere.
+**Prices** (`src/lib/pricing.ts`) are in US dollars. A price with a top end
+(a range such as `$180–$900`, or a monthly range) is shown only as where it
+starts: "Starting from $180". A fixed monthly fee (Care+, $35/month) and a quote
+are shown as they are. The top end stays in the file, so it can be shown again
+later. `formatPrice()` and the price tag write every price the same way.
 
 ## Brand
 
@@ -457,8 +460,8 @@ not re-run, so the scores below are from 11 December.
 
 ## Still to do
 
-- **WhatsApp number and profile links** are empty (see "Before you publish").
-  The email is set.
+- **Profile links** (LinkedIn, GitHub, Instagram) are empty (see "Before you
+  publish"). The email and the WhatsApp number are set.
 - **Legal review** of the Terms, Privacy and Refund pages and the Client
   Service Agreement, including the governing law and jurisdiction
   (`legal.jurisdiction` in `src/lib/site.ts`, and `GOVERNING_LAW` and

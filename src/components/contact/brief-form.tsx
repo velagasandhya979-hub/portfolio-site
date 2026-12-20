@@ -13,7 +13,7 @@ const needs: { value: string; label: string; note: string }[] = [
   ...services.map((service) => ({
     value: service.slug,
     label: service.name,
-    note: service.price.type === "custom" ? `custom, typically ${formatPrice(service.price)}` : formatPrice(service.price).toLowerCase(),
+    note: service.price.type === "custom" ? `custom, ${formatPrice(service.price)}` : formatPrice(service.price).toLowerCase(),
   })),
   { value: comboOffer.slug, label: comboOffer.title, note: comboPrice.toLowerCase() },
   { value: NOT_SURE, label: "Not sure yet", note: "" },

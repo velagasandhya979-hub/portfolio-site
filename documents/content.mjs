@@ -113,8 +113,8 @@ export const documents = [
       h("Revision terms"),
       p("A revision is a change to work that has already been agreed. The revisions included depend on the service:"),
       fields(
-        ["Website", `3 revisions are included. An additional round of 3 revisions costs ${round}: the price covers the whole round, not each revision, and the option is available once the website is about 80–90% complete. Additional pages are quoted separately.`],
-        ["Basic AI chatbot", `Changes follow the agreed scope. Additional rounds of 3 revisions cost ${round} per round.`],
+        ["Website", `3 revisions are included. An additional round of 3 revisions starts ${round}: the price covers the whole round, not each revision, and the option is available once the website is about 80–90% complete. Additional pages are quoted separately.`],
+        ["Basic AI chatbot", `Changes follow the agreed scope. Additional rounds of 3 revisions are ${round} per round.`],
         [comboOffer.title, "4 website revisions and 4 chatbot revisions."],
         ["Advanced AI chatbot", "Custom scope and pricing, as set out in the approved quotation."],
       ),
@@ -224,7 +224,7 @@ export const documents = [
       list(
         "Payments follow the schedule in your agreement: {{PAYMENT_SCHEDULE}}.",
         "Anything outside the agreed scope, such as new pages, features or integrations, is quoted first and only starts once you approve it.",
-        `Where extra revision rounds are available, each round of 3 revisions costs ${round}.`,
+        `Where extra revision rounds are available, each round of 3 revisions starts ${round}.`,
       ),
 
       h("Costs paid to other providers"),
@@ -534,7 +534,7 @@ export const documents = [
       list(...websitePlan.coverage),
 
       h(`Basic Chatbot Maintenance: ${formatPrice(chatbotPlan.price)}`),
-      p("Possible coverage:"),
+      p("The monthly price depends on the chatbot and the coverage agreed, and is confirmed in writing. Possible coverage:"),
       list(...chatbotPlan.coverage),
 
       h(`Care+ Maintenance: ${formatPrice(carePlus.price)}`),

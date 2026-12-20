@@ -3,6 +3,7 @@
 //   npm run docs:check
 import assert from "node:assert/strict";
 import { documents } from "../documents/content.mjs";
+import { formatPrice } from "../src/lib/pricing.ts";
 import { briefTargets } from "../src/lib/site.ts";
 import { cssString, outDirFor, parts, prepare, renderHtml, statusOf, withPublicDetails } from "./docs.mjs";
 
@@ -28,6 +29,13 @@ assert.equal(prepare({ ...base, PROJECT_TOTAL: 450, AMOUNT_RECEIVED: 450 }).PAYM
 assert.equal(prepare({ ...base, INVOICE_ITEMS: [{ description: "A", amount: 10 }] }).INVOICE_TAX, undefined);
 assert.throws(() => prepare({ ...base, PROJECT_TOTAL: 100, AMOUNT_RECEIVED: 150 }), /more than/);
 assert.throws(() => prepare({ ...base, PROJECT_TOTAL: "450" }), /number/);
+
+// A price with a top end is shown only as where it starts; a fixed fee and a quote are shown as they are.
+assert.equal(formatPrice({ type: "range", min: 180, max: 900 }), "from $180");
+assert.equal(formatPrice({ type: "custom", min: 150, max: 250 }), "from $150");
+assert.equal(formatPrice({ type: "monthly", min: 15, max: 30 }), "from $15/month");
+assert.equal(formatPrice({ type: "monthly", min: 35 }), "$35/month");
+assert.equal(formatPrice({ type: "quote" }), "Quoted per project");
 
 // Credentials are refused, by name or by content.
 assert.throws(() => prepare({ ...base, ADMIN_PASSWORD: "x" }), /passwords/);

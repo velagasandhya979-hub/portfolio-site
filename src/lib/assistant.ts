@@ -93,19 +93,19 @@ function pricingReply(text: string): AssistantReply {
   }
   if (topics.has("leads")) {
     return {
-      text: `${leadsAddOn.name} is an add-on at ${formatPrice(leadsAddOn.price)}. ${leadsAddOn.text}`,
+      text: `${leadsAddOn.name} is an add-on, ${formatPrice(leadsAddOn.price)}. ${leadsAddOn.text}`,
       links: [pricingLink, startLink],
     };
   }
   if (topics.has("advanced")) {
     return {
-      text: `Advanced AI chatbots are custom-priced, typically ${price("advanced-chatbot")} (${pricing.currency}), depending on the integrations and features you need. AI subscriptions, API and token costs are separate.`,
+      text: `Advanced AI chatbots are custom-priced, starting ${price("advanced-chatbot")} (${pricing.currency}), depending on the integrations and features you need. AI subscriptions, API and token costs are separate.`,
       links: [{ label: "Ask about an advanced chatbot", href: "/contact?package=advanced-chatbot#brief" }, pricingLink],
     };
   }
   if (topics.has("chatbot")) {
     return {
-      text: `Basic AI chatbots are ${price("basic-chatbot")} (${pricing.currency}), depending on the setup. Advanced chatbots, for example on WhatsApp or Instagram, are custom-priced, typically ${price("advanced-chatbot")}. AI subscriptions, API and token costs are paid separately.`,
+      text: `Basic AI chatbots start ${price("basic-chatbot")} (${pricing.currency}), depending on the setup. Advanced chatbots, for example on WhatsApp or Instagram, are custom-priced, starting ${price("advanced-chatbot")}. AI subscriptions, API and token costs are paid separately.`,
       links: [{ label: "Get a chatbot", href: "/contact?package=basic-chatbot#brief" }, pricingLink],
     };
   }
@@ -117,13 +117,13 @@ function pricingReply(text: string): AssistantReply {
   }
   if (topics.has("website")) {
     return {
-      text: `AI website development is ${price("website")} (${pricing.currency}), depending on complexity, pages, features and design. It includes 3 revisions and 1 free month of maintenance after completion.`,
+      text: `AI website development starts ${price("website")} (${pricing.currency}), depending on complexity, pages, features and design. It includes 3 revisions and 1 free month of maintenance after completion.`,
       links: [{ label: "Get a quote", href: "/contact?package=website#brief" }, pricingLink],
     };
   }
 
   return {
-    text: `In ${pricing.currency}: websites ${price("website")} · basic AI chatbots ${price("basic-chatbot")} · advanced chatbots custom, typically ${price("advanced-chatbot")} · automation quoted per project · website + chatbot combo: ${comboPrice.toLowerCase()}. You get a written quote before any work starts.`,
+    text: `Starting prices in ${pricing.currency}: websites ${price("website")} · basic AI chatbots ${price("basic-chatbot")} · advanced chatbots custom, ${price("advanced-chatbot")} · automation quoted per project · website + chatbot combo: ${comboPrice.toLowerCase()}. You get a written quote before any work starts.`,
     links: [pricingLink, startLink],
   };
 }
@@ -177,7 +177,7 @@ const intents: Intent[] = [
     id: "chatbot",
     keywords: ["chatbot", "chat bot", "bot", "assistant", "botpress", "artificial intelligence", "faq bot", "whatsapp bot", "instagram bot"],
     reply: () => ({
-      text: `${site.firstName} builds basic AI chatbots for websites (${price("basic-chatbot")}) and custom advanced chatbots that can work on WhatsApp, Instagram or with your business systems (typically ${price("advanced-chatbot")}). They answer from the information you provide and point people to you when they can’t help. (I’m a simpler, rule-based helper that only knows this site.)`,
+      text: `${site.firstName} builds basic AI chatbots for websites (${price("basic-chatbot")}) and custom advanced chatbots that can work on WhatsApp, Instagram or with your business systems (${price("advanced-chatbot")}). They answer from the information you provide and point people to you when they can’t help. (I’m a simpler, rule-based helper that only knows this site.)`,
       links: [
         { label: "See the Chandra Estates demo", href: "/work/chandra-estates" },
         { label: "Chatbot details", href: "/services#basic-chatbot" },
