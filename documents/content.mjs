@@ -113,7 +113,7 @@ export const documents = [
       h("Revision terms"),
       p("A revision is a change to work that has already been agreed. The revisions included depend on the service:"),
       fields(
-        ["Website", `3 revision rounds are included. An additional round of 3 revisions costs ${round}: the price covers the whole round, not each revision, and the option is available once the website is about 80–90% complete. Additional pages are quoted separately.`],
+        ["Website", `3 revisions are included. An additional round of 3 revisions costs ${round}: the price covers the whole round, not each revision, and the option is available once the website is about 80–90% complete. Additional pages are quoted separately.`],
         ["Basic AI chatbot", `Changes follow the agreed scope. Additional rounds of 3 revisions cost ${round} per round.`],
         [comboOffer.title, "4 website revisions and 4 chatbot revisions."],
         ["Advanced AI chatbot", "Custom scope and pricing, as set out in the approved quotation."],
@@ -126,7 +126,7 @@ export const documents = [
         "supply the assets the project needs, such as logos, images and written content, and hold the right to use them;",
         "provide authorised access to accounts and services where the project needs it, through a secure method agreed with Pixel Studios;",
         "review deliverables when they are shared;",
-        "give clear feedback, gathered into each revision round;",
+        "give clear feedback, gathered together for each revision;",
         "make payments on time, as set out under Pricing and payments.",
       ),
       note(noPasswords),
@@ -150,7 +150,7 @@ export const documents = [
       p("Either party can cancel the project by notice in writing, for example by email. Work stops when the notice is received."),
       p("On cancellation, the Client pays for the work completed up to that point, valued against the approved quotation, plus any external expenses the Client approved. Pixel Studios will show how the amount was worked out:"),
       note("Refund = amount paid − work completed − approved external expenses"),
-      p("If the Client has paid more than that amount, the difference is refunded. If the Client has paid less, the balance for the work completed is due. Advance payments are part of this calculation: they are not automatically non-refundable. Payments made to third-party providers follow those providers’ own refund terms."),
+      p("If the Client has paid more than that amount, the difference is refunded. If the Client has paid less, the balance for the work completed is due. This includes any advance payment: the part of it that has not been used for work completed or approved external expenses is refunded, and an advance is never automatically non-refundable. Payments made to third-party providers follow those providers’ own refund terms."),
       p("If Pixel Studios cannot complete the project, it will refund the part of the payments that covers work not delivered, and hand over the work completed so far. Nothing in this agreement limits any rights either party has under applicable law, including consumer protection law."),
 
       h("Confidentiality"),

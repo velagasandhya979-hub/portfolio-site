@@ -10,13 +10,13 @@ import { ServiceCards } from "@/components/pricing/service-cards";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
-import { addOns, externalCosts, pricing } from "@/lib/pricing";
+import { addOns, externalCosts, formatPrice, pricing, servicePrices } from "@/lib/pricing";
 import { faqItems } from "@/lib/services";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
-  description:
-    "Price ranges for AI website development ($180–$900), basic AI chatbots ($89–$150), advanced chatbots and automation, plus maintenance plans and add-ons.",
+  // Built from pricing.ts so the search-result text can't drift from the price cards.
+  description: `Price ranges for AI website development (${formatPrice(servicePrices.website)}), basic AI chatbots (${formatPrice(servicePrices["basic-chatbot"])}), advanced chatbots and automation, plus maintenance plans and add-ons.`,
   path: "/pricing",
 });
 

@@ -117,7 +117,7 @@ function pricingReply(text: string): AssistantReply {
   }
   if (topics.has("website")) {
     return {
-      text: `AI website development is ${price("website")} (${pricing.currency}), depending on complexity, pages, features and design. It includes 3 revision rounds and 1 free month of maintenance after completion.`,
+      text: `AI website development is ${price("website")} (${pricing.currency}), depending on complexity, pages, features and design. It includes 3 revisions and 1 free month of maintenance after completion.`,
       links: [{ label: "Get a quote", href: "/contact?package=website#brief" }, pricingLink],
     };
   }

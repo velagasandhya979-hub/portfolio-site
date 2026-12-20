@@ -9,7 +9,9 @@
  *
  * Business details come from documents/business.json and client details from
  * the client file. Both, and everything written to documents/out/, are
- * git-ignored: real details never reach the repository or the website.
+ * git-ignored: real details never reach the repository or the website. The one
+ * exception is the public email and WhatsApp number: unless business.json sets
+ * its own, they are the website's (src/lib/site.ts), so they change in one place.
  *
  * Needs Node 22.18+ (it reads prices straight from src/lib/pricing.ts). PDF
  * uses Playwright and DOCX uses the docx package. Both are optional: without
@@ -21,6 +23,7 @@ import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { documents } from "../documents/content.mjs";
+import { briefTargets } from "../src/lib/site.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const docsDir = join(root, "documents");
@@ -122,6 +125,18 @@ export function prepare(raw, { template = false, today = new Date() } = {}) {
     if (!filled(data.PAYMENT_REFERENCE) && filled(data.INVOICE_NUMBER)) data.PAYMENT_REFERENCE = data.INVOICE_NUMBER;
   }
   return data;
+}
+
+/**
+ * Fills an empty business email or WhatsApp number with the website's public
+ * one (already validated by site.ts). A value set in business.json wins.
+ */
+export function withPublicDetails(business) {
+  const { email, whatsapp } = briefTargets();
+  const site = { BUSINESS_EMAIL: email ?? "", BUSINESS_WHATSAPP: whatsapp ? `+${whatsapp}` : "" };
+  const merged = { ...business };
+  for (const [key, value] of Object.entries(site)) if (!filled(merged[key])) merged[key] = value;
+  return merged;
 }
 
 /** A document's status, from the client file's STATUS list: "draft" until you change it. */
@@ -681,13 +696,15 @@ function loadAssets() {
 const legalReminder =
   "Private reminder: the Client Service Agreement is a template, not legal advice. Have it reviewed by a qualified professional, such as a lawyer, before you use it with a client.";
 
-// The only business details a committed template may show. Everything else (email, address, bank, tax)
-// stays a {{PLACEHOLDER}}, even if someone types real details into the example file by mistake.
+// The only business details a committed template may show, besides the website's public email and
+// WhatsApp number. Everything else (address, bank, tax) stays a {{PLACEHOLDER}}, even if someone types
+// real details into the example file by mistake.
 const TEMPLATE_KEYS = ["REPRESENTATIVE_NAME", "REPRESENTATIVE_ROLE", "CURRENCY", "PAYMENT_SCHEDULE"];
 
 async function writeTemplates(assets, docx, pdf) {
   const example = readJson(join(docsDir, "business.example.json"));
-  const data = prepare(Object.fromEntries(TEMPLATE_KEYS.map((key) => [key, example[key]])), { template: true });
+  const shown = Object.fromEntries(TEMPLATE_KEYS.map((key) => [key, example[key]]));
+  const data = prepare(withPublicDetails(shown), { template: true });
   const dir = join(docsDir, "templates");
   mkdirSync(dir, { recursive: true });
   console.log(`\nBlank templates in ${relative(root, dir)}/\n`);
@@ -716,7 +733,7 @@ async function writeClient(args, assets, docx, pdf) {
   for (const id of Object.keys(client.STATUS ?? {})) {
     if (!known.includes(id)) fail(`STATUS lists an unknown document "${id}". Choose from: ${known.join(", ")}.`);
   }
-  const data = prepare({ ...business, ...client });
+  const data = prepare({ ...withPublicDetails(business), ...client });
   const dir = outDirFor(data.PROJECT_REF);
   mkdirSync(dir, { recursive: true });
 

@@ -49,7 +49,7 @@ export const services: Service[] = [
         items: [
           "Website development",
           "Responsive implementation",
-          "3 revision rounds",
+          "3 revisions",
           "1 free month of maintenance after completion",
         ],
       },
@@ -245,7 +245,7 @@ export const faq = [
   {
     id: "revisions",
     q: "What if I want changes?",
-    a: `Websites include 3 revision rounds. Once a site is about 80–90% complete, you can add another round of 3 revisions for ${roundPrice}: that price is for the whole round, not each revision. The website + AI chatbot combo includes 4 website revisions and 4 chatbot revisions.`,
+    a: `Websites include 3 revisions. Once a site is about 80–90% complete, you can add another round of 3 revisions for ${roundPrice}: that price is for the whole round, not each revision. The website + AI chatbot combo includes 4 website revisions and 4 chatbot revisions.`,
   },
   {
     id: "maintenance",

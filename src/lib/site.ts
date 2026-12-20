@@ -50,7 +50,7 @@ export const site = {
  */
 export const legal = {
   jurisdiction: "",
-  updated: "10 December 2026",
+  updated: "20 December 2026",
 } as const;
 
 /**
@@ -78,7 +78,7 @@ export function headlineParts(headline: string): [string, string] {
  *   instagram  full https URL of your profile
  */
 export const contact = {
-  email: "",
+  email: "pixelstudios.service@gmail.com",
   whatsapp: "",
   linkedin: "",
   github: "",

@@ -56,11 +56,19 @@ export default function TermsPage() {
           50% before final handover. Work outside the agreed scope, such as new pages or new
           features, is quoted separately and only starts once you have approved it.
         </p>
+        <p>
+          An advance payment counts towards the project price. If a project is cancelled, the part
+          of it that hasn&rsquo;t been used is refunded: see the{" "}
+          <Link href="/refund-policy" className={legalLinkClass}>
+            Refund &amp; Cancellation Policy
+          </Link>
+          .
+        </p>
       </LegalBlock>
 
       <LegalBlock id="revisions" title="Revisions">
         <p>
-          Websites include 3 revision rounds. Once a website is about 80&ndash;90% complete, an
+          Websites include 3 revisions. Once a website is about 80&ndash;90% complete, an
           additional round of 3 revisions costs {formatPrice(revisionRound)}: that price is for the
           whole round, not for each revision. The website + AI chatbot combo includes 4
           website revisions and 4 chatbot revisions. Basic chatbots follow the agreed scope, with

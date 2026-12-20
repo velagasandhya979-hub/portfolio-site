@@ -44,8 +44,12 @@ export default function RefundPolicyPage() {
         </p>
         <p>
           If you have paid more than the work completed and approved expenses, the difference is
-          refunded. If you have paid less, the balance for the work completed is due. Advance
-          payments are part of this calculation: they are not automatically non-refundable.
+          refunded. If you have paid less, the balance for the work completed is due.
+        </p>
+        <p>
+          This includes any advance. The part of it that hasn&rsquo;t been used for work completed
+          or approved expenses is refunded to you: an advance is never automatically
+          non-refundable.
         </p>
       </LegalBlock>
 

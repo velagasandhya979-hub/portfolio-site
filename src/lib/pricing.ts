@@ -18,18 +18,18 @@ export const pricing = {
 export type Price =
   | { type: "range"; min: number; max: number } // $180–$900
   | { type: "custom"; min: number; max: number } // Custom pricing, typical range $150–$250+
-  | { type: "monthly"; min: number; max?: number } // $15–$30/month, $65/month
+  | { type: "monthly"; min: number; max?: number } // $15–$30/month, $40/month
   | { type: "quote" }; // Quoted per project
 
 const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 
-/** The amount alone: "$180–$900", "$150–$250+", "$15–$30" or "$65". */
+/** The amount alone: "$180–$900", "$150–$250+", "$15–$30" or "$40". */
 export function formatAmount(price: Exclude<Price, { type: "quote" }>): string {
   if (price.type === "monthly" && !price.max) return usd(price.min);
   return `${usd(price.min)}–${usd(price.max ?? price.min)}${price.type === "custom" ? "+" : ""}`;
 }
 
-/** "$180–$900", "$150–$250+", "$15–$30/month", "$65/month" or "Quoted per project". */
+/** "$180–$900", "$150–$250+", "$15–$30/month", "$40/month" or "Quoted per project". */
 export function formatPrice(price: Price): string {
   if (price.type === "quote") return "Quoted per project";
   return price.type === "monthly" ? `${formatAmount(price)}/month` : formatAmount(price);
@@ -107,7 +107,7 @@ export const plans: Plan[] = [
     slug: "chatbot-maintenance",
     name: "Basic Chatbot Maintenance",
     for: "AI chatbots",
-    price: { type: "monthly", min: 65 },
+    price: { type: "monthly", min: 15, max: 25 },
     coverage: [
       "Chatbot maintenance",
       "Data maintenance",

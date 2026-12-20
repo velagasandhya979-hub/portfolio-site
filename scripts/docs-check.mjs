@@ -3,7 +3,8 @@
 //   npm run docs:check
 import assert from "node:assert/strict";
 import { documents } from "../documents/content.mjs";
-import { cssString, outDirFor, parts, prepare, renderHtml, statusOf } from "./docs.mjs";
+import { briefTargets } from "../src/lib/site.ts";
+import { cssString, outDirFor, parts, prepare, renderHtml, statusOf, withPublicDetails } from "./docs.mjs";
 
 const base = { PROJECT_REF: "PS-2026-001", CURRENCY: "USD" };
 
@@ -34,6 +35,14 @@ assert.throws(() => prepare({ ...base, HANDOVER_ADMIN_ACCESS: "user admin, passw
 assert.throws(() => prepare({ ...base, DELIVERABLES: [{ deliverable: "Admin", password: "hunter2" }] }), /passwords/);
 // ...without refusing ordinary words: "token usage" and "secret" in a sentence are fine.
 assert.doesNotThrow(() => prepare({ ...base, PROJECT_DESCRIPTION: "Track API token usage; the secret menu page." }));
+
+// The website's public email fills an empty business email; a value set in business.json wins; nothing else is filled in.
+const publicEmail = briefTargets().email ?? "";
+assert.equal(withPublicDetails({ BUSINESS_EMAIL: "" }).BUSINESS_EMAIL, publicEmail);
+assert.equal(withPublicDetails({}).BUSINESS_EMAIL, publicEmail);
+assert.equal(withPublicDetails({ BUSINESS_EMAIL: "billing@example.com" }).BUSINESS_EMAIL, "billing@example.com");
+assert.equal(withPublicDetails({ BUSINESS_ADDRESS: "" }).BUSINESS_ADDRESS, "");
+assert.ok(publicEmail === "" || /^[^\s@<>"]+@[^\s@<>"]+$/.test(publicEmail));
 
 // Only the five statuses exist, and a document is a draft until it's changed.
 assert.equal(statusOf({}, "invoice"), "draft");

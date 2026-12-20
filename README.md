@@ -59,12 +59,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Before you publish
 
-1. **Contact details** go in the `contact` object in `src/lib/site.ts`.
+1. **Contact details** go in the `contact` object in `src/lib/site.ts`. The
+   business email is set; the WhatsApp number and profile links are still empty.
    - An **email** and/or **WhatsApp number** turns on the brief form's send
-     buttons. Until one is set, the form says "The contact details for this
-     form are being set up" and shows no send buttons.
+     buttons. If both were empty, the form would say "The contact details for
+     this form are being set up" and show no send buttons.
    - WhatsApp is digits only, with the country code and no `+`: for example
      `919876543210`.
+   - The client documents use the same email and WhatsApp number, so they
+     change in one place.
    - Profile links (LinkedIn, GitHub, Instagram) also appear in the footer and
      in the structured data search engines read.
    - Use public, professional details only. Everything here is visible to
@@ -405,6 +408,18 @@ Last full pass: 11 December 2026, after the new pricing, legal pages, client
 documents and typography, on a production build, in Chromium only (not yet
 tested in Safari or Firefox).
 
+Re-checked on 20 December 2026, after the business email was set, a website's
+included revisions were reworded to "3 revisions", Basic Chatbot Maintenance
+became $15–$25/month and the refund wording was made clearer: the production
+build, lint, the type check, the document self-check, all 14 Word files in the
+Office format validator, 122 behaviour checks, 54 assistant and brief-form
+checks (including the real "Send by email" flow), 16 form-hydration checks, 50
+scroll-reveal checks, no sideways scrolling on every page at five widths, the
+palette audit, contrast (2,395 text nodes on 11 pages, the Terms and Refund
+pages, and 347 state checks including the form's error and confirmation
+messages) and the GitHub Pages export (40 checks). All passed. Lighthouse was
+not re-run, so the scores below are from 11 December.
+
 - **Lighthouse**, mobile:
   - DevTools throttling (slow 4G, 4× slower CPU), three runs each: `/`
     Performance 94–96, Largest Contentful Paint 1.8 s; `/pricing` 96–97,
@@ -442,11 +457,14 @@ tested in Safari or Firefox).
 
 ## Still to do
 
-- **Contact details** are empty (see "Before you publish").
+- **WhatsApp number and profile links** are empty (see "Before you publish").
+  The email is set.
 - **Legal review** of the Terms, Privacy and Refund pages and the Client
-  Service Agreement, including the governing law and jurisdiction.
-- **Confirm the plan and refund rules** on the pricing page and in the refund
-  policy before the first client relies on them.
+  Service Agreement, including the governing law and jurisdiction
+  (`legal.jurisdiction` in `src/lib/site.ts`, and `GOVERNING_LAW` and
+  `JURISDICTION` for the documents).
+- **Check every price** on the pricing page once more against what you will
+  really charge.
 - **A photo** on the About page would build more trust.
 - The Chandra Estates demo is hosted on GitHub Pages, so its address shows the
   GitHub account name. A custom domain or a Vercel deploy would look more
