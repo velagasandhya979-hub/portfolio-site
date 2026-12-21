@@ -43,7 +43,7 @@ export function ParticleName() {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const coarse = window.matchMedia("(pointer: coarse)").matches;
 
-    let colour = { fg: "#1C1A17", pixel: "#FF5024" };
+    let colour = { fg: "#15181C", pixel: "#FF5024" };
 
     let width = 0;
     let height = 0;

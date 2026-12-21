@@ -234,7 +234,7 @@ export function PixelJourney() {
       size = cell - 2;
 
       const scrollY = window.scrollY;
-      stations = Array.from(document.querySelectorAll<HTMLElement>("main [data-journey]")).flatMap((section, index) => {
+      stations = Array.from(document.querySelectorAll<HTMLElement>("main [data-journey]")).flatMap((section) => {
         const icon = ICONS[section.dataset.journey ?? ""];
         if (!icon) return [];
         const wrap = section.querySelector<HTMLElement>(":scope > .wrap") ?? section;
@@ -248,8 +248,9 @@ export function PixelJourney() {
         const space = parseFloat(ss.paddingTop) + (wrap === section ? 0 : parseFloat(ws.paddingTop));
         const w = icon[0].length * cell;
         const h = icon.length * cell;
-        // Alternate sides, so the pixels zigzag down the page.
-        const onLeft = section.dataset.journeySide ? section.dataset.journeySide === "left" : index % 2 === 1;
+        // Icons sit on the right, so the pixels travel down the edge of the
+        // page and never cross the text (data-journey-side="left" moves one).
+        const onLeft = section.dataset.journeySide === "left";
         const x0 = onLeft ? left : right - w;
         const y0 = r.top + scrollY + Math.max(cell, (space - h) / 2);
         const cells: Cell[] = [];

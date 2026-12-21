@@ -17,10 +17,10 @@ export const dynamic = "force-static";
 const size = { width: 1200, height: 630 };
 
 // Palette (see src/app/globals.css).
-const INK = "#1C1A17";
-const PAPER = "#EDE5D8";
-const ASH = "#C9BBA4";
-const STONE = "#5A5248";
+const INK = "#15181C";
+const PAPER = "#E1E5EA";
+const ASH = "#B6BEC8";
+const STONE = "#4A525D";
 const EMBER = "#FF5024";
 const CLAY = "#CC7240";
 

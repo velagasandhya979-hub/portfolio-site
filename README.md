@@ -27,8 +27,8 @@ getting in touch:
   WhatsApp, already written.
 
 Design: a professional agency layout in **solid colours only**, with no
-white, gradients, transparency or shadows: warm sand and near-black ink with
-one ember accent (the "Warm Sand" palette, see "Colour system"). There is a
+white, gradients, transparency or shadows: light blue-grey and graphite with
+one ember accent (the "Cool Grey" palette, see "Colour system"). There is a
 **light and a dark theme**; every section, the hero included, follows the
 theme, so the page always reads as one piece. The first screen is the studio's
 name drawn by fine flowing pixels that react to the pointer, and as you scroll
@@ -242,26 +242,27 @@ are the only colours any utility class can produce. No pure white anywhere.
 
 | Token | Value     | Light theme                         | Dark theme                     |
 | ----- | --------- | ----------------------------------- | ------------------------------ |
-| ink   | `#1C1A17` | Text                                | Page background                |
-| night | `#24211E` | –                                   | Alternate sections             |
-| paper | `#EDE5D8` | Page background (warm sand)         | Text                           |
-| sand  | `#E3D9C8` | Alternate sections and cards        | –                              |
-| stone | `#5A5248` | Secondary text                      | –                              |
-| ash   | `#C9BBA4` | Hairlines                           | Secondary text                 |
-| bark  | `#3E3832` | –                                   | Hairlines                      |
+| ink   | `#15181C` | Text                                | Page background (graphite)     |
+| night | `#1C2025` | –                                   | Alternate sections             |
+| paper | `#E1E5EA` | Page background (light blue-grey)   | Text                           |
+| mist  | `#D4D9E0` | Alternate sections and cards        | –                              |
+| stone | `#4A525D` | Secondary text                      | –                              |
+| ash   | `#B6BEC8` | Hairlines                           | Secondary text                 |
+| slate | `#323840` | –                                   | Hairlines                      |
 | ember | `#FF5024` | Buttons, highlights, logo pixels    | The same, and accent text      |
 | clay  | `#CC7240` | Pixel animations only (never text)  | The same                       |
 
-Each theme uses seven of them. This is the "Warm Sand" palette, picked from
-four options: warm sand instead of white for the light theme, warm charcoal
-for the dark one, and the same ember as the logo's pixels in both. (The first
-version came from five reference palettes: Hallway, Endosia, Fathum, Ontology,
-Sprezza.)
+Each theme uses seven of them. This is the "Cool Grey" palette, picked from
+eight options: a light blue-grey instead of white for the light theme,
+graphite for the dark one, and the same ember as the logo's pixels in both.
+Blue-grey is orange's opposite colour, so the ember stands out most. (The
+first version came from five reference palettes: Hallway, Endosia, Fathum,
+Ontology, Sprezza.)
 
-Measured contrast (WCAG): light: ink on paper 13.9, ink on sand 12.4, stone on
-paper 6.1, stone on sand 5.5. Dark: paper on ink 13.9, paper on night 12.8, ash
-on ink 9.2, ash on night 8.5, ember on ink 5.3, ember on night 4.9. Both: ink
-on ember 5.3.
+Measured contrast (WCAG): light: ink on paper 14.1, ink on mist 12.6, stone on
+paper 6.3, stone on mist 5.6. Dark: paper on ink 14.1, paper on night 12.9, ash
+on ink 9.5, ash on night 8.7, ember on ink 5.5, ember on night 5.0. Both: ink
+on ember 5.5.
 
 **Themes.** Light is the default. A script in the `<head>` of `layout.tsx`
 sets `data-theme` on `<html>` before the first paint: the visitor's saved
@@ -282,11 +283,11 @@ Rules:
   journey can pass between the colour and the content.
 - **Components use band colours, not palette names**: `text-fg`, `text-muted`,
   `text-accent`, `bg-surface`, `bg-raised` (cards and boxes on a band),
-  `border-line`. The only fixed pairing is ink text on an ember fill (5.3:1 in
+  `border-line`. The only fixed pairing is ink text on an ember fill (5.5:1 in
   both themes).
 - **Ember text only in the dark theme.** On paper it is 2.6:1, so in the light
   theme ember is a fill (with ink text on it). Never paper text on ember
-  (2.6:1); stone and bark never carry text on a dark surface. Clay never
+  (2.6:1); stone and slate never carry text on a dark surface. Clay never
   carries text.
 - **Changing the palette** means editing the `@theme` tokens and the theme
   blocks in `globals.css`, plus the hex values in `icon.svg` (then
@@ -463,22 +464,21 @@ the privacy rules and the legal note are in
 
 ## Verification
 
-Last full pass: 21 December 2026, after the redesign (light and dark themes,
-the pixel-name hero, the new assistant and the multi-choice brief form), on a
-production build, in Chromium only (not yet tested in Safari or Firefox).
-Everything below passed, in both themes wherever colour matters.
+Last full pass: 21 December 2026, after the Cool Grey palette, the
+fine-pixel hero name and the scroll pixel journey, on a production build, in
+Chromium only (not yet tested in Safari or Firefox). Everything below passed,
+in both themes wherever colour matters.
 
 - **Build:** the production build, lint and the type check.
 - **Lighthouse**, mobile, home page:
   - DevTools throttling (slow 4G, 4× slower CPU), three runs: Performance
-    92–94, Largest Contentful Paint 1.6–1.7 s, layout shift 0 (before the
-    redesign: 94–96 and 1.8 s). The pixel name costs some main-thread time
-    (Total Blocking Time 240–310 ms), so it starts only once the page has
-    loaded and the browser is idle, and on phones it runs at 30 frames a
-    second and sleeps between waves.
-  - Simulated throttling (what PageSpeed Insights uses), two runs:
-    Performance 95–96, and 100 for Accessibility, Best Practices and SEO.
-    Largest Contentful Paint 2.7–2.9 s, layout shift 0.
+    94–95, Largest Contentful Paint 1.6–1.7 s, Total Blocking Time
+    240–260 ms, layout shift 0. The pixel name and the journey start only once
+    the page has loaded and the browser is idle.
+  - Simulated throttling (what PageSpeed Insights uses), five runs:
+    Performance 95–96 in four (one cold run scored 90), and 100 for
+    Accessibility, Best Practices and SEO. Largest Contentful Paint 2.7 s
+    (3.4 s in the cold run), layout shift 0.
   - Desktop: 100 in all four categories.
   - Other pages were last measured on 11 December: `/pricing`, `/contact`,
     `/services` and `/terms` scored 94–97 (simulated).
@@ -486,20 +486,26 @@ Everything below passed, in both themes wherever colour matters.
   phone widths, 2,249 on the legal pages, and 364 state checks (hover, focus
   rings, the open assistant, the brief form's choices, errors and
   confirmations), all at WCAG AA or better, checked after every scroll reveal
-  has run.
-- **Palette:** every computed colour on every page is one of the theme's
-  seven tokens, with no pure white, gradients, transparency, shadows or
-  filters.
+  has run (section colours read from their underlayer).
+- **Palette:** every computed colour on every page, section underlayers
+  included, is one of the theme's seven tokens, with no white, gradients,
+  transparency, shadows or filters.
 - **Theme switch** (23 checks): the first paint follows the system setting;
   the switch changes the theme, saves the choice, keeps it after a reload and
   on other pages, works from the keyboard and repaints the pixel name. It is
   hidden without JavaScript.
-- **Behaviour** (123 checks): navigation (Experiments included), the mobile
+- **Pixel journey** (15 checks): hidden while you're at the top of the home
+  page (the pixels sit in the name), appears as you scroll, stops drawing once
+  the pixels settle, never takes clicks and is hidden from screen readers;
+  every inner page draws its header icon; with reduced motion the icons are
+  drawn in place and nothing moves on its own.
+- **Behaviour** (124 checks): navigation (Experiments included), the mobile
   menu, the FAQ, all links, the assistant, the brief form (including
   `?package=` for every service and the combo) and the no-JavaScript
-  fallbacks. The hero has no prices, screenshots or "recent work" line; the
-  pixel name animates, screen readers still read "Pixel Studios", and reduced
-  motion gets one still frame. 50 more checks cover the scroll reveals.
+  fallbacks. The hero has no prices, screenshots or "recent work" line and no
+  dot grid; the pixel name animates, screen readers still read "Pixel
+  Studios", and reduced motion gets one still frame. 50 more checks cover the
+  scroll reveals.
 - **Assistant:** 92 test questions, plus 47 held-out ones written separately
   and not used for tuning, reach the right answer, including many ways of
   asking for contact details ("how can I contact you", "whats ur no",
@@ -507,10 +513,11 @@ Everything below passed, in both themes wherever colour matters.
   form, multiple choices and the real "Send by email" and WhatsApp flows
   included, and 16 more cover form hydration.
 - **Layout:** no sideways scrolling on any page at 320, 390, 768, 1024 and
-  1440 px in either theme, the legal pages and `?package=` links included.
-- **GitHub Pages export:** built with `GITHUB_PAGES=true` and served under
-  `/portfolio-site/` like Pages does: every page, asset and link works, the
-  sitemap lists every page, and no client document is in the export.
+  1440 px (55 checks), the legal pages and `?package=` links included (18).
+- **GitHub Pages export** (44 checks): built with `GITHUB_PAGES=true` and
+  served under `/portfolio-site/` like Pages does: every page, asset and link
+  works, the sitemap lists every page once, the theme switch and the pixel
+  name work, and no client document is in the export.
 - **Metadata:** every page has its own title, description, canonical URL and
   share image; unknown pages return a real 404 titled "Page not found".
 - **Client documents:** `npm run docs:check` passes. All 14 Word files pass an

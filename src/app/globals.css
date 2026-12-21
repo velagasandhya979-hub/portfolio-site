@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens: "Warm Sand". Solid colours only: warm sand and near-black
-   ink with one vivid ember. No white, no gradients, no transparent tints,
-   no coloured shadows.
+   Design tokens: "Cool Grey". Solid colours only: light blue-grey and
+   graphite, with one vivid ember (the logo's orange; blue-grey is its
+   opposite colour, so it stands out most). No white, no gradients, no
+   transparent tints, no coloured shadows.
 
-     ink     #1C1A17  light theme: text · dark theme: page background
-     night   #24211E  dark theme: alternate sections
-     paper   #EDE5D8  light theme: page background · dark theme: text
-     sand    #E3D9C8  light theme: alternate sections and cards
-     stone   #5A5248  light theme: secondary text
-     ash     #C9BBA4  light theme: hairlines · dark theme: secondary text
-     bark    #3E3832  dark theme: hairlines
+     ink     #15181C  light theme: text · dark theme: page background
+     night   #1C2025  dark theme: alternate sections
+     paper   #E1E5EA  light theme: page background · dark theme: text
+     mist    #D4D9E0  light theme: alternate sections and cards
+     stone   #4A525D  light theme: secondary text
+     ash     #B6BEC8  light theme: hairlines · dark theme: secondary text
+     slate   #323840  dark theme: hairlines
      ember   #FF5024  the action colour: buttons, pixels, highlights
      clay    #CC7240  second warm accent, for illustration only (never text)
 
@@ -22,13 +23,13 @@
    Two themes, light and dark (see "Themes" below). Every section is a
    "band" (base, alt or ember) that takes its colours from the theme, so
    the hero and every other section always match. Measured contrast (WCAG):
-     light: ink on paper 13.9 · ink on sand 12.4 · stone on paper 6.1 · stone on sand 5.5
-     dark:  paper on ink 13.9 · paper on night 12.8 · ash on ink 9.2 · ash on night 8.5
-            ember on ink 5.3 · ember on night 4.9
-     both:  ink on ember 5.3
+     light: ink on paper 14.1 · ink on mist 12.6 · stone on paper 6.3 · stone on mist 5.6
+     dark:  paper on ink 14.1 · paper on night 12.9 · ash on ink 9.5 · ash on night 8.7
+            ember on ink 5.5 · ember on night 5.0
+     both:  ink on ember 5.5
    Rules that follow from it: ember is text only in the dark theme (on paper
    it is 2.6), otherwise a fill with ink text on it. Never paper text on
-   ember (2.6), stone and bark never carry text on a dark surface, clay
+   ember (2.6), stone and slate never carry text on a dark surface, clay
    never carries text.
    ------------------------------------------------------------------ */
 
@@ -40,13 +41,13 @@
 @theme {
   --color-*: initial;
 
-  --color-ink: #1c1a17;
-  --color-night: #24211e;
-  --color-paper: #ede5d8;
-  --color-sand: #e3d9c8;
-  --color-stone: #5a5248;
-  --color-ash: #c9bba4;
-  --color-bark: #3e3832;
+  --color-ink: #15181c;
+  --color-night: #1c2025;
+  --color-paper: #e1e5ea;
+  --color-mist: #d4d9e0;
+  --color-stone: #4a525d;
+  --color-ash: #b6bec8;
+  --color-slate: #323840;
   --color-ember: #ff5024;
   --color-clay: #cc7240;
 
@@ -74,7 +75,7 @@
 
 :root {
   --t-surface: var(--color-paper);
-  --t-alt: var(--color-sand);
+  --t-alt: var(--color-mist);
   --t-text: var(--color-ink);
   --t-muted: var(--color-stone);
   --t-line: var(--color-ash);
@@ -89,7 +90,7 @@
   --t-alt: var(--color-night);
   --t-text: var(--color-paper);
   --t-muted: var(--color-ash);
-  --t-line: var(--color-bark);
+  --t-line: var(--color-slate);
   --t-accent: var(--color-ember);
   --t-ring: var(--color-ember);
   --t-invert-bg: var(--color-paper);
