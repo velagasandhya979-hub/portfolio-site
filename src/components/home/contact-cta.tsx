@@ -15,7 +15,7 @@ export function ContactCta({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <Section tone="ember" aria-labelledby="cta-title" className="section-y">
+    <Section tone="ember" aria-labelledby="cta-title" className="section-y" data-journey="growth">
       <div className="wrap">
         <Reveal className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <div>

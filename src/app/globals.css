@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens: solid colours only, taken from warm editorial brand
-   palettes (near-black ink, warm off-whites, one vivid ember). No pure
-   white, no gradients, no transparent tints, no coloured shadows.
+   Design tokens: "Warm Sand". Solid colours only: warm sand and near-black
+   ink with one vivid ember. No white, no gradients, no transparent tints,
+   no coloured shadows.
 
-     ink     #262422  light theme: text · dark theme: page background
-     night   #1C1B19  dark theme: alternate sections (the only dark-only colour)
-     paper   #FCFCF5  light theme: page background · dark theme: text
-     sand    #F4F3EF  light theme: alternate sections
-     stone   #6D6D6D  light theme: secondary text · dark theme: hairlines
-     ash     #D6D2C8  light theme: hairlines · dark theme: secondary text
+     ink     #1C1A17  light theme: text · dark theme: page background
+     night   #24211E  dark theme: alternate sections
+     paper   #EDE5D8  light theme: page background · dark theme: text
+     sand    #E3D9C8  light theme: alternate sections and cards
+     stone   #5A5248  light theme: secondary text
+     ash     #C9BBA4  light theme: hairlines · dark theme: secondary text
+     bark    #3E3832  dark theme: hairlines
      ember   #FF5024  the action colour: buttons, pixels, highlights
      clay    #CC7240  second warm accent, for illustration only (never text)
 
@@ -21,14 +22,14 @@
    Two themes, light and dark (see "Themes" below). Every section is a
    "band" (base, alt or ember) that takes its colours from the theme, so
    the hero and every other section always match. Measured contrast (WCAG):
-     light: ink on paper 15.0 · ink on sand 13.9 · stone on paper 5.0 · stone on sand 4.7
-     dark:  paper on ink 15.0 · paper on night 16.7 · ash on ink 10.3 · ash on night 11.4
-            ember on ink 4.7 · ember on night 5.3
-     both:  ink on ember 4.7
+     light: ink on paper 13.9 · ink on sand 12.4 · stone on paper 6.1 · stone on sand 5.5
+     dark:  paper on ink 13.9 · paper on night 12.8 · ash on ink 9.2 · ash on night 8.5
+            ember on ink 5.3 · ember on night 4.9
+     both:  ink on ember 5.3
    Rules that follow from it: ember is text only in the dark theme (on paper
-   and sand it is 2.9–3.2), otherwise a fill with ink text on it. Never paper
-   text on ember (3.2), never stone text on a dark surface (3.0), clay never
-   carries text.
+   it is 2.6), otherwise a fill with ink text on it. Never paper text on
+   ember (2.6), stone and bark never carry text on a dark surface, clay
+   never carries text.
    ------------------------------------------------------------------ */
 
 @theme inline {
@@ -39,12 +40,13 @@
 @theme {
   --color-*: initial;
 
-  --color-ink: #262422;
-  --color-night: #1c1b19;
-  --color-paper: #fcfcf5;
-  --color-sand: #f4f3ef;
-  --color-stone: #6d6d6d;
-  --color-ash: #d6d2c8;
+  --color-ink: #1c1a17;
+  --color-night: #24211e;
+  --color-paper: #ede5d8;
+  --color-sand: #e3d9c8;
+  --color-stone: #5a5248;
+  --color-ash: #c9bba4;
+  --color-bark: #3e3832;
   --color-ember: #ff5024;
   --color-clay: #cc7240;
 
@@ -87,7 +89,7 @@
   --t-alt: var(--color-night);
   --t-text: var(--color-paper);
   --t-muted: var(--color-ash);
-  --t-line: var(--color-stone);
+  --t-line: var(--color-bark);
   --t-accent: var(--color-ember);
   --t-ring: var(--color-ember);
   --t-invert-bg: var(--color-paper);
@@ -226,6 +228,33 @@
 @utility band {
   background-color: var(--bg);
   color: var(--fg);
+}
+
+/* A page section (components/ui/section.tsx): the same colours, but the
+   section's colour is painted on a layer underneath it, so the pixel journey
+   (components/pixel-journey.tsx, z-index -1) can travel between the colour
+   and the content. Cards and boxes inside keep their own colour above it. */
+@utility band-section {
+  position: relative;
+  color: var(--fg);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-color: var(--bg);
+    pointer-events: none;
+  }
+}
+
+/* The pixel journey's layer (components/pixel-journey.tsx): one screen tall,
+   taking no room in the page (the negative margin cancels its height). */
+@utility journey-layer {
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
 }
 
 @utility muted {

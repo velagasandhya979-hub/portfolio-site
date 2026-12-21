@@ -26,12 +26,14 @@ getting in touch:
 - **An easy brief**: a two-minute form that opens in the visitor's own email or
   WhatsApp, already written.
 
-Design: a professional agency layout in **solid colours only**, with no pure
-white, gradients, transparency or shadows: warm ink and paper with one ember
-accent, picked from reference palettes (see "Colour system"). There is a
+Design: a professional agency layout in **solid colours only**, with no
+white, gradients, transparency or shadows: warm sand and near-black ink with
+one ember accent (the "Warm Sand" palette, see "Colour system"). There is a
 **light and a dark theme**; every section, the hero included, follows the
 theme, so the page always reads as one piece. The first screen is the studio's
-name drawn by flowing pixels that react to the pointer. Layout patterns are
+name drawn by fine flowing pixels that react to the pointer, and as you scroll
+a few of those pixels travel down the page and form a small icon above each
+section (see "Motion"). Layout patterns are
 taken from Wise, Notion, Linear, Framer, Ueno, Basecamp, Designjoy and Brittany
 Chiang's portfolio.
 
@@ -240,24 +242,26 @@ are the only colours any utility class can produce. No pure white anywhere.
 
 | Token | Value     | Light theme                         | Dark theme                     |
 | ----- | --------- | ----------------------------------- | ------------------------------ |
-| ink   | `#262422` | Text                                | Page background (the hero's)   |
-| night | `#1C1B19` | –                                   | Alternate sections             |
-| paper | `#FCFCF5` | Page background                     | Text                           |
-| sand  | `#F4F3EF` | Alternate sections                  | –                              |
-| stone | `#6D6D6D` | Secondary text                      | Hairlines                      |
-| ash   | `#D6D2C8` | Hairlines                           | Secondary text                 |
+| ink   | `#1C1A17` | Text                                | Page background                |
+| night | `#24211E` | –                                   | Alternate sections             |
+| paper | `#EDE5D8` | Page background (warm sand)         | Text                           |
+| sand  | `#E3D9C8` | Alternate sections and cards        | –                              |
+| stone | `#5A5248` | Secondary text                      | –                              |
+| ash   | `#C9BBA4` | Hairlines                           | Secondary text                 |
+| bark  | `#3E3832` | –                                   | Hairlines                      |
 | ember | `#FF5024` | Buttons, highlights, logo pixels    | The same, and accent text      |
-| clay  | `#CC7240` | Hero animation only (never text)    | The same                       |
+| clay  | `#CC7240` | Pixel animations only (never text)  | The same                       |
 
-Each theme uses seven of them. The palette comes from five reference palettes
-(Hallway, Endosia, Fathum, Ontology, Sprezza): Endosia's ink, ember, clay and
-sand with Hallway's paper and stone. Ash is a warm light grey between them;
-night is a deeper ink for the dark theme's alternate sections.
+Each theme uses seven of them. This is the "Warm Sand" palette, picked from
+four options: warm sand instead of white for the light theme, warm charcoal
+for the dark one, and the same ember as the logo's pixels in both. (The first
+version came from five reference palettes: Hallway, Endosia, Fathum, Ontology,
+Sprezza.)
 
-Measured contrast (WCAG): light: ink on paper 15.0, ink on sand 13.9, stone on
-paper 5.0, stone on sand 4.7. Dark: paper on ink 15.0, paper on night 16.7, ash
-on ink 10.3, ash on night 11.4, ember on ink 4.7, ember on night 5.3. Both: ink
-on ember 4.7.
+Measured contrast (WCAG): light: ink on paper 13.9, ink on sand 12.4, stone on
+paper 6.1, stone on sand 5.5. Dark: paper on ink 13.9, paper on night 12.8, ash
+on ink 9.2, ash on night 8.5, ember on ink 5.3, ember on night 4.9. Both: ink
+on ember 5.3.
 
 **Themes.** Light is the default. A script in the `<head>` of `layout.tsx`
 sets `data-theme` on `<html>` before the first paint: the visitor's saved
@@ -273,20 +277,23 @@ Rules:
 - **Bands.** A section sets `data-band="base" | "alt" | "ember"` (use the
   `Section` component): the page background, the alternate one, or the ember
   call-to-action band. Each band takes its text, muted, rule, accent, focus-ring
-  and button colours from the theme as CSS variables.
+  and button colours from the theme as CSS variables. A `Section` paints its
+  colour on a layer underneath it (`band-section`), so the background pixel
+  journey can pass between the colour and the content.
 - **Components use band colours, not palette names**: `text-fg`, `text-muted`,
   `text-accent`, `bg-surface`, `bg-raised` (cards and boxes on a band),
-  `border-line`. The only fixed pairing is ink text on an ember fill (4.7:1 in
+  `border-line`. The only fixed pairing is ink text on an ember fill (5.3:1 in
   both themes).
-- **Ember text only in the dark theme.** On paper or sand it is 3.2 and 2.9:1,
-  so in the light theme ember is a fill (with ink text on it). Never paper text
-  on ember (3.2:1), never stone text on a dark surface (3.0:1). Clay never
+- **Ember text only in the dark theme.** On paper it is 2.6:1, so in the light
+  theme ember is a fill (with ink text on it). Never paper text on ember
+  (2.6:1); stone and bark never carry text on a dark surface. Clay never
   carries text.
 - **Changing the palette** means editing the `@theme` tokens and the theme
   blocks in `globals.css`, plus the hex values in `icon.svg` (then
   `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
-  `manifest.ts` and the `themeColor` in `layout.tsx`. The hero canvas reads its
-  colours from the band, so it follows on its own.
+  `manifest.ts` and the `themeColor` in `layout.tsx`. The hero name and the
+  pixel journey read their colours from the bands, so they follow on their own.
+  (The favicon and app icons still use the earlier, near-identical ink.)
 
 Typography: **Instrument Sans** for headings and body, **JetBrains Mono** for
 small labels and eyebrows (both Open Font License, through `next/font`,
@@ -318,16 +325,35 @@ Deliberately restrained, and nothing waits on JavaScript to become visible.
 
 - **Hero name in pixels** (`home/particle-name.tsx`): one canvas samples the
   real letters of "PIXEL STUDIOS" (same font, size and spacing as the heading)
-  and redraws them as square pixels. On load a wave runs through the name and
-  the pixels flow out and settle back; after that they drift gently, flow
-  around the pointer and turn clay and ember where they're pushed hardest, and
-  a softer wave passes every few seconds. A click or tap bursts them outward. A
-  quiet dot grid around the name warms up under the pointer. Solid colours
-  only, read from the band, so it follows the theme. The real `<h1>` stays for
-  screen readers and search engines, and its letters only hide once the pixels
-  are drawn, so without JavaScript the plain name shows. It pauses off screen
-  or in a hidden tab, runs at 30 frames a second on touch screens and draws a
-  still name with `prefers-reduced-motion`.
+  and redraws them as fine square pixels, about 48 to the letter height, with a
+  little jitter and size variation so the name reads as pixels in motion
+  rather than a block on a grid, plus a few loose pixels drifting around it.
+  On load a wave runs through the name and the pixels flow out and settle
+  back; after that they drift gently, flow around the pointer and turn clay
+  and ember where they're pushed hardest, and a softer wave passes every few
+  seconds. A click or tap bursts them outward. Solid colours only, read from
+  the band, so it follows the theme. The real `<h1>` stays for screen readers
+  and search engines, and its letters only hide once the pixels are drawn, so
+  without JavaScript the plain name shows. It starts after the page has loaded
+  and the browser is idle, pauses off screen or in a hidden tab, runs at 30
+  frames a second on touch screens (sleeping between waves) and draws a still
+  name with `prefers-reduced-motion`.
+- **Pixel journey** (`pixel-journey.tsx`, mounted in `app/template.tsx`): a
+  subtle background animation tied to scrolling. A few dozen pixels peel off
+  the hero name as you scroll, drift along the edge of the screen (trailing a
+  little when you scroll fast) and gather into a small pixel icon in the empty
+  space above each section's heading, then scatter again. A section asks for
+  an icon with `data-journey="<name>"`: `gear` (How We Work, About), `browser`
+  (work), `blocks` (services), `chat` (chatbot, contact), `network` (advanced
+  chatbots), `funnel` (lead collection), `question` (FAQ), `growth` (the call
+  to action) and `spark` (every page header). Past the last icon the pixels
+  stay in it and scroll away with it. Icons are drawn in the band's hairline
+  colour with a few ember pixels (tone-on-tone clay on the ember band), and
+  pixels only light up while they fly. One canvas on a sticky, screen-sized
+  layer between the sections' colour and their content, so it never covers
+  text, cards or buttons; it draws only while you scroll or while pixels are
+  settling. With reduced motion nothing travels: each icon is drawn in its
+  place.
 - **Page headers** use a short CSS fade-and-rise.
 - **Scroll reveals** (`motion/reveal.tsx`): the server HTML hides nothing.
   After the page loads, only blocks that are still below the fold are hidden,

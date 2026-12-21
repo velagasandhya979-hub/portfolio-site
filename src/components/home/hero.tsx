@@ -23,7 +23,7 @@ export function Hero() {
   const words = site.tagline.split(" ").map((word) => word.replace(/\.$/, ""));
 
   return (
-    <Section tone="base" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+    <Section tone="base" aria-labelledby="hero-title" className="overflow-hidden">
       <ParticleName />
 
       <div className="wrap flex min-h-[calc(100svh-4.5rem)] flex-col lg:min-h-[min(calc(100svh-4.5rem),62rem)]">
@@ -36,7 +36,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <div data-pixel-quiet className="mt-8 max-w-[36rem] sm:mt-10">
+          <div className="mt-8 max-w-[36rem] sm:mt-10">
             <p className="title-md rise" style={delay(200)}>
               {words.map((word, i) => (
                 <span key={word}>
@@ -64,7 +64,6 @@ export function Hero() {
         {/* Three columns so the scroll cue sits in the centre: the floating
             "Questions?" button covers the bottom-right corner of the screen. */}
         <div
-          data-pixel-quiet
           className="rise flex items-center gap-6 border-t rule sm:grid sm:grid-cols-[1fr_auto_1fr] py-5 font-mono text-xs uppercase tracking-[0.14em]"
           style={delay(480)}
         >

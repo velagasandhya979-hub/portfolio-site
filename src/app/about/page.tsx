@@ -48,7 +48,7 @@ export default function AboutPage() {
         </ButtonLink>
       </PageHeader>
 
-      <Section tone="base" aria-labelledby="approach-title" className="section-y">
+      <Section tone="base" aria-labelledby="approach-title" className="section-y" data-journey="gear">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Approach</p>

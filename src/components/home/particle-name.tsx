@@ -7,15 +7,14 @@ import { useEffect, useRef } from "react";
 const CLAY = "#CC7240";
 
 /**
- * The hero's live layer, behind the hero text:
- *
- * - The studio's name ([data-particle-text]) rebuilt from square "pixels"
- *   sampled from the real letters. On load a wave runs through the name: the
- *   pixels flow out and settle back. After that they drift gently, flow
- *   around the pointer, glow clay and ember where they are pushed hardest,
- *   and every few seconds a softer wave passes through again.
- * - A quiet grid of dots around it that warms up under the pointer, and
- *   flares in a ring where you click or tap.
+ * The hero's live layer, behind the hero text: the studio's name
+ * ([data-particle-text]) rebuilt from fine square pixels sampled from the real
+ * letters, with a little jitter and size variation so it reads as pixels in
+ * motion rather than a block on a grid, and a few loose pixels drifting around
+ * it. On load a wave runs through the name: the pixels flow out and settle
+ * back. After that they drift gently, flow around the pointer, glow clay and
+ * ember where they are pushed hardest, burst out where you click or tap, and
+ * every few seconds a softer wave passes through again.
  *
  * The real heading stays in the page for screen readers and search engines.
  * Its letters are only hidden (data-live) once the pixels are drawn, so
@@ -26,43 +25,31 @@ const CLAY = "#CC7240";
  *
  * Kept cheap: it starts once the page has loaded, its fonts are ready and the
  * browser is idle (the plain name shows until then), so it never competes
- * with the page starting up. The still dots have their own canvas, drawn
- * once; the live canvas only draws pixels and warm dots. It pauses off screen
- * or in a hidden tab and caps resolution at 2x. On touch screens it runs at 30
- * frames a second and sleeps once the pixels have settled, until the next
+ * with the page starting up. It pauses off screen or in a hidden tab and caps
+ * resolution at 2x. On touch screens it uses slightly bigger pixels, runs at
+ * 30 frames a second and sleeps once the pixels have settled, until the next
  * wave or tap.
  */
 export function ParticleName() {
-  const gridRef = useRef<HTMLCanvasElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const gridCanvas = gridRef.current;
     const canvas = canvasRef.current;
     const host = canvas?.parentElement;
     const ctx = canvas?.getContext("2d");
-    const gctx = gridCanvas?.getContext("2d");
     const name = host?.querySelector<HTMLElement>("[data-particle-text]");
-    if (!gridCanvas || !canvas || !host || !ctx || !gctx || !name) return;
+    if (!canvas || !host || !ctx || !name) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const coarse = window.matchMedia("(pointer: coarse)").matches;
 
-    let colour = { fg: "#262422", rule: "#D6D2C8", pixel: "#FF5024" };
+    let colour = { fg: "#1C1A17", pixel: "#FF5024" };
 
     let width = 0;
     let height = 0;
     let dpr = 1;
 
-    // Background grid: which cells stay empty, and how warm each one is.
-    let cell = 14;
-    let cols = 0;
-    let rows = 0;
-    let quiet = new Uint8Array(0);
-    let heat = new Float32Array(0);
-    let warm = 0;
-
-    // Name pixels: home position, position, velocity, phase, accent flag.
+    // Pixels: home position, position, velocity, phase, size, accent and loose flags.
     let count = 0;
     let hx = new Float32Array(0);
     let hy = new Float32Array(0);
@@ -71,9 +58,10 @@ export function ParticleName() {
     let vx = new Float32Array(0);
     let vy = new Float32Array(0);
     let phase = new Float32Array(0);
+    let size = new Float32Array(0);
     let accent = new Uint8Array(0);
+    let loose = new Uint8Array(0);
     let kicked = new Uint8Array(0);
-    let size = 4;
     let drift = 1;
     let minX = 0;
     let maxX = 0;
@@ -90,47 +78,10 @@ export function ParticleName() {
     function readColours() {
       const style = getComputedStyle(host!);
       const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
-      colour = { fg: read("--fg", colour.fg), rule: read("--rule", colour.rule), pixel: read("--pixel", colour.pixel) };
+      colour = { fg: read("--fg", colour.fg), pixel: read("--pixel", colour.pixel) };
     }
 
-    /** The cells under text (and around the name) stay empty and never warm up. */
-    function buildGrid(box: DOMRect) {
-      cell = width < 640 ? 12 : 14;
-      cols = Math.ceil(width / cell);
-      rows = Math.ceil(height / cell);
-      quiet = new Uint8Array(cols * rows);
-      heat = new Float32Array(cols * rows);
-      warm = 0;
-      const pad = cell;
-      for (const element of host!.querySelectorAll("[data-pixel-quiet], [data-particle-text]")) {
-        const r = element.getBoundingClientRect();
-        const c0 = Math.max(0, Math.floor((r.left - box.left - pad) / cell));
-        const c1 = Math.min(cols - 1, Math.ceil((r.right - box.left + pad) / cell));
-        const r0 = Math.max(0, Math.floor((r.top - box.top - pad) / cell));
-        const r1 = Math.min(rows - 1, Math.ceil((r.bottom - box.top + pad) / cell));
-        for (let row = r0; row <= r1; row += 1) quiet.fill(1, row * cols + c0, row * cols + c1 + 1);
-      }
-      paintGrid();
-    }
-
-    /** The still dots, on their own canvas: drawn once per size or theme. */
-    function paintGrid() {
-      gridCanvas!.width = canvas!.width;
-      gridCanvas!.height = canvas!.height;
-      gctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      gctx!.fillStyle = colour.rule;
-      const dot = 1.6;
-      gctx!.beginPath();
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          if (quiet[row * cols + col]) continue;
-          gctx!.rect(col * cell + (cell - dot) / 2, row * cell + (cell - dot) / 2, dot, dot);
-        }
-      }
-      gctx!.fill();
-    }
-
-    /** Samples the name's real letters (same font, size and spacing) onto a pixel grid. */
+    /** Samples the name's real letters (same font, size and spacing) into fine pixels. */
     async function sampleName(box: DOMRect, run: number) {
       const style = getComputedStyle(name!);
       const fontSize = parseFloat(style.fontSize);
@@ -142,8 +93,10 @@ export function ParticleName() {
       }
       if (run !== generation) return false;
 
-      const step = Math.max(3, Math.round(fontSize / 34));
-      size = Math.max(2, step * 0.8);
+      // About 48 pixels to the letter height; never so fine that phones work hard.
+      const step = Math.max(coarse ? 2.6 : 2.4, fontSize / 48);
+      const pixel = step * 0.8;
+      const jitter = step * 0.1;
       drift = step * 0.18; // small pixels drift less, so a small name stays crisp
       const points: number[] = [];
       const scratch = document.createElement("canvas");
@@ -154,8 +107,9 @@ export function ParticleName() {
         const text = line.textContent ?? "";
         const r = line.getBoundingClientRect();
         if (!text || r.width === 0) continue;
-        scratch.width = Math.ceil(r.width) + step * 4;
-        scratch.height = Math.ceil(r.height) + step * 4;
+        const pad = Math.ceil(step * 2);
+        scratch.width = Math.ceil(r.width) + pad * 2;
+        scratch.height = Math.ceil(r.height) + pad * 2;
         s.font = font;
         s.letterSpacing = style.letterSpacing;
         s.textBaseline = "alphabetic";
@@ -165,19 +119,29 @@ export function ParticleName() {
         const descent = m.fontBoundingBoxDescent || fontSize * 0.2;
         // Where CSS puts the baseline in this line box.
         const baseline = (r.height - (ascent + descent)) / 2 + ascent;
-        s.fillText(text, step * 2, step * 2 + baseline);
+        s.fillText(text, pad, pad + baseline);
         const data = s.getImageData(0, 0, scratch.width, scratch.height).data;
-        const left = r.left - box.left - step * 2;
-        const top = r.top - box.top - step * 2;
+        const left = r.left - box.left - pad;
+        const top = r.top - box.top - pad;
         for (let py = step / 2; py < scratch.height; py += step) {
           for (let px = step / 2; px < scratch.width; px += step) {
-            if (data[((py | 0) * scratch.width + (px | 0)) * 4 + 3] > 140) points.push(left + px, top + py);
+            if (data[((py | 0) * scratch.width + (px | 0)) * 4 + 3] <= 140) continue;
+            points.push(left + px + (Math.random() * 2 - 1) * jitter, top + py + (Math.random() * 2 - 1) * jitter, 0);
           }
         }
       }
       if (run !== generation || points.length === 0) return false;
 
-      count = points.length / 2;
+      // A few loose pixels just off the letters, drifting more freely.
+      const letters = points.length / 3;
+      for (let i = Math.round(letters * 0.03); i > 0; i -= 1) {
+        const k = Math.floor(Math.random() * letters) * 3;
+        const angle = Math.random() * Math.PI * 2;
+        const distance = step * 2 + Math.random() ** 1.6 * step * 14;
+        points.push(points[k] + Math.cos(angle) * distance, points[k + 1] + Math.sin(angle) * distance, 1);
+      }
+
+      count = points.length / 3;
       hx = new Float32Array(count);
       hy = new Float32Array(count);
       x = new Float32Array(count);
@@ -185,15 +149,19 @@ export function ParticleName() {
       vx = new Float32Array(count);
       vy = new Float32Array(count);
       phase = new Float32Array(count);
+      size = new Float32Array(count);
       accent = new Uint8Array(count);
+      loose = new Uint8Array(count);
       kicked = new Uint8Array(count);
       minX = Infinity;
       maxX = -Infinity;
       for (let i = 0; i < count; i += 1) {
-        hx[i] = x[i] = points[i * 2];
-        hy[i] = y[i] = points[i * 2 + 1];
+        hx[i] = x[i] = points[i * 3];
+        hy[i] = y[i] = points[i * 3 + 1];
+        loose[i] = points[i * 3 + 2];
         phase[i] = Math.random() * Math.PI * 2;
-        accent[i] = Math.random() < 0.035 ? 1 : 0;
+        accent[i] = Math.random() < (loose[i] ? 0.25 : 0.03) ? 1 : 0;
+        size[i] = pixel * (1 - Math.random() * 0.2) * (loose[i] ? 0.75 : 1);
         minX = Math.min(minX, hx[i]);
         maxX = Math.max(maxX, hx[i]);
       }
@@ -236,9 +204,12 @@ export function ParticleName() {
       // the loop can sleep between waves.
       const sway = coarse ? 0 : drift;
       for (let i = 0; i < count; i += 1) {
-        // A slow current keeps every pixel moving a little around its home.
-        const tx = hx[i] + Math.sin(hy[i] * 0.05 + t * 1.3 + phase[i]) * sway;
-        const ty = hy[i] + Math.cos(hx[i] * 0.04 + t * 1.1 + phase[i]) * sway;
+        // A slow current keeps every pixel moving a little around its home;
+        // the loose ones wander further and slower.
+        const reach = loose[i] ? sway * 6 : sway;
+        const pace = loose[i] ? 0.45 : 1;
+        const tx = hx[i] + Math.sin(hy[i] * 0.05 + t * 1.3 * pace + phase[i]) * reach;
+        const ty = hy[i] + Math.cos(hx[i] * 0.04 + t * 1.1 * pace + phase[i]) * reach;
         let ax = (tx - x[i]) * spring;
         let ay = (ty - y[i]) * spring;
         if (pointer.inside) {
@@ -258,35 +229,6 @@ export function ParticleName() {
         x[i] += vx[i] * k;
         y[i] += vy[i] * k;
       }
-
-      // The pointer warms the grid around it; warmth cools down over time.
-      if (warm > 0) {
-        const cooling = Math.pow(0.95, k);
-        warm = 0;
-        for (let i = 0; i < heat.length; i += 1) {
-          if (heat[i] < 0.01) continue;
-          heat[i] *= cooling;
-          warm += 1;
-        }
-      }
-      if (pointer.inside) warmAround(pointer.x, pointer.y, 5, (d) => (1 - d) ** 1.4);
-    }
-
-    /** Warms the cells within `reach` cells of a point; `amount` maps distance (0–1) to warmth. */
-    function warmAround(px: number, py: number, reach: number, amount: (d: number) => number) {
-      const pc = Math.floor(px / cell);
-      const pr = Math.floor(py / cell);
-      for (let row = Math.max(0, pr - reach); row <= Math.min(rows - 1, pr + reach); row += 1) {
-        for (let col = Math.max(0, pc - reach); col <= Math.min(cols - 1, pc + reach); col += 1) {
-          const i = row * cols + col;
-          if (quiet[i]) continue;
-          const d = Math.hypot(col - pc, row - pr) / reach;
-          if (d < 1) {
-            heat[i] = Math.max(heat[i], amount(d));
-            warm += 1;
-          }
-        }
-      }
     }
 
     function draw() {
@@ -294,31 +236,13 @@ export function ParticleName() {
       ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Warm grid cells grow, from the hairline colour to clay to ember.
-      if (warm > 0) {
-        const cells = [new Path2D(), new Path2D(), new Path2D()];
-        for (let i = 0; i < heat.length; i += 1) {
-          const h = heat[i];
-          if (h < 0.04) continue;
-          const s = 1.6 + h * cell * 0.62;
-          const col = i % cols;
-          const row = (i - col) / cols;
-          cells[h > 0.55 ? 2 : h > 0.22 ? 1 : 0].rect(col * cell + (cell - s) / 2, row * cell + (cell - s) / 2, s, s);
-        }
-        ctx!.fillStyle = colour.rule;
-        ctx!.fill(cells[0]);
-        ctx!.fillStyle = CLAY;
-        ctx!.fill(cells[1]);
-        ctx!.fillStyle = colour.pixel;
-        ctx!.fill(cells[2]);
-      }
-
-      // Name pixels, sorted in one pass: the band's text colour, then clay and
-      // ember where they are pushed.
+      // Sorted in one pass: the band's text colour, then clay and ember where
+      // the pixels are pushed (and for the few accent pixels).
       const tones = [new Path2D(), new Path2D(), new Path2D()];
       for (let i = 0; i < count; i += 1) {
         const moved = Math.abs(x[i] - hx[i]) + Math.abs(y[i] - hy[i]);
-        tones[accent[i] || moved > 16 ? 2 : moved > 6 ? 1 : 0].rect(x[i] - size / 2, y[i] - size / 2, size, size);
+        const s = size[i];
+        tones[accent[i] || moved > 16 ? 2 : moved > 6 ? 1 : 0].rect(x[i] - s / 2, y[i] - s / 2, s, s);
       }
       ctx!.fillStyle = colour.fg;
       ctx!.fill(tones[0]);
@@ -328,9 +252,9 @@ export function ParticleName() {
       ctx!.fill(tones[2]);
     }
 
-    /** Nothing is moving: no wave, no pointer, no warm dots, every pixel at rest. */
+    /** Nothing is moving: no wave, no pointer, every pixel at rest. */
     function settled() {
-      if (wave.strength > 0 || pointer.inside || warm > 0) return false;
+      if (wave.strength > 0 || pointer.inside) return false;
       for (let i = 0; i < count; i += 1) {
         if (Math.abs(vx[i]) + Math.abs(vy[i]) > 0.01 || Math.abs(x[i] - hx[i]) + Math.abs(y[i] - hy[i]) > 0.5) return false;
       }
@@ -343,8 +267,6 @@ export function ParticleName() {
         y[i] = hy[i];
         vx[i] = vy[i] = 0;
       }
-      heat.fill(0);
-      warm = 0;
       draw();
     }
 
@@ -368,6 +290,7 @@ export function ParticleName() {
 
     function run() {
       cancelAnimationFrame(frameId);
+      frameId = 0;
       window.clearTimeout(wakeId);
       if (count === 0) return;
       if (!motion.matches) {
@@ -391,7 +314,6 @@ export function ParticleName() {
       if (!ok || run_ !== generation) return;
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
-      buildGrid(box);
       draw();
       name!.setAttribute("data-live", "");
       if (intro && motion.matches) startWave(performance.now() + 120, 7);
@@ -430,7 +352,6 @@ export function ParticleName() {
     // The theme switch changes the band's colours: repaint with the new ones.
     const theme = new MutationObserver(() => {
       readColours();
-      paintGrid();
       if (!motion.matches) stillFrame();
       else draw();
     });
@@ -457,13 +378,12 @@ export function ParticleName() {
     const onLeave = () => {
       pointer.inside = false;
     };
-    // A click or tap: a ring of warm dots, and the nearby pixels burst outwards.
+    // A click or tap: the nearby pixels burst outwards and flow back.
     const onDown = (event: PointerEvent) => {
       if (!motion.matches) return;
       const box = host.getBoundingClientRect();
       const px = event.clientX - box.left;
       const py = event.clientY - box.top;
-      warmAround(px, py, 8, (d) => 1 - Math.abs(d - 0.6) * 2.2);
       for (let i = 0; i < count; i += 1) {
         const dx = x[i] - px;
         const dy = y[i] - py;
@@ -499,11 +419,7 @@ export function ParticleName() {
     };
   }, []);
 
-  const layer = "pointer-events-none absolute inset-0 -z-10 size-full";
-  return (
-    <>
-      <canvas ref={gridRef} aria-hidden="true" className={layer} />
-      <canvas ref={canvasRef} aria-hidden="true" className={layer} />
-    </>
-  );
+  // z-index -1: above the hero's colour layer and the background pixel
+  // journey, below the hero's text (see band-section in globals.css).
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 size-full" />;
 }

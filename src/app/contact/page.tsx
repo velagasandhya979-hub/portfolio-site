@@ -30,7 +30,7 @@ export default function ContactPage() {
         intro="Tell me what you need. It takes about two minutes, and your brief opens in your own email or WhatsApp, ready to send."
       />
 
-      <Section tone="base" aria-labelledby="brief-title" className="section-y">
+      <Section tone="base" aria-labelledby="brief-title" className="section-y" data-journey="chat">
         <div className="wrap grid gap-16 lg:grid-cols-12 lg:gap-16">
           <div id="brief" className="lg:col-span-7">
             <h2 id="brief-title" className="title-md">

@@ -7,10 +7,14 @@ type SectionProps = ComponentPropsWithoutRef<"section"> & {
   tone?: Tone;
 };
 
-/** A page section on one of the three bands; their colours follow the light or dark theme. */
+/**
+ * A page section on one of the three bands; their colours follow the light or
+ * dark theme. The colour sits on a layer under the section (see band-section
+ * in globals.css), so the background pixel journey can pass between them.
+ */
 export function Section({ tone = "base", className = "", children, ...rest }: SectionProps) {
   return (
-    <section data-band={tone} className={`band ${className}`} {...rest}>
+    <section data-band={tone} className={`band-section ${className}`} {...rest}>
       {children}
     </section>
   );
