@@ -39,7 +39,7 @@ export default function RefundPolicyPage() {
       </LegalBlock>
 
       <LegalBlock id="calculation" title="How a refund is worked out">
-        <p className="border-l-2 border-ember pl-4 font-semibold text-ink">
+        <p className="border-l-2 border-ember pl-4 font-semibold text-fg">
           Refund = what you have paid &minus; work completed &minus; approved external expenses
         </p>
         <p>

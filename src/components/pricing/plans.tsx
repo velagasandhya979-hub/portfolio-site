@@ -7,7 +7,7 @@ import { chatbotPlanNote, plans } from "@/lib/pricing";
 /** Monthly maintenance plans: what each one can cover, and what it never does. */
 export function Plans() {
   return (
-    <Section tone="sand" id="maintenance" aria-labelledby="plans-title" className="section-y">
+    <Section tone="alt" id="maintenance" aria-labelledby="plans-title" className="section-y">
       <div className="wrap">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
@@ -28,7 +28,7 @@ export function Plans() {
               as="li"
               key={plan.slug}
               delay={i * 0.06}
-              className="flex flex-col rounded-xl border border-ash bg-paper p-6 sm:p-7"
+              className="flex flex-col rounded-xl border border-line bg-raised p-6 sm:p-7"
             >
               <p className="muted font-mono text-xs uppercase tracking-[0.14em]">For {plan.for}</p>
               <h3 className="mt-3 text-lg font-semibold tracking-tight">{plan.name}</h3>

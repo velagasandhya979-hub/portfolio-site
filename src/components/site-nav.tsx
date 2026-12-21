@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ButtonLink } from "@/components/ui/button-link";
 import { contactChannels, site } from "@/lib/site";
 
@@ -32,7 +33,7 @@ export function SiteNav() {
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px)");
+    const query = window.matchMedia("(min-width: 1024px)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -89,7 +90,7 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header ref={headerRef} data-band="ink" className="sticky top-0 z-50">
+    <header ref={headerRef} data-band="base" className="sticky top-0 z-50">
       <div className="band relative z-10 border-b rule">
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
           <Link
@@ -98,11 +99,11 @@ export function SiteNav() {
             aria-label={`${site.name} — home`}
             className="flex items-center rounded-lg"
           >
-            <Logo tone="light" />
+            <Logo />
           </Link>
 
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-8">
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-7">
               {navLinks.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
@@ -112,8 +113,8 @@ export function SiteNav() {
                       aria-current={active ? "page" : undefined}
                       className={`border-b-2 py-1 text-[0.95rem] font-medium transition-colors duration-200 ${
                         active
-                          ? "border-ember text-ember"
-                          : "border-transparent hover:text-ember"
+                          ? "border-ember text-accent"
+                          : "border-transparent hover:border-line hover:text-accent"
                       }`}
                     >
                       {item.label}
@@ -125,8 +126,9 @@ export function SiteNav() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             {/* Hidden by a wrapper: ButtonLink's own display class would beat `hidden`. */}
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <ButtonLink href="/contact" className="h-11">
                 Start a project
               </ButtonLink>
@@ -138,9 +140,10 @@ export function SiteNav() {
               aria-expanded={open}
               aria-controls="site-menu"
               onClick={() => setOpen((value) => !value)}
-              className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-lg border-2 border-[var(--fg)] px-4 text-sm font-semibold text-[var(--fg)] transition-colors duration-200 hover:bg-[var(--fg)] hover:text-[var(--bg)] md:hidden"
+              className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-lg border-2 border-[var(--fg)] px-4 text-sm font-semibold text-[var(--fg)] transition-colors duration-200 hover:bg-[var(--fg)] hover:text-[var(--bg)] lg:hidden"
             >
-              <span>{open ? "Close" : "Menu"}</span>
+              {/* Icon only on the smallest phones, so the bar fits 320px; still read out. */}
+              <span className="max-[379px]:sr-only">{open ? "Close" : "Menu"}</span>
               <span aria-hidden="true" className="relative block h-[8px] w-4">
                 <m.span
                   className="absolute left-0 top-0 block h-0.5 w-full bg-current"
@@ -165,8 +168,8 @@ export function SiteNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            data-band="ink"
-            className="band fixed inset-0 z-0 overflow-y-auto md:hidden"
+            data-band="base"
+            className="band fixed inset-0 z-0 overflow-y-auto lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -184,7 +187,7 @@ export function SiteNav() {
                           aria-current={active ? "page" : undefined}
                           onClick={() => setOpen(false)}
                           className={`flex items-baseline gap-4 py-4 text-3xl font-semibold tracking-[-0.03em] ${
-                            active ? "text-ember" : ""
+                            active ? "text-accent" : ""
                           }`}
                         >
                           <span className="muted font-mono text-xs font-medium tracking-normal">
@@ -202,7 +205,7 @@ export function SiteNav() {
                 <ButtonLink href="/contact" arrow onClick={() => setOpen(false)}>
                   Start a project
                 </ButtonLink>
-                <p className="muted max-w-xs text-sm leading-relaxed">{site.headline}</p>
+                <p className="muted max-w-xs text-sm leading-relaxed">{site.tagline}</p>
                 {channels.length > 0 ? (
                   <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     {channels.map((channel) => (

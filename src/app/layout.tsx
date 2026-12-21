@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.founder }],
-  creator: site.founder,
+  authors: [{ name: site.name }],
+  creator: site.name,
   publisher: site.name,
   appleWebApp: { title: site.name },
   // Defaults for pages that set nothing themselves (each page sets its own
@@ -46,12 +46,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#262422",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fcfcf5" },
+    { media: "(prefers-color-scheme: dark)", color: "#262422" },
+  ],
+  colorScheme: "light dark",
 };
 
+// Runs while the HTML is parsed, before the first paint: the visitor's saved
+// choice, otherwise their system setting. Only "light" or "dark" is ever read
+// back, so a tampered value can't do anything (see theme-toggle.tsx).
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
 // Structured data so search engines know the site's name (shown above the
-// link in Google results), who runs it and where else it lives. Profile links
+// link in Google results), what it is and where else it lives. Profile links
 // appear in "sameAs" automatically once they're filled in, in src/lib/site.ts.
 // "<" is escaped so the JSON can never close the script tag early.
 const profiles = contactChannels()
@@ -76,7 +84,6 @@ const structuredData = JSON.stringify({
       logo: `${siteUrl}/icon-512.png`,
       slogan: site.tagline,
       description: site.description,
-      founder: { "@type": "Person", name: site.founder },
       ...(profiles.length > 0 ? { sameAs: profiles } : {}),
     },
   ],
@@ -84,8 +91,14 @@ const structuredData = JSON.stringify({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} h-full`}>
+    <html
+      lang="en"
+      data-theme="light"
+      className={`${sans.variable} ${mono.variable} h-full`}
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* If scripts never run, hide the controls that need them. */}
         <noscript>
           <style>{`[data-requires-js]{display:none!important}`}</style>
@@ -95,12 +108,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: structuredData }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-paper text-ink">
+      <body className="flex min-h-full flex-col">
         <MotionProvider>
           <a
             id="skip-link"
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-paper"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-surface"
           >
             Skip to content
           </a>

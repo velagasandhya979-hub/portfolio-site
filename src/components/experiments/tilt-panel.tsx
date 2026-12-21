@@ -33,7 +33,7 @@ export function TiltPanel() {
     <div className="[perspective:1000px]" onPointerMove={onMove} onPointerLeave={reset}>
       <motion.div
         data-parallax
-        data-band="ink"
+        data-band="alt"
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="band relative overflow-hidden rounded-xl p-8 sm:p-10"
       >

@@ -1,29 +1,34 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens: ONE palette of seven solid colours, taken from warm
-   editorial brand palettes (near-black ink, warm off-whites, one vivid
-   ember). No gradients, no transparent tints, no coloured shadows.
+   Design tokens: solid colours only, taken from warm editorial brand
+   palettes (near-black ink, warm off-whites, one vivid ember). No pure
+   white, no gradients, no transparent tints, no coloured shadows.
 
-     ink     #262422  text, dark sections, header and footer
-     paper   #FCFCF5  page background
-     sand    #F4F3EF  alternate section background
-     stone   #6D6D6D  secondary text on paper and sand
-     ash     #D6D2C8  hairlines on light bands, soft text on ink
+     ink     #262422  light theme: text · dark theme: page background
+     night   #1C1B19  dark theme: alternate sections (the only dark-only colour)
+     paper   #FCFCF5  light theme: page background · dark theme: text
+     sand    #F4F3EF  light theme: alternate sections
+     stone   #6D6D6D  light theme: secondary text · dark theme: hairlines
+     ash     #D6D2C8  light theme: hairlines · dark theme: secondary text
      ember   #FF5024  the action colour: buttons, pixels, highlights
      clay    #CC7240  second warm accent, for illustration only (never text)
 
-   Tailwind's default colours are switched off below (`--color-*: initial`),
-   so these seven are the only colours the utilities can produce.
+   Each theme uses seven of these. Tailwind's default colours are switched
+   off below (`--color-*: initial`), so they are the only colours the
+   utilities can produce.
 
-   Every section is a "band" that sets its own text, muted, rule, accent,
-   pixel, focus and button colours, so the right pairing is chosen per
-   background instead of per component. Measured contrast (WCAG):
-     ink on paper 15.0 · ink on sand 13.9 · stone on paper 5.0 · stone on sand 4.7
-     paper on ink 15.0 · ash on ink 10.3 · ember on ink 4.7 · ink on ember 4.7
-   Rules that follow from it: ember is never text on paper or sand (2.9–3.2),
-   only a fill (with ink text on it) or text on ink. Never paper text on
-   ember (3.2), never stone text on ink (3.0), clay never carries text.
+   Two themes, light and dark (see "Themes" below). Every section is a
+   "band" (base, alt or ember) that takes its colours from the theme, so
+   the hero and every other section always match. Measured contrast (WCAG):
+     light: ink on paper 15.0 · ink on sand 13.9 · stone on paper 5.0 · stone on sand 4.7
+     dark:  paper on ink 15.0 · paper on night 16.7 · ash on ink 10.3 · ash on night 11.4
+            ember on ink 4.7 · ember on night 5.3
+     both:  ink on ember 4.7
+   Rules that follow from it: ember is text only in the dark theme (on paper
+   and sand it is 2.9–3.2), otherwise a fill with ink text on it. Never paper
+   text on ember (3.2), never stone text on a dark surface (3.0), clay never
+   carries text.
    ------------------------------------------------------------------ */
 
 @theme inline {
@@ -35,6 +40,7 @@
   --color-*: initial;
 
   --color-ink: #262422;
+  --color-night: #1c1b19;
   --color-paper: #fcfcf5;
   --color-sand: #f4f3ef;
   --color-stone: #6d6d6d;
@@ -46,46 +52,79 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Band colours as utilities: text-fg, bg-surface, bg-raised, border-line,
+   text-muted, text-accent. They follow the band and the theme, so components
+   never name a palette colour for text, surfaces or hairlines. */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-surface: var(--bg);
+  --color-raised: var(--raised);
+  --color-line: var(--rule);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
 /* ------------------------------------------------------------------
-   Bands (section colour themes)
+   Themes. Light is the default; the script in layout.tsx sets
+   data-theme="dark" on <html> before the first paint when the visitor
+   chose it, or when their system is set to dark and they haven't chosen.
+   ------------------------------------------------------------------ */
+
+:root {
+  --t-surface: var(--color-paper);
+  --t-alt: var(--color-sand);
+  --t-text: var(--color-ink);
+  --t-muted: var(--color-stone);
+  --t-line: var(--color-ash);
+  --t-accent: var(--color-ink);
+  --t-ring: var(--color-ink);
+  --t-invert-bg: var(--color-ink);
+  --t-invert-fg: var(--color-paper);
+}
+
+:root[data-theme="dark"] {
+  --t-surface: var(--color-ink);
+  --t-alt: var(--color-night);
+  --t-text: var(--color-paper);
+  --t-muted: var(--color-ash);
+  --t-line: var(--color-stone);
+  --t-accent: var(--color-ember);
+  --t-ring: var(--color-ember);
+  --t-invert-bg: var(--color-paper);
+  --t-invert-fg: var(--color-ink);
+}
+
+/* ------------------------------------------------------------------
+   Bands (section colours). "base" is the page background, "alt" the
+   alternate one, "ember" the call-to-action band. `raised` is the surface
+   for cards and boxes on that band.
    ------------------------------------------------------------------ */
 
 :root,
-[data-band="paper"],
-[data-band="sand"] {
-  --bg: var(--color-paper);
-  --fg: var(--color-ink);
-  --muted: var(--color-stone);
-  --rule: var(--color-ash);
-  --accent: var(--color-ink);
+[data-band="base"],
+[data-band="alt"] {
+  --bg: var(--t-surface);
+  --raised: var(--t-alt);
+  --fg: var(--t-text);
+  --muted: var(--t-muted);
+  --rule: var(--t-line);
+  --accent: var(--t-accent);
   --pixel: var(--color-ember);
-  --ring: var(--color-ink);
+  --ring: var(--t-ring);
   --btn-bg: var(--color-ember);
   --btn-fg: var(--color-ink);
-  --btn-hover-bg: var(--color-ink);
-  --btn-hover-fg: var(--color-paper);
+  --btn-hover-bg: var(--t-invert-bg);
+  --btn-hover-fg: var(--t-invert-fg);
 }
 
-[data-band="sand"] {
-  --bg: var(--color-sand);
-}
-
-[data-band="ink"] {
-  --bg: var(--color-ink);
-  --fg: var(--color-paper);
-  --muted: var(--color-ash);
-  --rule: var(--color-stone);
-  --accent: var(--color-ember);
-  --pixel: var(--color-ember);
-  --ring: var(--color-ember);
-  --btn-bg: var(--color-ember);
-  --btn-fg: var(--color-ink);
-  --btn-hover-bg: var(--color-paper);
-  --btn-hover-fg: var(--color-ink);
+[data-band="alt"] {
+  --bg: var(--t-alt);
+  --raised: var(--t-surface);
 }
 
 [data-band="ember"] {
   --bg: var(--color-ember);
+  --raised: var(--color-ember);
   --fg: var(--color-ink);
   --muted: var(--color-ink);
   --rule: var(--color-ink);
@@ -108,15 +147,19 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   html {
-    background-color: var(--color-paper);
+    background-color: var(--t-surface);
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
 
   body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--t-surface);
+    color: var(--t-text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -219,12 +262,18 @@
   }
 }
 
-/* Hero headline only. */
-@utility title-display {
-  font-weight: 600;
-  font-size: clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+/* The studio's name in the hero (hero.tsx). The canvas samples these exact
+   letters (font, size, spacing) and draws them as pixels; once it has
+   (data-live), the letters themselves are hidden. */
+@utility hero-name {
+  font-weight: 700;
+  font-size: clamp(3.5rem, 0.75rem + 17vw, 12.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+[data-particle-text][data-live] {
+  visibility: hidden;
 }
 
 @utility title-xl {
@@ -282,31 +331,6 @@
 
 @utility rise {
   animation: rise 0.7s var(--ease-out-soft) both;
-  animation-delay: var(--d, 0ms);
-}
-
-/* Hero headline: each word rises out of its own mask. Transform only, so
-   the words are never transparent, and reduced motion shows them at once. */
-@keyframes word-rise {
-  from {
-    transform: translate3d(0, 110%, 0);
-  }
-  to {
-    transform: none;
-  }
-}
-
-.word-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-block: 0.06em 0.16em;
-  margin-block: -0.06em -0.16em;
-}
-
-.word {
-  display: inline-block;
-  animation: word-rise 1.1s var(--ease-out-expo) both;
   animation-delay: var(--d, 0ms);
 }
 

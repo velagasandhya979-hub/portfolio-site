@@ -9,14 +9,14 @@ export function SiteFooter() {
   const channels = contactChannels();
 
   return (
-    <footer data-band="ink" className="band">
+    <footer data-band="alt" className="band">
       <div className="wrap grid gap-12 pb-12 pt-16 sm:grid-cols-2 sm:pt-20 lg:grid-cols-12">
         <div className="sm:col-span-2 lg:col-span-4">
           <Link href="/" aria-label={`${site.name} — home`} className="inline-flex rounded-lg">
-            <Logo tone="light" />
+            <Logo />
           </Link>
           <p className="mt-6 max-w-xs text-xl font-semibold leading-snug tracking-tight">
-            {site.headline}
+            {site.pitch}
           </p>
           <p className="eyebrow mt-4">{site.tagline}</p>
         </div>
@@ -31,11 +31,6 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/experiments" className={linkClass}>
-                Experiments
-              </Link>
-            </li>
           </ul>
         </nav>
 
@@ -97,7 +92,7 @@ export function SiteFooter() {
         {/* Kept to the left: the floating "Questions?" button sits bottom-right. */}
         <div className="flex flex-wrap items-center gap-x-10 gap-y-3 border-t rule py-6 text-sm">
           <p className="muted">
-            &copy; 2026 {site.name} &middot; Founded by {site.founder}
+            &copy; 2026 {site.name}
           </p>
           <a href="#main" className="font-semibold underline-offset-4 hover:underline">
             Back to top

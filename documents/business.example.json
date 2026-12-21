@@ -1,6 +1,6 @@
 {
-  "_note": "Copy this file to documents/business.json (git ignores that copy) and fill it in there. Leave a value empty rather than guessing: it shows as {{KEY}} until it is filled. Only add TAX_DETAILS if the business is actually registered for tax. An empty BUSINESS_EMAIL or BUSINESS_WHATSAPP uses the website's public one (src/lib/site.ts).",
-  "REPRESENTATIVE_NAME": "V. Abhiram",
+  "_note": "Copy this file to documents/business.json (git ignores that copy) and fill it in there. Leave a value empty rather than guessing: it shows as {{KEY}} until it is filled. REPRESENTATIVE_NAME is only used on the Client Service Agreement, where a signatory needs a real name. Only add TAX_DETAILS if the business is actually registered for tax. An empty BUSINESS_EMAIL or BUSINESS_WHATSAPP uses the website's public one (src/lib/site.ts).",
+  "REPRESENTATIVE_NAME": "",
   "REPRESENTATIVE_ROLE": "Founder",
   "BUSINESS_EMAIL": "",
   "BUSINESS_WHATSAPP": "",

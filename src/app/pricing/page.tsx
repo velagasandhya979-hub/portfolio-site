@@ -32,7 +32,7 @@ export default function PricingPage() {
         </ButtonLink>
       </PageHeader>
 
-      <Section tone="paper" aria-labelledby="services-title" className="section-y">
+      <Section tone="base" aria-labelledby="services-title" className="section-y">
         <div className="wrap">
           <h2 id="services-title" className="sr-only">
             Services
@@ -44,7 +44,7 @@ export default function PricingPage() {
       <ComboOffer />
       <Plans />
 
-      <Section tone="paper" aria-labelledby="extras-title" className="section-y">
+      <Section tone="base" aria-labelledby="extras-title" className="section-y">
         <div className="wrap grid gap-16 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Reveal>
@@ -56,7 +56,7 @@ export default function PricingPage() {
                 Added only when you ask for them, and never included in a service automatically.
               </p>
             </Reveal>
-            <ul className="mt-10 border-t-2 border-ink">
+            <ul className="mt-10 border-t-2 border-fg">
               {addOns.map((addOn, i) => (
                 <Reveal
                   as="li"
@@ -75,7 +75,7 @@ export default function PricingPage() {
           </div>
 
           <Reveal delay={0.08} className="lg:col-span-4 lg:col-start-9">
-            <div className="rounded-xl border border-ash bg-sand p-6 sm:p-7">
+            <div className="rounded-xl border border-line bg-raised p-6 sm:p-7">
               <h2 className="text-lg font-semibold tracking-tight">Paid separately</h2>
               <p className="muted mt-2 text-[0.95rem] leading-relaxed">
                 Not part of any development fee, unless your quote expressly includes them. I tell
@@ -94,7 +94,7 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Faq tone="sand" items={pricingQuestions} title="Pricing questions" />
+      <Faq tone="alt" items={pricingQuestions} title="Pricing questions" />
       <ContactCta
         title="Not sure what you need?"
         text="Describe your project and I’ll suggest the right starting point, with a written quote. No obligation."

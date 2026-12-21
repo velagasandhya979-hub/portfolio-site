@@ -129,8 +129,36 @@ export const services: Service[] = [
     bestFor: "Businesses that want a chatbot on the channels and systems they already use.",
   },
   {
-    slug: "automation",
+    slug: "lead-setup",
     index: "04",
+    title: "Lead Collection + Data Setup",
+    name: "Lead Collection + Data Setup",
+    price: servicePrices["lead-setup"],
+    summary:
+      "Collect enquiries from your website or chatbot, and set up the business information your chatbot answers from.",
+    description:
+      "Two things that make a website or chatbot work harder for you: a way to collect visitors’ contact details and enquiries, and your business information, such as services, prices, FAQs and policies, set up so your chatbot answers from it.",
+    lists: [
+      {
+        title: "May include, depending on the agreed setup",
+        items: [
+          "Lead collection on your website or chatbot",
+          "Enquiries passed on to you",
+          "Business information and FAQ setup",
+          "Chatbot data setup",
+          "Testing",
+        ],
+      },
+    ],
+    notes: [
+      "The final price depends on your requirements and complexity.",
+      "Not included in any other service automatically.",
+    ],
+    bestFor: "Businesses that want every enquiry to reach them, and a chatbot that answers from their own information.",
+  },
+  {
+    slug: "automation",
+    index: "05",
     title: "Automation",
     name: "Automation",
     price: servicePrices.automation,

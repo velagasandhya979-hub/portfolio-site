@@ -132,8 +132,8 @@ export function prepare(raw, { template = false, today = new Date() } = {}) {
  * one (already validated by site.ts). A value set in business.json wins.
  */
 export function withPublicDetails(business) {
-  const { email, whatsapp } = briefTargets();
-  const site = { BUSINESS_EMAIL: email ?? "", BUSINESS_WHATSAPP: whatsapp ? `+${whatsapp}` : "" };
+  const { email, whatsappDisplay } = briefTargets();
+  const site = { BUSINESS_EMAIL: email ?? "", BUSINESS_WHATSAPP: whatsappDisplay ?? "" };
   const merged = { ...business };
   for (const [key, value] of Object.entries(site)) if (!filled(merged[key])) merged[key] = value;
   return merged;

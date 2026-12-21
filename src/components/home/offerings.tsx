@@ -43,7 +43,7 @@ const rows: Row[] = [
  */
 export function Offerings() {
   return (
-    <Section tone="paper" id="services" aria-labelledby="offer-title" className="section-y">
+    <Section tone="base" id="services" aria-labelledby="offer-title" className="section-y">
       <div className="wrap">
         <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <h2 id="offer-title" className="title-xl max-w-3xl">

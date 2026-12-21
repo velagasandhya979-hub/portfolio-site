@@ -8,11 +8,11 @@ import { faq } from "@/lib/services";
 type Item = { q: string; a: string };
 
 export function Faq({
-  tone = "sand",
+  tone = "alt",
   items = faq,
   title = "Questions clients ask",
 }: {
-  tone?: "paper" | "sand";
+  tone?: "base" | "alt";
   items?: readonly Item[];
   title?: string;
 }) {
@@ -32,7 +32,7 @@ export function Faq({
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div data-band="paper" className="band mt-8 rounded-xl border border-ash p-6">
+              <div data-band="base" className="band mt-8 rounded-xl border border-line p-6">
                 <p className="font-semibold">Still have a question?</p>
                 <p className="muted mt-2 text-[0.95rem] leading-relaxed">
                   Get an instant answer from the site assistant, or send me a message and I&rsquo;ll

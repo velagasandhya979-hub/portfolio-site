@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { MARK_HEIGHT, MARK_LETTER_PATH, MARK_PIXELS_PATH, MARK_WIDTH } from "@/components/logo";
-import { headlineParts, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /**
  * The link-preview image, written to /share-image.png at build time.
@@ -49,7 +49,6 @@ for (let row = 0; row < 9; row += 1) {
 /** Social-share preview, drawn from the same palette and type as the site. */
 export async function GET() {
   const [medium, semiBold] = await fonts;
-  const [lead, highlight] = headlineParts(site.headline);
 
   return new ImageResponse(
     (
@@ -66,33 +65,26 @@ export async function GET() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <svg
-              width={MARK_SIZE}
-              height={(MARK_SIZE * MARK_HEIGHT) / MARK_WIDTH}
-              viewBox={`0 0 ${MARK_WIDTH} ${MARK_HEIGHT}`}
-            >
-              <path d={MARK_LETTER_PATH} fill={PAPER} />
-              <path d={MARK_PIXELS_PATH} fill={EMBER} />
-            </svg>
-            <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-              <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: 4.8, lineHeight: 1 }}>PIXEL</div>
-              <div style={{ fontSize: 15, fontWeight: 500, letterSpacing: 6.5, lineHeight: 1, color: ASH, paddingLeft: 1 }}>
-                STUDIOS
-              </div>
-            </div>
-          </div>
+          <svg
+            width={MARK_SIZE}
+            height={(MARK_SIZE * MARK_HEIGHT) / MARK_WIDTH}
+            viewBox={`0 0 ${MARK_WIDTH} ${MARK_HEIGHT}`}
+          >
+            <path d={MARK_LETTER_PATH} fill={PAPER} />
+            <path d={MARK_PIXELS_PATH} fill={EMBER} />
+          </svg>
 
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 92, fontWeight: 600, lineHeight: 1, letterSpacing: -3.6, maxWidth: 820 }}>
-            <div style={{ display: "flex" }}>{lead}</div>
-            <div style={{ display: "flex", color: EMBER }}>{highlight}</div>
+          {/* The studio's name, as large as the hero shows it. */}
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 132, fontWeight: 600, lineHeight: 0.9, letterSpacing: -4.6 }}>
+            <div style={{ display: "flex" }}>PIXEL</div>
+            <div style={{ display: "flex" }}>STUDIOS</div>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, fontWeight: 500, color: ASH }}>
             <div style={{ display: "flex", width: 12, height: 12, background: EMBER }} />
-            {site.offer}
+            <div style={{ display: "flex", color: PAPER }}>{site.tagline}</div>
             <div style={{ display: "flex", width: 6, height: 6, background: STONE }} />
-            {site.tagline}
+            {site.offer}
           </div>
         </div>
 

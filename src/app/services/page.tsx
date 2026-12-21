@@ -39,7 +39,7 @@ export default function ServicesPage() {
       {services.map((service, i) => (
         <Section
           key={service.slug}
-          tone={i % 2 === 0 ? "paper" : "sand"}
+          tone={i % 2 === 0 ? "base" : "alt"}
           id={service.slug}
           aria-labelledby={`${service.slug}-title`}
           className="section-y"
@@ -99,7 +99,7 @@ export default function ServicesPage() {
 
       <ComboOffer />
       <Process note="No promises of guaranteed sales or rankings: a website can’t honestly offer that. What you get is careful design, clean code and a clear description of what has been built." />
-      <Faq tone="sand" />
+      <Faq tone="alt" />
       <ContactCta />
     </main>
   );

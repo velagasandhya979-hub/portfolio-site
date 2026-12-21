@@ -52,7 +52,7 @@ const pair = (...parts) => ({ type: "pair", parts });
 const line = (value, optional = false, label) => ({ value, optional, label });
 /** Signature boxes; a name is pre-filled, a signature or date never is. */
 const signatures = (...parties) => ({ type: "signatures", parties });
-const signoff = p("{{REPRESENTATIVE_NAME}}, {{REPRESENTATIVE_ROLE}}, Pixel Studios", "signoff");
+const signoff = p("Pixel Studios", "signoff");
 
 const deliverables = (withStatus) => ({
   type: "table",
@@ -181,7 +181,7 @@ export const documents = [
     lead: "Hi {{CLIENT_NAME}}, thank you for choosing Pixel Studios for {{PROJECT_NAME}}. I’m glad to be working with you, and this guide explains what happens from here.",
     blocks: [
       h("About Pixel Studios"),
-      p("Pixel Studios is run by {{REPRESENTATIVE_NAME}}. I design and build websites, AI chatbots and automations for small businesses, from the first conversation to launch day and the support after it."),
+      p("Pixel Studios is a one-person studio. I design and build websites, AI chatbots and automations for small businesses, from the first conversation to launch day and the support after it."),
 
       h("What you can expect"),
       list(
@@ -259,7 +259,6 @@ export const documents = [
           title: "From",
           rows: [
             line("Pixel Studios"),
-            line("{{REPRESENTATIVE_NAME}}, {{REPRESENTATIVE_ROLE}}"),
             line("{{BUSINESS_EMAIL}}"),
             line("{{BUSINESS_ADDRESS}}", true),
             // Only if the business is registered: never fill in a tax number that doesn't exist.

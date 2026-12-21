@@ -30,7 +30,7 @@ export default function ContactPage() {
         intro="Tell me what you need. It takes about two minutes, and your brief opens in your own email or WhatsApp, ready to send."
       />
 
-      <Section tone="paper" aria-labelledby="brief-title" className="section-y">
+      <Section tone="base" aria-labelledby="brief-title" className="section-y">
         <div className="wrap grid gap-16 lg:grid-cols-12 lg:gap-16">
           <div id="brief" className="lg:col-span-7">
             <h2 id="brief-title" className="title-md">
@@ -84,7 +84,7 @@ export default function ContactPage() {
                 </div>
               ) : null}
 
-              <div data-requires-js className="mt-10 rounded-xl border border-ash bg-sand p-6">
+              <div data-requires-js className="mt-10 rounded-xl border border-line bg-raised p-6">
                 <p className="font-bold">A quick question first?</p>
                 <p className="muted mt-2 text-[0.95rem] leading-relaxed">
                   Prices, timelines and how projects work, answered instantly.

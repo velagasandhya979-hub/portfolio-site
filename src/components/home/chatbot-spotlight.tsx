@@ -17,7 +17,7 @@ export function ChatbotSpotlight() {
   const example = getProject("chandra-estates");
 
   return (
-    <Section tone="ink" aria-labelledby="chatbot-title" className="section-y overflow-hidden">
+    <Section tone="alt" aria-labelledby="chatbot-title" className="section-y overflow-hidden">
       <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-6">
           <p className="eyebrow">AI chatbots</p>

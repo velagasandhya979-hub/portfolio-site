@@ -1,50 +1,56 @@
 import type { CSSProperties } from "react";
-import { PixelField } from "@/components/home/pixel-field";
+import { ParticleName } from "@/components/home/particle-name";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Section } from "@/components/ui/section";
-import { headlineParts, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
- * The first screen: one message, one action, and a live pixel field.
+ * The first screen: the studio's name, drawn by flowing pixels (see
+ * ParticleName), the tagline, one plain line about what the studio does and
+ * one action.
  *
- * No prices, screenshots or lists here on purpose: those come further down
- * the page. The headline's words rise out of their own masks (CSS only, so it
- * never waits for JavaScript); the last two words are in ember.
+ * The real <h1> keeps the name for screen readers and search engines; the big
+ * letters are decorative copies the canvas draws over (and shows without
+ * JavaScript). No prices, screenshots or lists here: those come further down.
+ * The hero sits on the page's own band, so it matches the rest of the site in
+ * both themes.
  */
 export function Hero() {
-  const [lead, highlight] = headlineParts(site.headline);
-  const words = [
-    ...lead.split(" ").map((word) => ({ word, accent: false })),
-    ...highlight.split(" ").map((word) => ({ word, accent: true })),
-  ];
+  // "Build. Automate. Grow." with each full stop drawn as an ember pixel
+  // (decoration; screen readers still get the real full stop).
+  const words = site.tagline.split(" ").map((word) => word.replace(/\.$/, ""));
 
   return (
-    <Section tone="ink" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      <PixelField />
+    <Section tone="base" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+      <ParticleName />
 
-      <div className="wrap flex min-h-[calc(100svh-4.5rem)] flex-col lg:min-h-[min(calc(100svh-4.5rem),60rem)]">
-        <div className="grid flex-1 items-center gap-10 pb-12 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:py-20">
-          <div data-pixel-quiet className="lg:col-span-7">
-            <h1 id="hero-title" className="title-display">
-              {words.map(({ word, accent }, i) => (
-                <span key={`${word}-${i}`}>
-                  <span className="word-mask">
-                    <span className={`word ${accent ? "text-ember" : ""}`} style={delay(120 + i * 70)}>
-                      {word}
-                    </span>
-                  </span>
+      <div className="wrap flex min-h-[calc(100svh-4.5rem)] flex-col lg:min-h-[min(calc(100svh-4.5rem),62rem)]">
+        <div className="flex flex-1 flex-col justify-center pb-12 pt-14 sm:pt-20 lg:py-16">
+          <h1 id="hero-title">
+            <span className="sr-only">{site.name}</span>
+            <span aria-hidden="true" data-particle-text className="hero-name block">
+              <span className="block">PIXEL</span>
+              <span className="block">STUDIOS</span>
+            </span>
+          </h1>
+
+          <div data-pixel-quiet className="mt-8 max-w-[36rem] sm:mt-10">
+            <p className="title-md rise" style={delay(200)}>
+              {words.map((word, i) => (
+                <span key={word}>
+                  {word}
+                  <span className="sr-only">.</span>
+                  <span aria-hidden="true" className="ml-[0.08em] inline-block size-[0.22em] bg-ember" />
                   {i < words.length - 1 ? " " : null}
                 </span>
               ))}
-            </h1>
-
-            <p className="lead rise mt-8 max-w-[34rem]" style={delay(520)}>
-              {site.intro}
             </p>
-
-            <div className="rise mt-10 flex flex-wrap gap-3" style={delay(640)}>
+            <p className="lead rise mt-3" style={delay(280)}>
+              {site.pitch}
+            </p>
+            <div className="rise mt-9 flex flex-wrap gap-3" style={delay(360)}>
               <ButtonLink href="/contact" arrow>
                 Start a project
               </ButtonLink>
@@ -53,9 +59,6 @@ export function Hero() {
               </ButtonLink>
             </div>
           </div>
-
-          {/* Where the pixel field draws the mark (see PixelField). */}
-          <div data-pixel-stage aria-hidden="true" className="h-44 sm:h-56 lg:col-span-5 lg:h-[22rem]" />
         </div>
 
         {/* Three columns so the scroll cue sits in the centre: the floating
@@ -63,7 +66,7 @@ export function Hero() {
         <div
           data-pixel-quiet
           className="rise flex items-center gap-6 border-t rule sm:grid sm:grid-cols-[1fr_auto_1fr] py-5 font-mono text-xs uppercase tracking-[0.14em]"
-          style={delay(800)}
+          style={delay(480)}
         >
           {site.available ? (
             <p className="flex items-center gap-3">

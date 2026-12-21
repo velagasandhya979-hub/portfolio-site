@@ -14,7 +14,7 @@ import { processSteps } from "@/lib/services";
  * "How We Work track" in globals.css). Without JavaScript, or with reduced
  * motion, the finished diagram simply shows.
  */
-export function Process({ note, tone = "paper" }: { note?: string; tone?: Tone }) {
+export function Process({ note, tone = "base" }: { note?: string; tone?: Tone }) {
   const diagramRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 

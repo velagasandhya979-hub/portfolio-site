@@ -1,6 +1,6 @@
 # Pixel Studios
 
-Website for **Pixel Studios**, the one-person studio of **V. Abhiram**:
+Website for **Pixel Studios**, a one-person studio:
 websites, AI chatbots and automations for small businesses.
 Tagline: *Build. Automate. Grow.*
 
@@ -13,26 +13,31 @@ getting in touch:
 
 - **Real work**: screenshots of two live sites (one client project, one demo),
   with links to the live sites and honest case studies.
-- **Clear offers**: four services (AI website development, basic and advanced
-  AI chatbots, automation) and the website + chatbot combo, each with what it
-  includes, and starting prices on the services and pricing pages. The home
-  page shows no prices on purpose: it leads with the work and the offer.
+- **Clear offers**: five services (AI website development, basic and advanced
+  AI chatbots, lead collection + data setup, automation) and the website +
+  chatbot combo, each with what it includes, and starting prices on the
+  services and pricing pages. The home page shows no prices on purpose: it
+  leads with the work and the offer.
 - **Clear terms**: Terms, Privacy and Refund & Cancellation pages, and a set of
   client documents for running a project (see `documents/README.md`).
 - **A working demo** of the chatbot service: the real chatbot on the Chandra
-  Estates demo, and a small rule-based assistant on this site.
+  Estates demo, and a rule-based assistant on this site that answers the
+  common questions, contact details included.
 - **An easy brief**: a two-minute form that opens in the visitor's own email or
   WhatsApp, already written.
 
-Design: a professional agency layout in **one palette of seven solid colours**,
-with no gradients, transparency or shadows: warm ink and paper with one ember
-accent, picked from reference palettes (see "Colour system"). The first screen
-is a live pixel field that draws the Pixel Studios mark and reacts to the
-pointer. Layout patterns are taken from Wise, Notion, Linear, Framer, Ueno,
-Basecamp, Designjoy and Brittany Chiang's portfolio.
+Design: a professional agency layout in **solid colours only**, with no pure
+white, gradients, transparency or shadows: warm ink and paper with one ember
+accent, picked from reference palettes (see "Colour system"). There is a
+**light and a dark theme**; every section, the hero included, follows the
+theme, so the page always reads as one piece. The first screen is the studio's
+name drawn by flowing pixels that react to the pointer. Layout patterns are
+taken from Wise, Notion, Linear, Framer, Ueno, Basecamp, Designjoy and Brittany
+Chiang's portfolio.
 
 Copy is written in the first person ("I"), because one person does the work.
-The studio name is the brand; it never pretends to be a team.
+The studio name is the brand: no personal name appears anywhere on the site,
+and it never pretends to be a team.
 
 ## Getting started
 
@@ -65,8 +70,8 @@ Open [http://localhost:3000](http://localhost:3000).
    - An **email** and/or **WhatsApp number** turns on the brief form's send
      buttons. If both were empty, the form would say "The contact details for
      this form are being set up" and show no send buttons.
-   - WhatsApp is digits only, with the country code and no `+`: for example
-     `919876543210`.
+   - WhatsApp is written with the country code, the way it should be shown:
+     for example `+91 98765 43210`. Links use the digits only.
    - The client documents use the same email and WhatsApp number, so they
      change in one place.
    - Profile links (LinkedIn, GitHub, Instagram) also appear in the footer and
@@ -123,17 +128,17 @@ The files land in `out/`.
 
 | Route           | What it does                                                    |
 | --------------- | --------------------------------------------------------------- |
-| `/`             | Live hero, How We Work, selected work, "I can help you with" (every service and the combo, no prices), chatbot demo, FAQ, CTA |
+| `/`             | Particle-name hero, How We Work, selected work, "I can help you with" (every service and the combo, no prices), chatbot demo, FAQ, CTA |
 | `/work`         | Both projects with screenshots                                  |
 | `/work/[slug]`  | Case study: live-site gallery, what was built, stack            |
-| `/services`     | The four services and the combo, How We Work, FAQ               |
+| `/services`     | The five services and the combo, How We Work, FAQ               |
 | `/pricing`      | Service prices, the combo, maintenance plans, extras, pricing FAQ |
-| `/about`        | The person behind the studio and how the work is done           |
+| `/about`        | The one-person studio, how the work is done, the tools          |
 | `/contact`      | The project brief form                                          |
 | `/terms`        | Terms & Conditions                                              |
 | `/privacy`      | Plain-language privacy notice                                   |
 | `/refund-policy` | Refund & Cancellation Policy                                   |
-| `/experiments`  | Motion experiments (linked from the footer only)                |
+| `/experiments`  | Interface experiments (in the main navigation)                  |
 
 The footer's Legal column links the three legal pages.
 
@@ -144,14 +149,14 @@ The old `/work/chandras-estates` address redirects permanently to
 
 | To change…                               | Edit                                          |
 | ---------------------------------------- | --------------------------------------------- |
-| Studio name, founder, tagline, intro, navigation, contact | `src/lib/site.ts`            |
+| Studio name, tagline, pitch, navigation, contact | `src/lib/site.ts`                    |
 | Prices, combo, plans, extras             | `src/lib/pricing.ts`                          |
 | Services, How We Work steps, FAQ         | `src/lib/services.ts`                         |
 | Legal pages                              | `src/app/terms`, `src/app/privacy`, `src/app/refund-policy` |
 | Client documents                         | `documents/` (see its README)                 |
 | Projects and their screenshots           | `src/lib/projects.ts`, `public/work/`         |
 | Site assistant answers                   | `src/lib/assistant.ts`                        |
-| Colours, type scale, section bands       | `src/app/globals.css`                         |
+| Colours, themes, type scale, bands       | `src/app/globals.css`                         |
 | Logo (mark and lockup)                   | `src/components/logo.tsx`, `src/app/icon.svg` |
 | Page titles, descriptions, link previews | each page's `metadata`, `src/lib/metadata.ts` |
 | Social-share image                       | `src/app/share-image.png/route.tsx`                 |
@@ -167,8 +172,8 @@ later. `formatPrice()` and the price tag write every price the same way.
 - **Mark**: three square pixels breaking away from a slanted "P", redrawn as
   flat vector shapes from the original artwork (`MARK_LETTER_PATH` and
   `MARK_PIXELS_PATH` in `src/components/logo.tsx`). The "P" takes
-  `currentColor` (ink on light backgrounds, paper on ink); the three pixels are
-  always ember. The original's gradient is dropped to fit the solid palette.
+  `currentColor` (ink in the light theme, paper in the dark one); the three
+  pixels are always ember. The original's gradient is dropped to fit the solid palette.
 - **Lockup** (`Logo` in the same file): the mark beside "PIXEL" over "STUDIOS",
   tracked so both lines are exactly the same width, like the original logo.
   Header and footer use it.
@@ -187,7 +192,7 @@ later. `formatPrice()` and the price tag write every price the same way.
 ```
 src/
 ├── app/
-│   ├── layout.tsx                 # fonts, default metadata, JSON-LD, nav + footer + assistant
+│   ├── layout.tsx                 # fonts, theme script, metadata, JSON-LD, nav + footer + assistant
 │   ├── template.tsx               # short fade on every navigation
 │   ├── page.tsx                   # home
 │   ├── about | services | pricing | experiments | contact /page.tsx
@@ -197,10 +202,10 @@ src/
 │   ├── not-found.tsx · error.tsx · global-error.tsx
 │   ├── robots.ts · sitemap.ts · manifest.ts · share-image.png/
 │   ├── icon.svg · favicon.ico · apple-icon.png
-│   └── globals.css                # the palette, band themes, type scale, motion
+│   └── globals.css                # the palette, light/dark themes, bands, type scale, motion
 ├── components/
-│   ├── site-nav.tsx · site-footer.tsx · logo.tsx
-│   ├── home/                      # hero + pixel-field (canvas), process (How We Work),
+│   ├── site-nav.tsx · site-footer.tsx · logo.tsx · theme-toggle.tsx
+│   ├── home/                      # hero + particle-name (canvas), process (How We Work),
 │   │                              # selected work, offerings, chatbot spotlight, FAQ, CTA
 │   ├── work/                      # project row, screenshot image
 │   ├── pricing/                   # service cards, combo offer, plans, price tag
@@ -229,44 +234,59 @@ documents/                         # client document wording, styles, templates 
 
 ## Colour system
 
-Exactly **seven solid colours**, defined once in `src/app/globals.css` under
-`@theme`. Tailwind's default colours are switched off (`--color-*: initial`),
-so these are the only colours any utility class can produce.
+**Solid colours only**, defined once in `src/app/globals.css` under `@theme`.
+Tailwind's default colours are switched off (`--color-*: initial`), so these
+are the only colours any utility class can produce. No pure white anywhere.
 
-| Token | Value     | Role                                                  | From      |
-| ----- | --------- | ----------------------------------------------------- | --------- |
-| ink   | `#262422` | Text, dark sections, header, footer                   | Endosia   |
-| paper | `#FCFCF5` | Page background, text on ink                          | Hallway   |
-| sand  | `#F4F3EF` | Alternate section background, frames                  | Endosia   |
-| stone | `#6D6D6D` | Secondary text on paper and sand                      | Hallway   |
-| ash   | `#D6D2C8` | Hairlines; secondary text on ink                      | derived   |
-| ember | `#FF5024` | Accent: buttons, highlights, the logo's pixels        | Endosia   |
-| clay  | `#CC7240` | The hero animation's warm trail only (never text)     | Endosia   |
+| Token | Value     | Light theme                         | Dark theme                     |
+| ----- | --------- | ----------------------------------- | ------------------------------ |
+| ink   | `#262422` | Text                                | Page background (the hero's)   |
+| night | `#1C1B19` | –                                   | Alternate sections             |
+| paper | `#FCFCF5` | Page background                     | Text                           |
+| sand  | `#F4F3EF` | Alternate sections                  | –                              |
+| stone | `#6D6D6D` | Secondary text                      | Hairlines                      |
+| ash   | `#D6D2C8` | Hairlines                           | Secondary text                 |
+| ember | `#FF5024` | Buttons, highlights, logo pixels    | The same, and accent text      |
+| clay  | `#CC7240` | Hero animation only (never text)    | The same                       |
 
-The palette comes from five reference palettes (Hallway, Endosia, Fathum,
-Ontology, Sprezza): Endosia's ink, ember, clay and sand with Hallway's paper
-and stone. Ash is a warm light grey that sits between them.
+Each theme uses seven of them. The palette comes from five reference palettes
+(Hallway, Endosia, Fathum, Ontology, Sprezza): Endosia's ink, ember, clay and
+sand with Hallway's paper and stone. Ash is a warm light grey between them;
+night is a deeper ink for the dark theme's alternate sections.
 
-Measured contrast (WCAG): ink on paper 15.0, ink on sand 13.9, stone on paper
-5.0, stone on sand 4.7, paper on ink 15.0, ash on ink 10.3, ember on ink 4.7,
-ink on ember 4.7.
+Measured contrast (WCAG): light: ink on paper 15.0, ink on sand 13.9, stone on
+paper 5.0, stone on sand 4.7. Dark: paper on ink 15.0, paper on night 16.7, ash
+on ink 10.3, ash on night 11.4, ember on ink 4.7, ember on night 5.3. Both: ink
+on ember 4.7.
+
+**Themes.** Light is the default. A script in the `<head>` of `layout.tsx`
+sets `data-theme` on `<html>` before the first paint: the visitor's saved
+choice, otherwise their system setting, so there's no flash of the wrong theme.
+The switch in the header (`theme-toggle.tsx`) flips it and saves the choice in
+`localStorage` ("theme"), which the privacy page mentions. Without JavaScript
+the site shows the light theme.
 
 Rules:
 
 - **No gradients, no transparency, no shadows, no filters.** Hover states swap
   one palette colour for another. Depth comes from 1px lines and frames.
-- **Bands.** A section sets `data-band="paper" | "sand" | "ink" | "ember"`
-  (use the `Section` component). Each band defines its text, muted, rule,
-  accent, focus-ring and button colours as CSS variables, so the right pairing
-  is chosen per background, never per component.
-- **Ember is a fill, or text on ink.** Never ember text on paper or sand (3.2
-  and 2.9:1), never paper text on ember (3.2:1): buttons are ember with ink
-  text. Stone is never text on ink (3.0:1); ash takes that job. Clay never
+- **Bands.** A section sets `data-band="base" | "alt" | "ember"` (use the
+  `Section` component): the page background, the alternate one, or the ember
+  call-to-action band. Each band takes its text, muted, rule, accent, focus-ring
+  and button colours from the theme as CSS variables.
+- **Components use band colours, not palette names**: `text-fg`, `text-muted`,
+  `text-accent`, `bg-surface`, `bg-raised` (cards and boxes on a band),
+  `border-line`. The only fixed pairing is ink text on an ember fill (4.7:1 in
+  both themes).
+- **Ember text only in the dark theme.** On paper or sand it is 3.2 and 2.9:1,
+  so in the light theme ember is a fill (with ink text on it). Never paper text
+  on ember (3.2:1), never stone text on a dark surface (3.0:1). Clay never
   carries text.
-- **Changing the palette** means editing the `@theme` tokens and the
-  `[data-band]` blocks in `globals.css`, plus the hex values in `icon.svg`
-  (then `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
-  `manifest.ts`, `home/pixel-field.tsx` and the `themeColor` in `layout.tsx`.
+- **Changing the palette** means editing the `@theme` tokens and the theme
+  blocks in `globals.css`, plus the hex values in `icon.svg` (then
+  `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
+  `manifest.ts` and the `themeColor` in `layout.tsx`. The hero canvas reads its
+  colours from the band, so it follows on its own.
 
 Typography: **Instrument Sans** for headings and body, **JetBrains Mono** for
 small labels and eyebrows (both Open Font License, through `next/font`,
@@ -274,7 +294,7 @@ self-hosted at build time). Sizes are fluid
 (`clamp()` from a `rem` value plus a little `vw`, so zoom still works);
 headings are semibold with tighter tracking the larger they get (−0.02 to
 −0.04em), body text is never tracked, and paragraphs stop at about 65
-characters. Spacing steps are multiples of 8px. Helpers: `title-display`,
+characters. Spacing steps are multiples of 8px. Helpers: `hero-name`,
 `title-xl/lg/md`, `lead`, `prose-copy`, `eyebrow`, `wrap` (page column),
 `section-y` (vertical rhythm).
 
@@ -283,7 +303,7 @@ characters. Spacing steps are multiples of 8px. Helpers: `title-display`,
 | Pattern                                  | Where                                      |
 | ---------------------------------------- | ------------------------------------------ |
 | Sticky top bar + one CTA button          | `site-nav.tsx`                             |
-| Full-screen hero with a live pixel field | `home/hero.tsx`, `home/pixel-field.tsx`    |
+| Full-screen hero: the name in flowing pixels | `home/hero.tsx`, `home/particle-name.tsx` |
 | How We Work line that fills as you scroll | `home/process.tsx`                        |
 | Project rows with browser + phone frames | `work/project-row.tsx`                     |
 | Ruled rows, not boxed cards              | `home/offerings.tsx`                       |
@@ -296,16 +316,19 @@ characters. Spacing steps are multiples of 8px. Helpers: `title-display`,
 
 Deliberately restrained, and nothing waits on JavaScript to become visible.
 
-- **Hero pixel field** (`home/pixel-field.tsx`): a canvas grid of solid
-  palette squares that grow and shrink (no fades). On load the "P" of the logo
-  assembles from pixels; the pointer leaves a warm trail, a click or tap sends
-  out a ring, and a few sparks come and go. The text sits on quiet zones the
-  field keeps clear. It pauses when the hero is off screen or the tab is
-  hidden, runs at 30 frames a second on touch screens, and draws one still
-  frame with `prefers-reduced-motion`. It is decorative and hidden from screen
-  readers.
-- **Hero headline**: each word rises out of its own mask (CSS only, so it
-  never waits for JavaScript). Page headers use a short CSS fade-and-rise.
+- **Hero name in pixels** (`home/particle-name.tsx`): one canvas samples the
+  real letters of "PIXEL STUDIOS" (same font, size and spacing as the heading)
+  and redraws them as square pixels. On load a wave runs through the name and
+  the pixels flow out and settle back; after that they drift gently, flow
+  around the pointer and turn clay and ember where they're pushed hardest, and
+  a softer wave passes every few seconds. A click or tap bursts them outward. A
+  quiet dot grid around the name warms up under the pointer. Solid colours
+  only, read from the band, so it follows the theme. The real `<h1>` stays for
+  screen readers and search engines, and its letters only hide once the pixels
+  are drawn, so without JavaScript the plain name shows. It pauses off screen
+  or in a hidden tab, runs at 30 frames a second on touch screens and draws a
+  still name with `prefers-reduced-motion`.
+- **Page headers** use a short CSS fade-and-rise.
 - **Scroll reveals** (`motion/reveal.tsx`): the server HTML hides nothing.
   After the page loads, only blocks that are still below the fold are hidden,
   and each fades in once as it scrolls into view. Keyboard focus reveals a
@@ -324,13 +347,15 @@ Deliberately restrained, and nothing waits on JavaScript to become visible.
 `src/components/contact/brief-form.tsx`. There is no backend: nothing is sent
 to or stored on this site.
 
-- The visitor picks a service (or the combo), budget and timeline, then
-  writes a short description (the only required field).
+- The visitor picks any number of services (or the combo) and budgets, one
+  timeline (as soon as possible, in 1–2 weeks, within a month, in 1–3
+  months), then writes a short description (the only required field). "Not
+  sure yet" can't be picked together with anything else.
 - **Send by email** opens their email app with the brief filled in.
   **Send on WhatsApp** opens WhatsApp with the same text. "Copy the brief" is
   there in case nothing opens.
 - The "Get started" buttons link to `/contact?package=<slug>#brief`, which
-  selects that service. Unknown values are ignored.
+  adds that service to the choices. Unknown values are ignored.
 - The form is server-rendered and hydrated in place, so anything typed before
   the scripts finish loading is kept.
 
@@ -338,17 +363,22 @@ to or stored on this site.
 
 `src/components/assistant/assistant.tsx` and `src/lib/assistant.ts`. A
 "Questions?" button opens a small panel that answers common questions about
-prices, timelines, work, process, chatbots and the studio itself, with links
-to the right page.
+contact details, services, prices, timelines, work, process, payments,
+refunds, privacy and the studio itself, with buttons to the right page, or
+straight to email and WhatsApp.
 
-- **It is not AI**, and it says so. It matches keywords against a fixed list
-  of answers written from this site's own content (prices come straight from
-  `pricing.ts`). It makes no network requests and stores nothing.
-- Questions it can't match get an honest "Sorry, I can only answer questions
-  about this site", with a link to the contact page.
-- **To add an answer**, add an entry to `intents` in `src/lib/assistant.ts`
-  with an `id`, its `keywords` and a `reply`. Phrases of two or more words
-  score higher than single words.
+- **It is not AI**, and it says so. It matches what the visitor typed against
+  about 30 topics written from this site's own data (prices from `pricing.ts`,
+  contact details from `site.ts`), so an answer never disagrees with the page.
+  It makes no network requests and stores nothing.
+- **Matching**: shorthand is expanded ("ur" → "your", "ph no" → "phone
+  number"), plurals, endings and small typos ("contcat", "pricng") still
+  count, and phrases weigh more than single words. Price questions are
+  answered by the service they are about ("how much is a chatbot?").
+- Questions it can't match get "I'm not sure I understood that", with the
+  email address and WhatsApp number, so nobody is left at a dead end.
+- **To add an answer**, add a topic to `topics` in `src/lib/assistant.ts`
+  with an `id`, its `keywords` and a `reply`. The order matters only for ties.
 
 ## Client documents
 
@@ -371,7 +401,7 @@ the privacy rules and the legal note are in
   `openGraph` replaces the layout's whole object in Next.js, which is why the
   helper repeats the image and site name.
 - **Structured data** (`layout.tsx`): a `WebSite` (so Google can show
-  "Pixel Studios" as the site name) and an `Organization` with the founder,
+  "Pixel Studios" as the site name) and an `Organization` with the
   slogan, logo and, once filled in, the profile links (`sameAs`).
 - `sitemap.xml`, `robots.txt`, a web app manifest (home-screen name and
   icons), `favicon.ico`, an SVG icon and an Apple touch icon.
@@ -407,56 +437,62 @@ the privacy rules and the legal note are in
 
 ## Verification
 
-Last full pass: 11 December 2026, after the new pricing, legal pages, client
-documents and typography, on a production build, in Chromium only (not yet
-tested in Safari or Firefox).
+Last full pass: 21 December 2026, after the redesign (light and dark themes,
+the pixel-name hero, the new assistant and the multi-choice brief form), on a
+production build, in Chromium only (not yet tested in Safari or Firefox).
+Everything below passed, in both themes wherever colour matters.
 
-Re-checked on 20 December 2026, after the business email was set, a website's
-included revisions were reworded to "3 revisions", Basic Chatbot Maintenance
-became $15–$25/month and the refund wording was made clearer: the production
-build, lint, the type check, the document self-check, all 14 Word files in the
-Office format validator, 122 behaviour checks, 54 assistant and brief-form
-checks (including the real "Send by email" flow), 16 form-hydration checks, 50
-scroll-reveal checks, no sideways scrolling on every page at five widths, the
-palette audit, contrast (2,395 text nodes on 11 pages, the Terms and Refund
-pages, and 347 state checks including the form's error and confirmation
-messages) and the GitHub Pages export (40 checks). All passed. Lighthouse was
-not re-run, so the scores below are from 11 December.
-
-- **Lighthouse**, mobile:
-  - DevTools throttling (slow 4G, 4× slower CPU), three runs each: `/`
-    Performance 94–96, Largest Contentful Paint 1.8 s; `/pricing` 96–97,
-    1.9 s. Layout shift 0. (9 December: 1.7 s and 1.6 s. The larger body text
-    makes the intro paragraph, which fades in, the largest element now.)
-  - Simulated throttling (what PageSpeed Insights uses): `/`, `/pricing`,
-    `/contact`, `/services` and `/terms` score 94–97 for Performance and 100
-    for Accessibility, Best Practices and SEO. Largest Contentful Paint
-    2.6–3.1 s (`/` was 3.3 s on 9 December). Layout shift 0.
-  - Desktop `/`: 100 in all four categories.
-- **Contrast:** 2,383 text nodes on 11 pages at desktop and phone widths, and
-  294 more on the two new legal pages, all at WCAG AA or better (checked after
-  every scroll reveal has run). 334 more checks covered hover states, focus
-  rings, the open assistant and the brief form's choices: all passed.
-- **Palette:** every computed colour on every page is one of the seven tokens,
-  with no gradients, transparency, shadows or filters.
-- **Behaviour:** navigation, the mobile menu, the FAQ, all links, the
-  assistant, the brief form (including `?package=` for every service and the
-  combo) and the no-JavaScript fallbacks. Every page at 320, 390, 768, 1024
-  and 1440 px with no sideways scrolling.
-- **Home page:** sections in order (hero, How We Work, work, services,
-  chatbot, FAQ, CTA); no prices in the hero or in "I can help you with"; the
-  hero canvas animates, and stands still with reduced motion.
+- **Build:** the production build, lint and the type check.
+- **Lighthouse**, mobile, home page:
+  - DevTools throttling (slow 4G, 4× slower CPU), three runs: Performance
+    92–94, Largest Contentful Paint 1.6–1.7 s, layout shift 0 (before the
+    redesign: 94–96 and 1.8 s). The pixel name costs some main-thread time
+    (Total Blocking Time 240–310 ms), so it starts only once the page has
+    loaded and the browser is idle, and on phones it runs at 30 frames a
+    second and sleeps between waves.
+  - Simulated throttling (what PageSpeed Insights uses), two runs:
+    Performance 95–96, and 100 for Accessibility, Best Practices and SEO.
+    Largest Contentful Paint 2.7–2.9 s, layout shift 0.
+  - Desktop: 100 in all four categories.
+  - Other pages were last measured on 11 December: `/pricing`, `/contact`,
+    `/services` and `/terms` scored 94–97 (simulated).
+- **Contrast**, in each theme: 2,532 text nodes on 11 pages at desktop and
+  phone widths, 2,249 on the legal pages, and 364 state checks (hover, focus
+  rings, the open assistant, the brief form's choices, errors and
+  confirmations), all at WCAG AA or better, checked after every scroll reveal
+  has run.
+- **Palette:** every computed colour on every page is one of the theme's
+  seven tokens, with no pure white, gradients, transparency, shadows or
+  filters.
+- **Theme switch** (23 checks): the first paint follows the system setting;
+  the switch changes the theme, saves the choice, keeps it after a reload and
+  on other pages, works from the keyboard and repaints the pixel name. It is
+  hidden without JavaScript.
+- **Behaviour** (123 checks): navigation (Experiments included), the mobile
+  menu, the FAQ, all links, the assistant, the brief form (including
+  `?package=` for every service and the combo) and the no-JavaScript
+  fallbacks. The hero has no prices, screenshots or "recent work" line; the
+  pixel name animates, screen readers still read "Pixel Studios", and reduced
+  motion gets one still frame. 50 more checks cover the scroll reveals.
+- **Assistant:** 92 test questions, plus 47 held-out ones written separately
+  and not used for tuning, reach the right answer, including many ways of
+  asking for contact details ("how can I contact you", "whats ur no",
+  "email?", "ph no?"). 61 browser checks cover the assistant and the brief
+  form, multiple choices and the real "Send by email" and WhatsApp flows
+  included, and 16 more cover form hydration.
+- **Layout:** no sideways scrolling on any page at 320, 390, 768, 1024 and
+  1440 px in either theme, the legal pages and `?package=` links included.
 - **GitHub Pages export:** built with `GITHUB_PAGES=true` and served under
   `/portfolio-site/` like Pages does: every page, asset and link works, the
-  sitemap lists the legal pages, and no client document is in the export.
+  sitemap lists every page, and no client document is in the export.
 - **Metadata:** every page has its own title, description, canonical URL and
   share image; unknown pages return a real 404 titled "Page not found".
-- **Client documents:** `npm run docs:check` passes. Every Word file passes an
-  Office file-format validator. Page layout was checked in PDF and in a
-  LibreOffice render of each Word file (not yet in Microsoft Word). Made-up
-  values in hostile shapes (HTML, script tags, CSS breakouts) render as plain
-  text, and a test confirmed that no business detail leaks into the blank
-  templates.
+- **Client documents:** `npm run docs:check` passes. All 14 Word files pass an
+  Office file-format validator, and every template keeps its page count. Page
+  layout was checked in PDF and in a LibreOffice render of each Word file (not
+  yet in Microsoft Word). Made-up values in hostile shapes (HTML, script tags,
+  CSS breakouts) render as plain text, and a test confirmed that no business
+  detail leaks into the blank templates.
 
 ## Still to do
 
@@ -468,8 +504,9 @@ not re-run, so the scores below are from 11 December.
   `JURISDICTION` for the documents).
 - **Check every price** on the pricing page once more against what you will
   really charge.
-- **A photo** on the About page would build more trust.
-- The Chandra Estates demo is hosted on GitHub Pages, so its address shows the
-  GitHub account name. A custom domain or a Vercel deploy would look more
-  professional.
+- **Trust without a name:** the site shows no personal name, so client
+  reviews, a short intro video or a photo on the About page would help.
+- This site and the Chandra Estates demo are hosted on GitHub Pages, so their
+  addresses show the GitHub account name. A custom domain (or a Vercel
+  deploy) would hide it and look more professional.
 - **Test** in Safari, Firefox and Microsoft Word.

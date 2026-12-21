@@ -49,6 +49,7 @@ export const servicePrices = {
   website: { type: "range", min: 180, max: 900 },
   "basic-chatbot": { type: "range", min: 89, max: 150 },
   "advanced-chatbot": { type: "custom", min: 150, max: 250 },
+  "lead-setup": { type: "range", min: 80, max: 120 },
   automation: { type: "quote" },
 } as const satisfies Record<string, Price>;
 
@@ -153,11 +154,6 @@ export const chatbotPlanNote =
   "Basic Chatbot Maintenance and Care+ are two separate plans: a chatbot is covered by one of them at a time, never both. Which plan fits depends on your chatbot’s setup, and I confirm it in your quote.";
 
 export const addOns: { name: string; price: Price; text: string }[] = [
-  {
-    name: "Lead Collection + Custom FAQ/Data Setup",
-    price: { type: "range", min: 80, max: 120 },
-    text: "The final price depends on your requirements and complexity. It isn’t included in any service automatically.",
-  },
   {
     name: "Additional revision round",
     price: revisionRound,

@@ -5,12 +5,12 @@ import { Section } from "@/components/ui/section";
 import { comboOffer, comboPrice } from "@/lib/pricing";
 
 /**
- * The special combo offer, on its own ink band so it reads as distinct.
+ * The special combo offer, on its own band edged in ember so it reads as distinct.
  * Deliberately no end date, old price or "save X%": none has been set.
  */
 export function ComboOffer() {
   return (
-    <Section tone="ink" id="combo" aria-labelledby="combo-title" className="section-y">
+    <Section tone="alt" id="combo" aria-labelledby="combo-title" className="section-y border-t-4 border-ember">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
           <p className="inline-flex bg-ember px-2.5 py-1.5 font-mono text-[0.6875rem] font-medium uppercase leading-none tracking-[0.14em] text-ink">
@@ -25,7 +25,7 @@ export function ComboOffer() {
           <p className="lead mt-5">{comboOffer.summary}</p>
 
           <p className="mt-10 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
-            <span className="text-ember">{comboPrice}</span>
+            <span className="text-accent">{comboPrice}</span>
           </p>
           <p className="muted mt-3 text-[0.95rem]">Added to the price agreed for your website.</p>
 

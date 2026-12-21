@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/section";
 import { contactChannels, legal, site } from "@/lib/site";
 
 export const legalLinkClass =
-  "font-semibold text-ink underline underline-offset-4 hover:decoration-ember hover:decoration-2";
+  "font-semibold text-fg underline underline-offset-4 hover:decoration-ember hover:decoration-2";
 
 /** One numbered-free section of a legal page. */
 export function LegalBlock({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -64,15 +64,15 @@ export function LegalPage({
     <main id="main" className="flex-1">
       <PageHeader label={label} title={title} intro={intro} />
 
-      <Section tone="paper" className="section-y">
+      <Section tone="base" className="section-y">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <p className="eyebrow">Last updated</p>
               <p className="mt-3 font-semibold">{legal.updated}</p>
               <p className="muted mt-6 max-w-xs text-[0.95rem] leading-relaxed">
-                {site.name} is run by {site.founder}. &ldquo;I&rdquo; and &ldquo;me&rdquo; on this page
-                mean {site.firstName}.
+                {site.name} is a one-person studio, so &ldquo;I&rdquo; and &ldquo;me&rdquo; on this
+                page mean {site.name}.
               </p>
               <nav aria-label="Legal pages" className="mt-8 border-t pt-6 rule">
                 <ul className="flex flex-col gap-3">

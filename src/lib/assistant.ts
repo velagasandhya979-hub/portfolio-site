@@ -1,130 +1,132 @@
 /**
- * The site assistant's "brain": plain keyword matching over this site's own
- * data. No AI, no network, nothing stored. Every answer is built from the
- * same files the pages use (pricing, services, projects), so an answer can
- * never disagree with the page it links to.
+ * The site assistant's "brain": no AI and no network. It matches what the
+ * visitor typed against topics built from this site's own data (prices,
+ * services, projects, contact details), so an answer can never disagree with
+ * the page it links to.
+ *
+ * Matching: the text is lowercased and common shorthand is expanded ("ur" →
+ * "your", "ph no" → "phone number"). Each topic then scores its keywords:
+ * whole words count once, and plurals and small typos ("contcat", "pricng")
+ * still count; phrases count three times. The best score wins; ties go to the
+ * topic listed first. Anything unmatched gets the direct contact details, so
+ * a visitor is never left at a dead end.
  */
-import { addOns, comboOffer, comboPrice, formatPrice, plans, pricing, servicePrices, type ServiceSlug } from "@/lib/pricing";
+import { comboOffer, comboPrice, formatPrice, plans, pricing, servicePrices, type ServiceSlug } from "@/lib/pricing";
 import { projects } from "@/lib/projects";
-import { capabilities, faq, processSteps } from "@/lib/services";
-import { contactChannels, site } from "@/lib/site";
+import { capabilities, faq, processSteps, services } from "@/lib/services";
+import { briefTargets, contactChannels, site } from "@/lib/site";
 
 export type AssistantLink = { label: string; href: string; external?: boolean };
 export type AssistantReply = { text: string; links?: AssistantLink[] };
 
 export const suggestions = [
+  "How can I contact you?",
   "What does it cost?",
+  "What services do you offer?",
   "Can I see your work?",
-  "How long does it take?",
-  "Tell me about chatbots",
-  "How do we start?",
+  "How long does a project take?",
 ] as const;
 
 export const greeting: AssistantReply = {
-  text: `Hi! I can answer questions about ${site.firstName}’s services, prices, timelines and how projects work. What would you like to know?`,
+  text: `Hi! Ask me anything about ${site.name}: services, prices, timelines, past work, or how to get in touch.`,
 };
 
 const startLink: AssistantLink = { label: "Start a project", href: "/contact" };
 const pricingLink: AssistantLink = { label: "See pricing", href: "/pricing" };
 
 const faqAnswer = (id: string) => faq.find((item) => item.id === id)?.a ?? "";
-
 const price = (slug: ServiceSlug) => formatPrice(servicePrices[slug]);
 const planPrice = (slug: string) => {
   const plan = plans.find((item) => item.slug === slug);
   return plan ? formatPrice(plan.price) : "quoted separately";
 };
-const leadsAddOn = addOns[0];
+const service = (slug: ServiceSlug) => services.find((item) => item.slug === slug);
 
-/** Lowercase, straight quotes, letters/numbers/spaces only. */
-export function normalize(input: string): string {
-  return ` ${input
-    .toLowerCase()
-    .replace(/[’‘`]/g, "'")
-    .replace(/[^a-z0-9$'+ ]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()} `;
+/** Email and WhatsApp as buttons, from the same validated details as the contact page. */
+function contactLinks(): AssistantLink[] {
+  return contactChannels()
+    .filter((channel) => channel.id === "email" || channel.id === "whatsapp")
+    .map((channel) => ({ label: channel.label, href: channel.href, external: true }));
 }
 
-/** Whole-word (or whole-phrase) match; words of 4+ letters also match plurals ("chatbots"). */
-function has(text: string, keyword: string): boolean {
-  if (keyword.includes(" ") || keyword.length < 4) return text.includes(` ${keyword} `);
-  return new RegExp(` ${keyword.replace(/[$+]/g, "\\$&")}[a-z']{0,3} `).test(text);
+/** "email x or WhatsApp y", or null when no contact detail is set. */
+function contactWays(): string | null {
+  const { email, whatsappDisplay } = briefTargets();
+  const ways = [email ? `email ${email}` : null, whatsappDisplay ? `WhatsApp ${whatsappDisplay}` : null];
+  const set = ways.filter((way): way is string => way !== null);
+  return set.length ? set.join(" or ") : null;
 }
 
-type Topic = "external" | "chatbot" | "advanced" | "website" | "combo" | "maintenance" | "automation" | "leads";
-
-const topicKeywords: Record<Topic, string[]> = {
-  external: ["api", "apis", "token", "tokens", "subscription", "subscriptions", "hosting", "domain", "domains", "plugin", "plugins", "hidden", "external"],
-  chatbot: ["chatbot", "chat bot", "bot", "assistant"],
-  advanced: ["advanced", "whatsapp", "instagram", "custom chatbot", "integration", "integrations"],
-  website: ["website", "web site", "landing", "one page", "single page", "multi page", "shop", "store", "ecommerce", "catalogue", "catalog", "booking", "listing", "pages"],
-  combo: ["combo", "together", "bundle", "special offer"],
-  maintenance: ["maintenance", "maintain", "care", "monthly", "per month", "a month", "retainer", "after launch"],
-  automation: ["automation", "automate", "automations", "automating"],
-  leads: ["lead", "leads", "lead collection", "faq setup", "data setup"],
-};
-
-function topicsIn(text: string): Set<Topic> {
-  const found = new Set<Topic>();
-  for (const [topic, keywords] of Object.entries(topicKeywords) as [Topic, string[]][]) {
-    if (keywords.some((k) => has(text, k))) found.add(topic);
-  }
-  return found;
-}
-
-function pricingReply(text: string): AssistantReply {
-  const topics = topicsIn(text);
-
-  if (topics.has("external")) {
-    return { text: faqAnswer("external"), links: [pricingLink] };
-  }
-  if (topics.has("maintenance")) {
-    return {
-      text: `Every website includes 1 free month of maintenance after completion. After that: Website Maintenance ${planPrice("website-maintenance")}, Basic Chatbot Maintenance ${planPrice("chatbot-maintenance")}, or Care+ ${planPrice("care-plus")} (a chatbot is on one plan at a time). Plans cover small ongoing work, not unlimited development.`,
-      links: [{ label: "Maintenance plans", href: "/pricing#maintenance" }, startLink],
-    };
-  }
-  if (topics.has("combo") || (topics.has("chatbot") && topics.has("website"))) {
-    return {
-      text: `${comboOffer.label}: ${comboOffer.title} for ${comboPrice.toLowerCase()}, with 4 website revisions and 4 chatbot revisions. AI subscriptions, API and token usage, platform costs, paid plugins, hosting and domains are separate.`,
-      links: [{ label: "Ask about the combo", href: `/contact?package=${comboOffer.slug}#brief` }, pricingLink],
-    };
-  }
-  if (topics.has("leads")) {
-    return {
-      text: `${leadsAddOn.name} is an add-on, ${formatPrice(leadsAddOn.price)}. ${leadsAddOn.text}`,
-      links: [pricingLink, startLink],
-    };
-  }
-  if (topics.has("advanced")) {
-    return {
-      text: `Advanced AI chatbots are custom-priced, starting ${price("advanced-chatbot")} (${pricing.currency}), depending on the integrations and features you need. AI subscriptions, API and token costs are separate.`,
-      links: [{ label: "Ask about an advanced chatbot", href: "/contact?package=advanced-chatbot#brief" }, pricingLink],
-    };
-  }
-  if (topics.has("chatbot")) {
-    return {
-      text: `Basic AI chatbots start ${price("basic-chatbot")} (${pricing.currency}), depending on the setup. Advanced chatbots, for example on WhatsApp or Instagram, are custom-priced, starting ${price("advanced-chatbot")}. AI subscriptions, API and token costs are paid separately.`,
-      links: [{ label: "Get a chatbot", href: "/contact?package=basic-chatbot#brief" }, pricingLink],
-    };
-  }
-  if (topics.has("automation")) {
-    return {
-      text: "Automation is quoted per project: there are no fixed packages. Tell me what you’d like to automate and you’ll get an honest view of what’s possible, with a scope and a quote.",
-      links: [{ label: "Ask about automation", href: "/contact?package=automation#brief" }],
-    };
-  }
-  if (topics.has("website")) {
-    return {
-      text: `AI website development starts ${price("website")} (${pricing.currency}), depending on complexity, pages, features and design. It includes 3 revisions and 1 free month of maintenance after completion.`,
-      links: [{ label: "Get a quote", href: "/contact?package=website#brief" }, pricingLink],
-    };
-  }
-
+function contactReply(): AssistantReply {
+  const ways = contactWays();
   return {
-    text: `Starting prices in ${pricing.currency}: websites ${price("website")} · basic AI chatbots ${price("basic-chatbot")} · advanced chatbots custom, ${price("advanced-chatbot")} · automation quoted per project · website + chatbot combo: ${comboPrice.toLowerCase()}. You get a written quote before any work starts.`,
+    text: ways
+      ? `You can ${ways}. Or send a short project brief from the contact page: it takes about two minutes and opens in your own email or WhatsApp.`
+      : "Send a short project brief from the contact page: it takes about two minutes.",
+    links: [...contactLinks(), startLink],
+  };
+}
+
+function overviewReply(): AssistantReply {
+  return {
+    text: `Starting prices in ${pricing.currency}: websites ${price("website")} · basic AI chatbots ${price("basic-chatbot")} · advanced chatbots custom, ${price("advanced-chatbot")} · lead collection + data setup ${price("lead-setup")} · automation quoted per project · website + chatbot combo: ${comboPrice.toLowerCase()}. You get a written quote before any work starts.`,
     links: [pricingLink, startLink],
+  };
+}
+
+function websiteReply(): AssistantReply {
+  return {
+    text: `AI website development starts ${price("website")} (${pricing.currency}): anything from one focused landing page to a multi-page site with catalogues, listings or booking. The price depends on complexity, pages, features and design. It includes 3 revisions and 1 free month of maintenance after completion. Sandya Silks, an online saree boutique, is one example.`,
+    links: [
+      { label: "Get a website", href: "/contact?package=website#brief" },
+      { label: "See Sandya Silks", href: "/work/sandya-silks" },
+    ],
+  };
+}
+
+function chatbotReply(): AssistantReply {
+  return {
+    text: `Basic AI chatbots start ${price("basic-chatbot")} (${pricing.currency}): a chatbot on your website that answers from your own business information and points people to you when it can’t help. Advanced chatbots, for example on WhatsApp or Instagram or connected to your systems, are custom-priced, starting ${price("advanced-chatbot")}. AI subscriptions, API and token costs are paid separately.`,
+    links: [
+      { label: "Get a chatbot", href: "/contact?package=basic-chatbot#brief" },
+      { label: "See the Chandra Estates demo", href: "/work/chandra-estates" },
+    ],
+  };
+}
+
+function advancedReply(): AssistantReply {
+  return {
+    text: `Advanced AI chatbots are custom-priced, starting ${price("advanced-chatbot")} (${pricing.currency}). They can work on WhatsApp, Instagram or your website, collect leads, follow your business workflows and connect to other systems, depending on what we agree. AI subscriptions, API and token costs are separate.`,
+    links: [{ label: "Ask about an advanced chatbot", href: "/contact?package=advanced-chatbot#brief" }, pricingLink],
+  };
+}
+
+function leadsReply(): AssistantReply {
+  const lead = service("lead-setup");
+  return {
+    text: `${lead?.name ?? "Lead collection + data setup"} starts ${price("lead-setup")} (${pricing.currency}). ${lead?.description ?? ""} The final price depends on your requirements and complexity.`,
+    links: [{ label: "Ask about it", href: "/contact?package=lead-setup#brief" }, { label: "Service details", href: "/services#lead-setup" }],
+  };
+}
+
+function automationReply(): AssistantReply {
+  return {
+    text: "Automation is quoted per project: there are no fixed packages. Tell me what you’d like to automate and you’ll get an honest view of what’s possible, with a scope and a quote.",
+    links: [{ label: "Ask about automation", href: "/contact?package=automation#brief" }],
+  };
+}
+
+function comboReply(): AssistantReply {
+  return {
+    text: `${comboOffer.label}: ${comboOffer.title} for ${comboPrice.toLowerCase()}, with 4 website revisions and 4 chatbot revisions. AI subscriptions, API and token usage, platform costs, paid plugins, hosting and domains are separate.`,
+    links: [{ label: "Ask about the combo", href: `/contact?package=${comboOffer.slug}#brief` }, pricingLink],
+  };
+}
+
+function maintenanceReply(): AssistantReply {
+  return {
+    text: `Every website includes 1 free month of maintenance after completion. After that, plans are optional: Website Maintenance ${planPrice("website-maintenance")}, Basic Chatbot Maintenance ${planPrice("chatbot-maintenance")}, or Care+ ${planPrice("care-plus")} (a chatbot is on one plan at a time). Plans cover small ongoing work, not unlimited development.`,
+    links: [{ label: "Maintenance plans", href: "/pricing#maintenance" }, startLink],
   };
 }
 
@@ -132,135 +134,185 @@ function workReply(): AssistantReply {
   const lines = projects.map((p) => `${p.name}: ${p.line.replace(/\.$/, "")} (${p.kind.toLowerCase()})`);
   return {
     text: `Two recent projects, both live: ${lines.join("; ")}.`,
-    links: [
-      ...projects.map((p) => ({ label: p.name, href: `/work/${p.slug}` })),
-      { label: "All work", href: "/work" },
-    ],
+    links: [...projects.map((p) => ({ label: p.name, href: `/work/${p.slug}` })), { label: "All work", href: "/work" }],
   };
 }
 
-function contactReply(): AssistantReply {
-  const channels = contactChannels().filter((c) => c.id === "email" || c.id === "whatsapp");
-  return {
-    text:
-      channels.length > 0
-        ? `You can send a project brief from the contact page (it takes about two minutes), or message ${site.firstName} directly.`
-        : "The contact page has a short brief form. It takes about two minutes.",
-    links: [startLink, ...channels.map((c) => ({ label: c.label, href: c.href, external: true }))],
-  };
-}
-
-type Intent = {
+type Topic = {
   id: string;
   keywords: string[];
-  reply: (text: string) => AssistantReply;
+  reply: () => AssistantReply;
 };
 
-/** Order matters only for ties: more specific topics come first. */
-const intents: Intent[] = [
+/**
+ * On a tie the earlier topic wins, so the order matters: contact first, then
+ * what a question is about (revisions, time, payment...), then the subject it
+ * is asked about (website, chatbot...). "How long for a website?" is a
+ * timeline question. Price questions are routed separately (see answer()).
+ */
+const topics: Topic[] = [
   {
-    id: "pricing",
-    keywords: ["price", "pricing", "cost", "how much", "budget", "rate", "charge", "fee", "fees", "quote", "expensive", "cheap", "afford", "dollar", "dollars", "usd", "package", "plan", "plans"],
-    reply: pricingReply,
+    id: "contact",
+    keywords: ["contact", "contact you", "contact number", "reach", "reach you", "get in touch", "in touch", "email", "email address", "whatsapp", "whatsapp number", "whatsapp you", "on whatsapp", "phone", "phone number", "mobile", "mobile number", "number", "call", "call you", "talk", "talk to you", "speak", "message", "message you", "dm", "connect", "hire", "hire you", "how do i reach", "how can i reach", "your instagram", "instagram handle", "instagram page", "linkedin", "socials", "social media"],
+    reply: contactReply,
   },
   {
-    id: "combo",
-    keywords: ["combo", "special offer", "bundle", "website and chatbot", "website and a chatbot"],
-    reply: () => pricingReply(normalize("combo")),
-  },
-  {
-    id: "maintenance",
-    keywords: ["maintenance", "maintain", "care+", "care plus", "after launch", "updates", "monthly", "retainer", "look after"],
-    reply: () => ({ text: faqAnswer("maintenance"), links: [{ label: "Maintenance plans", href: "/pricing#maintenance" }] }),
-  },
-  {
-    id: "chatbot",
-    keywords: ["chatbot", "chat bot", "bot", "assistant", "botpress", "artificial intelligence", "faq bot", "whatsapp bot", "instagram bot"],
+    id: "bot",
+    keywords: ["are you a bot", "are you ai", "are you an ai", "are you human", "are you real", "real person", "a human", "chatgpt", "who am i talking to", "who am i speaking to", "is this ai", "is this a bot", "robot"],
     reply: () => ({
-      text: `${site.firstName} builds basic AI chatbots for websites (${price("basic-chatbot")}) and custom advanced chatbots that can work on WhatsApp, Instagram or with your business systems (${price("advanced-chatbot")}). They answer from the information you provide and point people to you when they can’t help. (I’m a simpler, rule-based helper that only knows this site.)`,
-      links: [
-        { label: "See the Chandra Estates demo", href: "/work/chandra-estates" },
-        { label: "Chatbot details", href: "/services#basic-chatbot" },
-      ],
+      text: `I’m a simple helper that answers from this site’s own pages: not an AI and not a person, and nothing you type is sent anywhere. For anything I can’t answer, contact ${site.name} directly${contactWays() ? `: ${contactWays()}` : " from the contact page"}.`,
+      links: [...contactLinks(), startLink],
     }),
   },
   {
-    id: "automation",
-    keywords: ["automation", "automate", "automations", "automating", "repetitive", "workflow automation"],
-    reply: () => pricingReply(normalize("automation")),
+    id: "refund",
+    keywords: ["refund", "refunds", "money back", "cancel", "cancellation", "cancelling", "change my mind", "stop the project"],
+    reply: () => ({
+      text: "You can cancel a project at any time by saying so in writing. You pay for the work completed and any expenses you approved; the rest, including any unused part of an advance, is refunded.",
+      links: [{ label: "Refund & Cancellation", href: "/refund-policy" }, { label: "Terms", href: "/terms" }],
+    }),
   },
   {
-    id: "website",
-    keywords: ["website", "web site", "landing", "landing page", "one page", "single page", "multi page", "pages", "ecommerce", "e commerce", "shop", "store", "catalogue", "catalog", "booking", "listings", "redesign"],
+    id: "revisions",
+    keywords: ["revision", "revisions", "change", "changes", "edit", "edits", "don't like", "dont like", "not happy", "redo", "feedback", "modify", "modifications"],
+    reply: () => ({ text: faqAnswer("revisions") }),
+  },
+  {
+    id: "time",
+    keywords: ["how long", "timeline", "time", "deadline", "days", "weeks", "fast", "quick", "quickly", "urgent", "asap", "when can", "turnaround", "delivery time", "how soon"],
+    reply: () => ({ text: faqAnswer("time"), links: [startLink] }),
+  },
+  {
+    id: "availability",
+    keywords: ["available", "availability", "taking projects", "new projects", "new clients", "free now", "busy", "booked", "capacity"],
     reply: () => ({
-      text: `AI website development covers anything from one focused landing page to a multi-page site with catalogues, listings or booking: ${price("website")}, depending on complexity, pages, features and design. Sandya Silks (an online saree boutique) is one example.`,
-      links: [
-        { label: "Website details", href: "/services#website" },
-        { label: "Get a quote", href: "/contact?package=website#brief" },
-      ],
+      text: site.available
+        ? `Yes: ${site.name} is taking new projects. Send a short brief and you’ll get a reply with questions or a written quote.`
+        : `${site.name} is fully booked right now, but you can still send a brief for a later start.`,
+      links: [startLink],
     }),
   },
   {
     id: "external",
-    keywords: ["subscription", "subscriptions", "api", "apis", "token", "tokens", "hosting", "host", "domain", "domains", "plugin", "plugins", "extra cost", "hidden", "external"],
+    keywords: ["subscription", "subscriptions", "api", "apis", "token", "tokens", "hosting", "host", "domain", "domains", "plugin", "plugins", "extra cost", "extra costs", "hidden", "hidden costs", "external"],
     reply: () => ({ text: faqAnswer("external"), links: [pricingLink] }),
   },
   {
-    id: "time",
-    keywords: ["how long", "timeline", "time", "deadline", "days", "weeks", "fast", "quick", "quickly", "urgent", "asap", "when", "turnaround"],
-    reply: () => ({ text: faqAnswer("time"), links: [startLink] }),
+    id: "payment",
+    keywords: ["payment", "payments", "pay", "paypal", "stripe", "upi", "invoice", "deposit", "advance", "installment", "instalment", "currency", "card", "wise", "bank", "bank transfer"],
+    reply: () => ({
+      text: `Prices are in ${pricing.currency}. The payment schedule is agreed in writing with your quote before any work starts, usually 50% in advance and 50% before handover. If a project is cancelled, the unused part of an advance is refunded.`,
+      links: [startLink, { label: "Refund & Cancellation", href: "/refund-policy" }],
+    }),
   },
   {
-    id: "work",
-    keywords: ["your work", "see your work", "portfolio", "example", "examples", "projects", "case study", "case studies", "sandya", "silks", "chandra", "estates", "previous work", "past work", "samples", "show me"],
-    reply: workReply,
+    id: "maintenance",
+    keywords: ["maintenance", "maintain", "maintaining", "care+", "care plus", "after launch", "updates", "update my site", "monthly", "per month", "retainer", "look after", "support after", "ongoing support"],
+    reply: maintenanceReply,
+  },
+  {
+    id: "discount",
+    keywords: ["discount", "discounts", "coupon", "cheaper", "negotiate", "lower price", "best price", "student discount", "deal"],
+    reply: () => ({
+      text: `The prices shown are starting prices: the final price depends on what you need, and you get a written quote before any work starts. The current special offer is the ${comboOffer.title} combo: ${comboPrice.toLowerCase()}.`,
+      links: [pricingLink, startLink],
+    }),
   },
   {
     id: "process",
-    keywords: ["process", "steps", "how does it work", "how do you work", "how it works", "workflow", "start", "begin", "get started", "next step"],
+    keywords: ["process", "steps", "how does it work", "how do you work", "how it works", "workflow", "start", "begin", "get started", "next step", "next steps", "procedure", "what happens"],
     reply: () => ({
       text: `Seven stages: ${processSteps.map((s) => s.title).join(", ")}. The plan comes with an estimated cost and delivery time, and nothing is built until you agree to it. It starts with a short brief on the contact page.`,
       links: [startLink, { label: "How We Work", href: "/#how-we-work" }],
     }),
   },
   {
-    id: "contact",
-    keywords: ["contact", "email", "mail", "whatsapp", "phone", "call", "hire", "talk", "reach", "message", "speak", "meeting"],
-    reply: contactReply,
-  },
-  {
-    id: "international",
-    keywords: ["international", "abroad", "country", "countries", "usa", "uk", "europe", "canada", "australia", "dubai", "remote", "remotely", "timezone", "time zone", "overseas", "outside", "worldwide"],
-    reply: () => ({ text: faqAnswer("international"), links: [startLink] }),
-  },
-  {
-    id: "payment",
-    keywords: ["payment", "pay", "paypal", "stripe", "upi", "invoice", "deposit", "advance", "currency", "refund", "wise", "bank"],
-    reply: () => ({
-      text: `Prices are quoted in ${pricing.currency}. The payment schedule is agreed in writing with your quote before any work starts, for example 50% in advance and 50% before handover.`,
-      links: [startLink, { label: "Refund & Cancellation", href: "/refund-policy" }],
-    }),
-  },
-  {
-    id: "revisions",
-    keywords: ["revision", "revisions", "change", "changes", "edit", "edits", "don't like", "dont like", "not happy", "redo", "feedback"],
-    reply: () => ({ text: faqAnswer("revisions") }),
-  },
-  {
     id: "ownership",
-    keywords: ["own", "ownership", "code", "source", "transfer"],
+    keywords: ["own", "ownership", "source code", "the code", "transfer", "rights", "copyright"],
     reply: () => ({ text: faqAnswer("ownership") }),
   },
   {
     id: "provide",
-    keywords: ["provide", "need from me", "content", "logo", "photos", "pictures", "images", "copy", "materials", "prepare"],
+    keywords: ["need from me", "what do i need", "what do you need", "what should i send", "what should i provide", "what to provide", "my logo", "my photos", "my content", "materials", "prepare"],
     reply: () => ({ text: faqAnswer("provide"), links: [startLink] }),
   },
   {
-    id: "tech",
-    keywords: ["tech", "stack", "technology", "technologies", "framework", "react", "next", "nextjs", "tailwind", "typescript", "wordpress", "shopify", "wix", "webflow", "framer", "python", "fastapi", "supabase", "database"],
+    id: "international",
+    keywords: ["international", "abroad", "country", "countries", "other countries", "usa", "uk", "europe", "canada", "australia", "dubai", "remote", "remotely", "timezone", "time zone", "overseas", "worldwide", "where are you", "where are you based", "location", "located", "based"],
+    reply: () => ({ text: faqAnswer("international"), links: [startLink] }),
+  },
+  {
+    id: "privacy",
+    keywords: ["privacy", "private", "personal data", "my data", "cookies", "cookie", "tracking", "analytics", "gdpr"],
     reply: () => ({
-      text: `Recent projects use ${capabilities.map((group) => group.items.slice(0, 4).join(", ")).join("; ")}. If your project needs a particular platform, mention it in your brief.`,
+      text: "This site sets no cookies and runs no analytics. The only thing it saves in your browser is your light or dark theme choice. The project brief opens in your own email or WhatsApp, and this helper runs entirely in your browser.",
+      links: [{ label: "Privacy Policy", href: "/privacy" }],
+    }),
+  },
+  {
+    id: "legal",
+    keywords: ["terms", "conditions", "terms and conditions", "contract", "agreement", "policy", "policies", "legal"],
+    reply: () => ({
+      text: "The general terms, the privacy policy and the refund and cancellation policy are below. Your written quote or project agreement sets out the details of each project.",
+      links: site.legal.map((item) => ({ label: item.label, href: item.href })),
+    }),
+  },
+  {
+    id: "leads",
+    keywords: ["lead", "leads", "lead collection", "collect leads", "collect enquiries", "enquiries", "inquiries", "data setup", "faq", "faq setup", "custom faq", "business faq", "knowledge base", "business information"],
+    reply: leadsReply,
+  },
+  {
+    id: "combo",
+    keywords: ["combo", "special offer", "bundle", "website and chatbot", "website and a chatbot", "website with chatbot", "website with a chatbot", "website + chatbot", "both together"],
+    reply: comboReply,
+  },
+  {
+    id: "advanced",
+    keywords: ["advanced", "advanced chatbot", "whatsapp", "whatsapp bot", "whatsapp chatbot", "instagram", "instagram bot", "instagram chatbot", "integration", "integrations", "crm", "multi platform", "custom chatbot"],
+    reply: advancedReply,
+  },
+  {
+    id: "chatbot",
+    keywords: ["chatbot", "bot", "bots", "ai assistant", "ai chat", "botpress", "artificial intelligence", "faq bot", "answer questions", "answers questions", "customer support"],
+    reply: chatbotReply,
+  },
+  {
+    id: "automation",
+    keywords: ["automation", "automate", "automations", "automating", "repetitive", "workflow automation", "zapier", "save time"],
+    reply: automationReply,
+  },
+  {
+    id: "website",
+    keywords: ["website", "landing", "landing page", "one page", "single page", "multi page", "ecommerce", "e commerce", "online store", "shop", "store", "catalogue", "catalog", "booking", "listings", "redesign", "web design", "web development", "portfolio site", "blog"],
+    reply: websiteReply,
+  },
+  {
+    id: "other",
+    keywords: ["app", "apps", "mobile app", "android", "ios", "iphone app", "play store", "app store", "logo design", "graphic design", "branding", "video editing", "social media management", "marketing", "ads"],
+    reply: () => ({
+      text: `${site.name} focuses on websites, AI chatbots, lead collection and automation. For anything else, such as an app or a logo, describe it in a short brief and you’ll get an honest answer about whether it’s a fit.`,
+      links: [{ label: "Services", href: "/services" }, startLink],
+    }),
+  },
+  {
+    id: "services",
+    keywords: ["services", "service", "what do you do", "what can you do", "what do you offer", "what you offer", "offer", "offerings", "help with", "can you help", "what do you build", "what can you build", "what do you make"],
+    reply: () => ({
+      text: `${site.name} offers ${services.map((s) => `${s.title} (${formatPrice(s.price).toLowerCase()})`).join(", ")}, plus the ${comboOffer.title} combo (${comboPrice.toLowerCase()}).`,
+      links: [{ label: "Services", href: "/services" }, pricingLink],
+    }),
+  },
+  {
+    id: "work",
+    keywords: ["your work", "see your work", "portfolio", "example", "examples", "projects", "case study", "case studies", "sandya", "silks", "chandra", "estates", "previous work", "past work", "samples", "show me", "demo", "clients"],
+    reply: workReply,
+  },
+  {
+    id: "tech",
+    keywords: ["tech", "stack", "technology", "technologies", "framework", "tools", "react", "nextjs", "next js", "tailwind", "typescript", "wordpress", "shopify", "wix", "webflow", "framer", "python", "fastapi", "supabase", "database"],
+    reply: () => ({
+      text: `Recent projects use ${capabilities.map((group) => group.items.slice(0, 4).join(", ")).join("; ")}, and more. If your project needs a particular platform, mention it in your brief.`,
       links: [{ label: "About", href: "/about" }],
     }),
   },
@@ -270,55 +322,150 @@ const intents: Intent[] = [
     reply: () => ({ text: faqAnswer("promises") }),
   },
   {
-    id: "who",
-    keywords: ["who are you", "who is", "about you", "yourself", "abhiram", "experience", "background", "freelancer", "team", "agency", "pixel studios", "pixel studio", "your studio", "founder", "who runs", "who built", "who made"],
+    id: "experiments",
+    keywords: ["experiments", "experiment", "lab", "playground", "animations", "animation", "effects", "interactions"],
     reply: () => ({
-      text: `${site.name} is the one-person studio of ${site.founder}. ${site.firstName} designs and builds websites, AI chatbots and automations for small businesses, and handles every project personally, from the first conversation to launch day.`,
-      links: [{ label: "About", href: "/about" }],
+      text: "The Experiments page has small interface ideas you can try: a magnetic button, rolling labels, a tilt card, a hover reveal and a drag-to-reorder list. Every one works with a keyboard and respects reduced motion.",
+      links: [{ label: "Open Experiments", href: "/experiments" }],
     }),
   },
   {
+    id: "who",
+    keywords: ["who are you", "about you", "about pixel studios", "yourself", "team", "agency", "freelancer", "company", "studio", "pixel studios", "your studio", "who runs", "who built", "who made", "founder", "owner", "your name", "experience"],
+    reply: () => ({
+      text: `${site.name} is a one-person studio: websites, AI chatbots and automations for small businesses, all designed and built by one person, from the first conversation to launch day and the support after it.`,
+      links: [{ label: "About", href: "/about" }, { label: "See the work", href: "/work" }],
+    }),
+  },
+  {
+    id: "pricing",
+    keywords: ["price", "prices", "pricing", "cost", "costs", "how much", "budget", "rate", "rates", "charge", "fee", "fees", "quote", "quotation", "expensive", "cheap", "afford", "dollar", "dollars", "usd", "rupees", "inr", "package", "packages", "starting price"],
+    reply: overviewReply,
+  },
+  {
     id: "greeting",
-    keywords: ["hi", "hello", "hey", "hola", "namaste", "good morning", "good afternoon", "good evening", "yo"],
+    keywords: ["hi", "hello", "hey", "hola", "namaste", "good morning", "good afternoon", "good evening", "yo", "hii", "helo"],
     reply: () => greeting,
   },
   {
     id: "thanks",
-    keywords: ["thanks", "thank you", "thx", "ty", "great", "cool", "awesome", "perfect", "ok", "okay", "nice", "bye"],
+    keywords: ["thanks", "thank you", "thx", "ty", "great", "cool", "awesome", "perfect", "ok", "okay", "nice", "bye", "goodbye", "see you"],
     reply: () => ({
-      text: "You’re welcome! Whenever you’re ready, the contact page takes about two minutes.",
-      links: [startLink],
+      text: `You’re welcome! Anything else? You can also reach ${site.name} directly${contactWays() ? `: ${contactWays()}` : " from the contact page"}.`,
+      links: [...contactLinks(), startLink],
     }),
   },
 ];
 
-const fallback: AssistantReply = {
-  text: `Sorry, I can only answer questions about this site: services, prices, timelines and how projects work. For anything else, send a message and ${site.firstName} will reply personally.`,
-  links: [startLink],
-};
+/** Topics that answer a price question about themselves ("how much is a chatbot?"). */
+const PRICED = new Set(["maintenance", "discount", "external", "payment", "leads", "combo", "advanced", "chatbot", "automation", "website"]);
 
-/** Picks the best-matching intent. Phrases count double; ties go to the earlier intent. */
+function fallback(): AssistantReply {
+  const ways = contactWays();
+  return {
+    text: `I’m not sure I understood that. I can help with services, prices, timelines, past work and how to get in touch.${ways ? ` You can also ask ${site.name} directly: ${ways}.` : ""}`,
+    links: [...contactLinks(), startLink],
+  };
+}
+
+/** Lowercase, shorthand expanded, letters/numbers/$/+ and single spaces only, padded with spaces. */
+export function normalize(input: string): string {
+  let text = input.toLowerCase().replace(/[’‘`]/g, "'");
+  const shorthand: Array<[RegExp, string]> = [
+    [/\b(your|ur|yr|ph|phone|mob|mobile|contact|whatsapp|wa|cell)\s*no\b\.?/g, "$1 number"],
+    [/\bwhats\s*app\b|\bwa\b/g, "whatsapp"],
+    [/\be-?mail\s*id\b|\bmail\s*id\b|\bgmail\b|\be-mail\b/g, "email"],
+    [/\bchat[\s-]bot/g, "chatbot"],
+    [/\bweb\s+site/g, "website"],
+    [/\binsta\b|\bigram\b/g, "instagram"],
+    [/\bu\b/g, "you"],
+    [/\br\b/g, "are"],
+    [/\bur\b|\byr\b/g, "your"],
+    [/\bpls\b|\bplz\b/g, "please"],
+    [/\bwhats\b/g, "what is"],
+    [/\bwat\b|\bwht\b/g, "what"],
+    [/\bhw\b/g, "how"],
+    [/\bnum\b|\bnmbr\b|\bnumbr\b/g, "number"],
+    [/\bmob\b/g, "mobile"],
+    [/\bph\b/g, "phone"],
+  ];
+  for (const [pattern, replacement] of shorthand) text = text.replace(pattern, replacement);
+  return ` ${text.replace(/[^a-z0-9$'+ ]+/g, " ").replace(/\s+/g, " ").trim()} `;
+}
+
+/** Edit distance with swapped letters counting once ("contcat" is 1 from "contact"). */
+function distance(a: string, b: string): number {
+  const rows = a.length + 1;
+  const cols = b.length + 1;
+  const d = Array.from({ length: rows }, (_, i) => Array.from({ length: cols }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i < rows; i += 1) {
+    for (let j = 1; j < cols; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+/**
+ * How well one keyword matches: a phrase 3 (its last word may be plural), a whole word 1, the word with an
+ * ending ("chatbots", "cancelled") 0.8, a small typo ("contcat") 0.6, else 0.
+ * Words under 4 letters must match exactly; typos only count from 5 letters.
+ */
+function match(text: string, tokens: string[], keyword: string): number {
+  if (keyword.includes(" ")) return text.includes(` ${keyword} `) || text.includes(` ${keyword}s `) ? 3 : 0;
+  if (text.includes(` ${keyword} `)) return 1;
+  if (keyword.length < 4) return 0;
+  let best = 0;
+  for (const token of tokens) {
+    if (token.startsWith(keyword) && token.length - keyword.length <= 3) best = Math.max(best, 0.8);
+    else if (keyword.length >= 5 && token.length >= 4 && Math.abs(token.length - keyword.length) <= 2) {
+      if (distance(token, keyword) <= (keyword.length >= 8 ? 2 : 1)) best = Math.max(best, 0.6);
+    }
+  }
+  return best;
+}
+
+// Channel names ask for contact details ("your whatsapp?"), unless the
+// question is about a bot on that channel ("a bot for my WhatsApp business").
+const CHANNEL_WORDS = new Set(["whatsapp", "whatsapp number", "whatsapp you", "on whatsapp", "your instagram", "instagram handle", "instagram page", "linkedin", "socials", "social media"]);
+const BOT_WORDS = /\b(chatbot|chatbots|bot|bots|assistant)\b/;
+
+function score(text: string, tokens: string[], topic: Topic): number {
+  const aboutBots = topic.id === "contact" && BOT_WORDS.test(text);
+  let total = 0;
+  for (const keyword of topic.keywords) {
+    if (aboutBots && CHANNEL_WORDS.has(keyword)) continue;
+    total += match(text, tokens, keyword);
+  }
+  return total;
+}
+
+/** Picks the best-matching topic for what the visitor typed. */
 export function answer(input: string): AssistantReply {
   const text = normalize(input);
-  if (text.trim().length === 0) return fallback;
+  const tokens = text.trim().split(" ").filter(Boolean);
+  if (tokens.length === 0) return fallback();
 
-  let best: Intent | null = null;
-  let bestScore = 0;
-  for (const intent of intents) {
-    let score = 0;
-    for (const keyword of intent.keywords) {
-      if (has(text, keyword)) score += keyword.includes(" ") ? 2 : 1;
+  const scores = topics.map((topic) => score(text, tokens, topic));
+  const bestOf = (allowed: (topic: Topic) => boolean) => {
+    let best = -1;
+    for (let i = 0; i < topics.length; i += 1) {
+      if (scores[i] > 0 && allowed(topics[i]) && (best === -1 || scores[i] > scores[best])) best = i;
     }
-    if (score > bestScore) {
-      best = intent;
-      bestScore = score;
-    }
+    return best;
+  };
+
+  // A price question ("how much is a chatbot?") is answered by the thing it
+  // is about, whose reply starts with its price; with nothing more specific,
+  // by the price overview.
+  const pricingScore = scores[topics.findIndex((topic) => topic.id === "pricing")];
+  if (pricingScore > 0) {
+    const priced = bestOf((topic) => PRICED.has(topic.id));
+    return priced === -1 ? overviewReply() : topics[priced].reply();
   }
 
-  // A price question about one service is still a price question.
-  if (best && best.id !== "pricing" && intents[0].keywords.some((k) => has(text, k))) {
-    return pricingReply(text);
-  }
-
-  return best ? best.reply(text) : fallback;
+  const best = bestOf(() => true);
+  return best === -1 ? fallback() : topics[best].reply();
 }

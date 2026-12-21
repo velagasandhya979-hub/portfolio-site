@@ -12,8 +12,9 @@ export const metadata: Metadata = pageMetadata({
 
 /**
  * Plain-language privacy notice. Every statement here describes how the site
- * is actually built (no cookies, storage, analytics or third-party requests;
- * the CSP in next.config.ts blocks those anyway). If you add analytics, a
+ * is actually built (no cookies, analytics or third-party requests, and
+ * nothing stored but the light/dark choice; the CSP in next.config.ts blocks
+ * the rest anyway). If you add analytics, a
  * form that posts to a server, or an embedded chatbot, update this page first.
  */
 export default function PrivacyPage() {
@@ -26,9 +27,10 @@ export default function PrivacyPage() {
     >
       <LegalBlock id="collects" title="What this site collects">
         <p>
-          Nothing on its own. It keeps nothing in your browser&rsquo;s storage and runs no analytics,
-          advertising or tracking code. Fonts and images load from this site&rsquo;s own server, not
-          from other companies.
+          Nothing about you. It runs no analytics, advertising or tracking code, and fonts and
+          images load from this site&rsquo;s own server, not from other companies. The only thing it
+          saves in your browser is your light or dark theme, if you choose one with the switch at the
+          top of the page. That setting stays on your device and is never sent anywhere.
         </p>
       </LegalBlock>
 

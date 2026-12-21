@@ -5,21 +5,15 @@
 
 export const site = {
   name: "Pixel Studios",
-  /** The person behind the studio: footer, About page and structured data. */
-  founder: "V. Abhiram",
-  /** Used in conversational copy ("message Abhiram"). */
-  firstName: "Abhiram",
-  /** The brand line: page titles, footer, share image and client documents. */
+  /** The brand line: page titles, hero, footer, share image and client documents. */
   tagline: "Build. Automate. Grow.",
   /** The four services in a few words: share image and its alt text. */
   offer: "AI Websites, Chatbots & Automation",
-  headline: "Turning ideas into digital reality.",
+  /** What the studio does, in one plain line: hero and footer. */
+  pitch: "Websites, AI chatbots and automation for small businesses.",
   /** For search results and link previews (about 150 characters). */
   description:
-    "AI website development, AI chatbots and automation for small businesses, by V. Abhiram. Clear starting prices and a written quote before any work starts.",
-  /** The first paragraph of the home page. */
-  intro:
-    "I’m Abhiram, founder of Pixel Studios. I design and build websites, AI chatbots and automations for small businesses, from the first conversation to launch day and the support after it.",
+    "AI website development, AI chatbots and automation for small businesses. Clear starting prices and a written quote before any work starts.",
   /** Shows "Taking new projects" in the hero. Set to false when you're fully booked. */
   available: true,
   nav: [
@@ -28,7 +22,8 @@ export const site = {
     { label: "Services", href: "/services", index: "03" },
     { label: "Pricing", href: "/pricing", index: "04" },
     { label: "About", href: "/about", index: "05" },
-    { label: "Contact", href: "/contact", index: "06" },
+    { label: "Experiments", href: "/experiments", index: "06" },
+    { label: "Contact", href: "/contact", index: "07" },
   ],
   legal: [
     { label: "Terms & Conditions", href: "/terms" },
@@ -54,16 +49,6 @@ export const legal = {
 } as const;
 
 /**
- * Splits the headline before its last two words, which are set in the accent
- * colour: "Turning ideas into" + "digital reality.".
- */
-export function headlineParts(headline: string): [string, string] {
-  const words = headline.trim().split(/\s+/);
-  if (words.length < 3) return [headline, ""];
-  return [words.slice(0, -2).join(" "), words.slice(-2).join(" ")];
-}
-
-/**
  * ---------------------------------------------------------------------
  * CONTACT DETAILS — fill these in, nothing else needs to change.
  * ---------------------------------------------------------------------
@@ -72,14 +57,15 @@ export function headlineParts(headline: string): [string, string] {
  * to every visitor's browser.
  *
  *   email      "name@yourdomain.com"
- *   whatsapp   digits only, with country code, e.g. "919876543210"
+ *   whatsapp   with the country code, written the way it should be shown,
+ *              e.g. "+91 98765 43210" (links use the digits only)
  *   linkedin   full https URL of your profile
  *   github     full https URL of your profile
  *   instagram  full https URL of your profile
  */
 export const contact = {
   email: "pixelstudios.service@gmail.com",
-  whatsapp: "916303325044",
+  whatsapp: "+91 6303325044",
   linkedin: "",
   github: "",
   instagram: "",
@@ -98,6 +84,19 @@ export type ContactChannel = {
 // never add mailto: parameters such as extra recipients.
 const EMAIL_PATTERN =
   /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+/**
+ * A WhatsApp number as written ("+91 6303325044"): digits for the wa.me link,
+ * and the text to show. Only digits, spaces, dashes and one leading "+" are
+ * accepted, with 8 to 15 digits, so a mistyped value never becomes a link.
+ */
+function whatsappNumber(value: string): { digits: string; display: string } | null {
+  const raw = value.trim();
+  if (!/^\+?[\d -]+$/.test(raw)) return null;
+  const digits = raw.replace(/\D/g, "");
+  if (!/^\d{8,15}$/.test(digits)) return null;
+  return { digits, display: raw.startsWith("+") ? raw : `+${raw}` };
+}
 
 /** Accepts only https URLs: guards against javascript: / data: values. */
 function safeHttpsUrl(value: string): string | null {
@@ -123,12 +122,13 @@ export function contactChannels(): ContactChannel[] {
     });
   }
 
-  if (/^\d{8,15}$/.test(contact.whatsapp)) {
+  const whatsapp = whatsappNumber(contact.whatsapp);
+  if (whatsapp) {
     channels.push({
       id: "whatsapp",
       label: "WhatsApp",
-      display: `+${contact.whatsapp}`,
-      href: `https://wa.me/${contact.whatsapp}`,
+      display: whatsapp.display,
+      href: `https://wa.me/${whatsapp.digits}`,
       external: true,
     });
   }
@@ -157,11 +157,14 @@ export function contactChannels(): ContactChannel[] {
 
 /**
  * The validated email address and WhatsApp number the contact form sends
- * briefs to. null when the field is empty or invalid.
+ * briefs to: the WhatsApp digits for links and the number as written for
+ * text. null when a field is empty or invalid.
  */
-export function briefTargets(): { email: string | null; whatsapp: string | null } {
+export function briefTargets(): { email: string | null; whatsapp: string | null; whatsappDisplay: string | null } {
+  const whatsapp = whatsappNumber(contact.whatsapp);
   return {
     email: EMAIL_PATTERN.test(contact.email) ? contact.email : null,
-    whatsapp: /^\d{8,15}$/.test(contact.whatsapp) ? contact.whatsapp : null,
+    whatsapp: whatsapp?.digits ?? null,
+    whatsappDisplay: whatsapp?.display ?? null,
   };
 }
