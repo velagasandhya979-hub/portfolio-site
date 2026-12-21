@@ -77,7 +77,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <main id="main" className="flex-1">
-      <Section tone="sand" className="border-b rule">
+      <Section tone="alt" className="border-b rule">
         <header className="wrap pb-14 pt-14 sm:pb-16 sm:pt-20">
           <p className="eyebrow rise flex items-center gap-3">
             <Link href="/work" className="underline-offset-4 hover:underline">
@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </header>
       </Section>
 
-      <Section tone="paper" className="pt-14 sm:pt-20">
+      <Section tone="base" className="pt-14 sm:pt-20">
         <div className="wrap">
           <Reveal>
             <div className="relative sm:pb-16 sm:pr-16">
@@ -152,7 +152,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </Section>
 
-      <Section tone="sand" aria-labelledby="screens-title" className="section-y">
+      <Section tone="alt" aria-labelledby="screens-title" className="section-y">
         <div className="wrap">
           <Reveal>
             <p className="eyebrow">Screens</p>
@@ -186,7 +186,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </Section>
 
-      <Section tone="paper" aria-labelledby="built-title" className="section-y">
+      <Section tone="base" aria-labelledby="built-title" className="section-y">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <h2 id="built-title" className="eyebrow">
@@ -202,7 +202,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <h2 className="eyebrow">Built with</h2>
             <ul className="mt-6 flex flex-wrap gap-2.5">
               {project.stack.map((tech) => (
-                <li key={tech} className="rounded-md border border-ash px-3.5 py-2 text-sm font-semibold">
+                <li key={tech} className="rounded-md border border-line px-3.5 py-2 text-sm font-semibold">
                   {tech}
                 </li>
               ))}
@@ -213,12 +213,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       <ContactCta
         title="Want something similar?"
-        text={`Tell me about your business and I’ll come back with a fixed quote for a site like ${project.name}.`}
+        text={`Tell me about your business and I’ll come back with a written quote for a site like ${project.name}.`}
         href={`/contact?package=${project.similar}#brief`}
       />
 
       <nav aria-label="Next project">
-        <Section tone="sand">
+        <Section tone="alt">
           <Link
             href={`/work/${next.slug}`}
             className="group wrap flex items-center justify-between gap-6 py-14 sm:py-20"

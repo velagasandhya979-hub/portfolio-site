@@ -64,13 +64,13 @@ export default function ExperimentsPage() {
       />
 
       <Lab
-        tone="paper"
+        tone="base"
         index="01"
         category="Buttons"
         title="Magnetic button"
         note="The button drifts toward your mouse and springs back. Keyboard and touch use it as a normal link."
       >
-        <div className="flex min-h-56 items-center justify-center rounded-xl border border-ash bg-sand">
+        <div className="flex min-h-56 items-center justify-center rounded-xl border border-line bg-raised">
           <Magnetic>
             <ButtonLink href="/contact" arrow>
               Start a project
@@ -80,18 +80,18 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="sand"
+        tone="alt"
         index="02"
         category="Text"
         title="Rolling labels"
         note="Hover or focus a link and its label rolls up while a copy slides in. Screen readers hear it once."
       >
         <ul className="flex flex-col border-t rule">
-          {["Websites", "Landing pages", "AI chatbots", "Say hello"].map((label) => (
+          {["Websites", "AI chatbots", "Automation", "Say hello"].map((label) => (
             <li key={label} className="border-b rule">
               <Link
                 href="/contact"
-                className="roll-host flex items-center justify-between py-5 text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold leading-none tracking-tight transition-colors duration-200 hover:text-stone"
+                className="roll-host flex items-center justify-between py-5 text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold leading-none tracking-tight transition-colors duration-200 hover:text-muted"
               >
                 <TextRoll>{label}</TextRoll>
                 <span aria-hidden="true" className="text-2xl">&rarr;</span>
@@ -102,7 +102,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="paper"
+        tone="base"
         index="03"
         category="Cards"
         title="Tilt card"
@@ -112,7 +112,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="sand"
+        tone="alt"
         index="04"
         category="Effects"
         title="Hover mask reveal"
@@ -122,7 +122,7 @@ export default function ExperimentsPage() {
       </Lab>
 
       <Lab
-        tone="paper"
+        tone="base"
         index="05"
         category="Interactive"
         title="Drag to reorder"

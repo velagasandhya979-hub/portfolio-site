@@ -34,7 +34,7 @@ export function Spotlight() {
     <div
       onPointerMove={onMove}
       onPointerLeave={leave}
-      className="relative min-h-64 overflow-hidden rounded-xl border border-ash bg-sand text-ink sm:min-h-80"
+      className="relative min-h-64 overflow-hidden rounded-xl border border-line bg-raised text-fg sm:min-h-80"
     >
       <p className={textClass}>{words}</p>
       <motion.p

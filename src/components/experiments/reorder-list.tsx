@@ -19,7 +19,7 @@ export function ReorderList({ initial }: { initial: string[] }) {
   };
 
   const buttonClass =
-    "grid size-9 cursor-pointer place-items-center rounded-md bg-ink text-paper transition-colors duration-200 hover:bg-ember hover:text-ink disabled:cursor-not-allowed disabled:bg-ash disabled:text-stone";
+    "grid size-9 cursor-pointer place-items-center rounded-md bg-fg text-surface transition-colors duration-200 hover:bg-ember hover:text-ink disabled:cursor-not-allowed disabled:bg-line disabled:text-muted";
 
   return (
     <Reorder.Group
@@ -35,10 +35,10 @@ export function ReorderList({ initial }: { initial: string[] }) {
           key={item}
           value={item}
           whileDrag={{ scale: 1.02 }}
-          className="flex cursor-grab items-center justify-between gap-4 rounded-lg border border-ash bg-paper px-5 py-4 text-ink active:cursor-grabbing"
+          className="flex cursor-grab items-center justify-between gap-4 rounded-lg border border-line bg-raised px-5 py-4 text-fg active:cursor-grabbing"
         >
           <span className="text-lg font-semibold tracking-tight">
-            <span className="mr-3 font-mono text-xs font-medium text-stone">
+            <span className="mr-3 font-mono text-xs font-medium text-muted">
               {String(i + 1).padStart(2, "0")}
             </span>
             {item}

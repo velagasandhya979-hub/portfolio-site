@@ -41,35 +41,25 @@ export function LogoMark({ className, title }: LogoMarkProps) {
   );
 }
 
-type LogoProps = {
-  /** "dark" for light backgrounds (ink), "light" for ink backgrounds (paper). The pixels are always ember. */
-  tone?: "dark" | "light";
-  className?: string;
-};
-
 /**
  * Horizontal lockup: the mark beside "PIXEL" over "STUDIOS". The two lines
- * are tracked to the same width (measured in Geist), echoing the stacked
- * wordmark of the original logo. It is decorative: the link around it
+ * are tracked to the same width (measured in Instrument Sans), echoing the stacked
+ * wordmark of the original logo. Its colours follow the band and the theme
+ * (the pixels are always ember). It is decorative: the link around it
  * carries the accessible name.
  */
-export function Logo({ tone = "dark", className = "" }: LogoProps) {
-  const dark = tone === "dark";
-
+export function Logo({ className = "" }: { className?: string }) {
   return (
     <span aria-hidden="true" className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark className={`h-8 w-auto shrink-0 ${dark ? "text-ink" : "text-paper"}`} />
+      <LogoMark className="h-8 w-auto shrink-0 text-fg" />
       <span className="flex flex-col gap-[0.35rem] leading-none">
-        <span
-          data-logo-line="top"
-          className={`mr-[-0.16em] text-[1.375rem] font-bold tracking-[0.16em] ${dark ? "text-ink" : "text-paper"}`}
-        >
+        <span data-logo-line="top" className="mr-[-0.16em] text-[1.375rem] font-bold tracking-[0.16em] text-fg">
           PIXEL
         </span>{" "}
         {/* The space keeps the text "PIXEL STUDIOS", matching the link's name. */}
         <span
           data-logo-line="bottom"
-          className={`mr-[-0.43em] pl-px text-[0.6875rem] font-medium tracking-[0.43em] ${dark ? "text-stone" : "text-ash"}`}
+          className="mr-[-0.438em] pl-px text-[0.6875rem] font-medium tracking-[0.438em] text-muted"
         >
           STUDIOS
         </span>

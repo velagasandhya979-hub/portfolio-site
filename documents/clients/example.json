@@ -1,0 +1,65 @@
+{
+  "_note": "Made-up example. Copy it to documents/clients/<client>.json (git ignores those copies), replace every value, then run: npm run docs -- documents/clients/<client>.json. Update AMOUNT_RECEIVED after each payment, and each STATUS as a document moves on (draft, sent, approved, completed, archived).",
+  "PROJECT_REF": "PS-2026-001",
+  "CLIENT_NAME": "Jordan Example",
+  "CLIENT_BUSINESS": "Example Bakery",
+  "CLIENT_EMAIL": "jordan@example.com",
+  "CLIENT_BILLING_ADDRESS": "12 Example Street, Example City",
+  "PROJECT_NAME": "Example Bakery website and FAQ chatbot",
+  "SERVICE_TYPE": "Website + AI Chatbot (special combo offer)",
+  "PROJECT_DESCRIPTION": "A four-page website with an AI chatbot that answers questions about opening hours, orders and delivery.",
+  "QUOTE_REF": "PS-2026-001-Q1",
+  "AGREEMENT_DATE": "10 December 2026",
+  "ESTIMATED_COMPLETION": "15 January 2027",
+  "PROJECT_TOTAL": 450,
+  "AMOUNT_RECEIVED": 225,
+  "DELIVERABLES": [
+    {
+      "deliverable": "Website",
+      "description": "Home, Menu, About and Contact pages, responsive on phones, tablets and desktops",
+      "status": "Delivered"
+    },
+    {
+      "deliverable": "AI chatbot",
+      "description": "Website chatbot set up with the bakery's FAQs, menu and delivery information",
+      "status": "Delivered"
+    },
+    {
+      "deliverable": "Revisions",
+      "description": "4 website revisions and 4 chatbot revisions",
+      "status": "Completed"
+    }
+  ],
+  "SUBMISSION_DATE": "1 December 2026",
+  "INVOICE_NUMBER": "PS-2026-001-INV-02",
+  "INVOICE_DATE": "10 January 2027",
+  "DUE_DATE": "17 January 2027",
+  "INVOICE_ITEMS": [
+    {
+      "description": "Website + AI chatbot combo: final 50%, due before handover",
+      "quantity": 1,
+      "amount": 225
+    }
+  ],
+  "TAX_RATE_PERCENT": 0,
+  "COMPLETION_DATE": "15 January 2027",
+  "HANDOVER_WEBSITE": "https://example.com",
+  "HANDOVER_SOURCE_FILES": "Shared as a ZIP file and a private GitHub repository",
+  "HANDOVER_ADMIN_ACCESS": "Client made owner of the hosting and chatbot accounts on 15 January 2027",
+  "HANDOVER_SETUP": "Setup guide included with the source files",
+  "HANDOVER_THIRD_PARTY": "Hosting and the chatbot platform are billed to the client directly",
+  "MAINTENANCE_PLAN": "Included free month of website maintenance",
+  "MAINTENANCE_START": "15 January 2027",
+  "MAINTENANCE_END": "14 February 2027",
+  "MAINTENANCE_COVERAGE": "Minor updates, content updates, basic fixes, maintenance checks and small adjustments",
+  "MAINTENANCE_EXCLUSIONS": "New pages, redesigns, new features and integrations, and third-party costs (see the Maintenance & Support Policy)",
+  "STATUS": {
+    "agreement": "draft",
+    "welcome": "draft",
+    "invoice": "draft",
+    "thank-you": "draft",
+    "onboarding": "draft",
+    "handover": "draft",
+    "maintenance": "draft"
+  }
+}

@@ -7,7 +7,7 @@ const shareImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: `${site.name} — ${site.offer}`,
+  alt: `${site.name} — ${site.tagline} ${site.offer}.`,
 };
 
 /**

@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/section";
 
 export function ContactCta({
   title = "Have a project in mind?",
-  text = "Tell me about it in two minutes. You’ll get a reply with questions or a fixed quote, and nothing is agreed until you say yes.",
+  text = "Tell me about it in two minutes. You’ll get a reply with questions or a written quote, and nothing is agreed until you say yes.",
   href = "/contact",
   secondary = { href: "/pricing", label: "See pricing" },
 }: {
@@ -15,7 +15,7 @@ export function ContactCta({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <Section tone="ember" aria-labelledby="cta-title" className="section-y">
+    <Section tone="ember" aria-labelledby="cta-title" className="section-y" data-journey="growth">
       <div className="wrap">
         <Reveal className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <div>

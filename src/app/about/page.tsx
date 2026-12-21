@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: `${site.name} is the one-person studio of ${site.founder}, who designs and builds websites, landing pages and AI chatbots for small businesses.`,
+  description: `${site.name} is a one-person studio that designs and builds websites, AI chatbots and automations for small businesses.`,
   path: "/about",
 });
 
@@ -37,8 +37,8 @@ export default function AboutPage() {
     <main id="main" className="flex-1">
       <PageHeader
         label="About"
-        title="The person behind Pixel Studios."
-        intro={`I’m ${site.founder}. ${site.name} is my one-person studio: I design and build websites, landing pages and AI chatbots for small businesses, and I handle every project myself, from the first sketch to launch day.`}
+        title="A one-person studio."
+        intro={`${site.name} designs and builds websites, AI chatbots and automations for small businesses. One person handles every project, from the first conversation to launch day and the support after it, so you always talk to the one who builds it.`}
       >
         <ButtonLink href="/contact" arrow>
           Start a project
@@ -48,7 +48,7 @@ export default function AboutPage() {
         </ButtonLink>
       </PageHeader>
 
-      <Section tone="paper" aria-labelledby="approach-title" className="section-y">
+      <Section tone="base" aria-labelledby="approach-title" className="section-y" data-journey="gear">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Approach</p>

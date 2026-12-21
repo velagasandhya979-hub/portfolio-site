@@ -9,13 +9,13 @@ import { contactChannels } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Start a project",
   description:
-    "Send a short project brief for a landing page, website or AI chatbot, and get a reply with questions or a fixed quote.",
+    "Send a short project brief for a website, AI chatbot or automation, and get a reply with questions or a written quote.",
   path: "/contact",
 });
 
 const nextSteps = [
   { title: "I read your brief", text: "And reply personally, usually with a few questions about your business." },
-  { title: "You get a fixed quote", text: "Scope, price and timeline in writing, so you know exactly what you’re agreeing to." },
+  { title: "You get a written quote", text: "Scope, price and an estimated timeline in writing, so you know exactly what you’re agreeing to." },
   { title: "Work starts when you say yes", text: "Not before. If the quote isn’t right for you, there’s no obligation." },
 ];
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
         intro="Tell me what you need. It takes about two minutes, and your brief opens in your own email or WhatsApp, ready to send."
       />
 
-      <Section tone="paper" aria-labelledby="brief-title" className="section-y">
+      <Section tone="base" aria-labelledby="brief-title" className="section-y" data-journey="chat">
         <div className="wrap grid gap-16 lg:grid-cols-12 lg:gap-16">
           <div id="brief" className="lg:col-span-7">
             <h2 id="brief-title" className="title-md">
@@ -84,7 +84,7 @@ export default function ContactPage() {
                 </div>
               ) : null}
 
-              <div data-requires-js className="mt-10 rounded-xl border border-ash bg-sand p-6">
+              <div data-requires-js className="mt-10 rounded-xl border border-line bg-raised p-6">
                 <p className="font-bold">A quick question first?</p>
                 <p className="muted mt-2 text-[0.95rem] leading-relaxed">
                   Prices, timelines and how projects work, answered instantly.
