@@ -58,6 +58,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run lint`  | Run ESLint                                           |
 | `npm run icons` | Rebuild the favicon and app icons from `icon.svg`    |
 | `npm run docs`  | Make client documents (see `documents/README.md`)    |
+| `npm run chat:check` | Self-check for the site assistant's answers       |
 | `npm run docs:check` | Self-check for the document generator          |
 
 > This repo uses a Next.js version with breaking changes. Read the bundled docs
@@ -224,7 +225,8 @@ src/
     ├── pricing.ts                 # every price (site, assistant and documents)
     ├── projects.ts                # project data and screenshots
     ├── services.ts                # services, How We Work steps, FAQ
-    └── assistant.ts               # the site assistant's answers (no AI, no network)
+    ├── assistant.ts               # the site assistant's answers (no AI, no network)
+    └── conversation.ts            # its memory, suggestions, budgets and estimates
 public/work/                       # real screenshots of the two live sites (WebP)
 public/icon-*.png                  # manifest icons (generated)
 assets/fonts/                      # Instrument Sans for the share image and documents + licence
@@ -392,7 +394,8 @@ to or stored on this site.
 
 ## The site assistant
 
-`src/components/assistant/assistant.tsx` and `src/lib/assistant.ts`. A
+`src/components/assistant/assistant.tsx`, `src/lib/assistant.ts` (the answers)
+and `src/lib/conversation.ts` (the conversation around them). A
 "Questions?" button opens a small panel that answers common questions about
 contact details, services, prices, timelines, work, process, payments,
 refunds, privacy and the studio itself, with buttons to the right page, or
@@ -406,6 +409,17 @@ straight to email and WhatsApp.
   number"), plurals, endings and small typos ("contcat", "pricng") still
   count, and phrases weigh more than single words. Price questions are
   answered by the service they are about ("how much is a chatbot?").
+- **Conversation** (`conversation.ts`): it answers up to three questions in one
+  message; remembers what is being discussed, so "and how long?" or "what's
+  included?" work; suggests a package for a kind of business; checks a budget;
+  adds up starting prices, using the combo when it applies; and leaves out
+  what the visitor already has or doesn't want.
+- **Handover:** once it knows what someone wants, a "WhatsApp this" button
+  opens their own WhatsApp with a short summary. They press send themselves.
+- Every amount is worked out from `pricing.ts`, so change prices there only.
+  Run `npm run chat:check` after changing prices, services or answers.
+- **Adding real AI later** needs a small server for the API key (a static site
+  can't keep one secret). `converse()` is the one function to replace.
 - Questions it can't match get "I'm not sure I understood that", with the
   email address and WhatsApp number, so nobody is left at a dead end.
 - **To add an answer**, add a topic to `topics` in `src/lib/assistant.ts`
@@ -468,24 +482,20 @@ the privacy rules and the legal note are in
 
 ## Verification
 
-Last full pass: 21 December 2026, after the Cool Grey palette, the
-fine-pixel hero name and the scroll pixel journey, on a production build, in
-Chromium only (not yet tested in Safari or Firefox). Everything below passed,
-in both themes wherever colour matters.
+Last full pass: 22 December 2026, after the 3D scene and the new assistant, on
+a production build, in Chromium only (not yet tested in Safari, Firefox or on
+a real phone). Everything below passed, in both themes wherever colour matters.
 
 - **Build:** the production build, lint and the type check.
-- **Lighthouse**, mobile, home page:
-  - DevTools throttling (slow 4G, 4× slower CPU), three runs: Performance
-    94–95, Largest Contentful Paint 1.6–1.7 s, Total Blocking Time
-    240–260 ms, layout shift 0. The pixel name and the journey start only once
-    the page has loaded and the browser is idle.
-  - Simulated throttling (what PageSpeed Insights uses), five runs:
-    Performance 95–96 in four (one cold run scored 90), and 100 for
-    Accessibility, Best Practices and SEO. Largest Contentful Paint 2.7 s
-    (3.4 s in the cold run), layout shift 0.
+- **Lighthouse**, home page. The test machine has no graphics chip, so the
+  processor draws the 3D; there the landscape rests instead of moving on its
+  own, and these scores measure that version.
+  - Mobile: Performance 81–89 (94–96 before the 3D), Largest Contentful Paint
+    1.7 s with DevTools throttling and 2.8–3.6 s simulated, layout shift 0.
+    Accessibility, Best Practices and SEO 100.
   - Desktop: 100 in all four categories.
-  - Other pages were last measured on 11 December: `/pricing`, `/contact`,
-    `/services` and `/terms` scored 94–97 (simulated).
+  - The scene's own code takes about 2 ms a frame on a processor slowed down
+    four times (the drawing itself left out, as a phone's graphics chip does it).
 - **Contrast**, in each theme: 2,532 text nodes on 11 pages at desktop and
   phone widths, 2,249 on the legal pages, and 364 state checks (hover, focus
   rings, the open assistant, the brief form's choices, errors and
@@ -498,11 +508,11 @@ in both themes wherever colour matters.
   the switch changes the theme, saves the choice, keeps it after a reload and
   on other pages, works from the keyboard and repaints the pixel name. It is
   hidden without JavaScript.
-- **Pixel journey** (15 checks): hidden while you're at the top of the home
-  page (the pixels sit in the name), appears as you scroll, stops drawing once
-  the pixels settle, never takes clicks and is hidden from screen readers;
-  every inner page draws its header icon; with reduced motion the icons are
-  drawn in place and nothing moves on its own.
+- **3D scene** (55 checks): on five screen sizes and at five scroll positions,
+  not one pixel of a cube is behind the hero text; each section's object is
+  built; it stops drawing away from the hero, never takes clicks and is hidden
+  from screen readers; it stands still with reduced motion, rests without a
+  graphics chip, and the page works without WebGL.
 - **Behaviour** (124 checks): navigation (Experiments included), the mobile
   menu, the FAQ, all links, the assistant, the brief form (including
   `?package=` for every service and the combo) and the no-JavaScript
@@ -510,12 +520,12 @@ in both themes wherever colour matters.
   dot grid; the pixel name animates, screen readers still read "Pixel
   Studios", and reduced motion gets one still frame. 50 more checks cover the
   scroll reveals.
-- **Assistant:** 92 test questions, plus 47 held-out ones written separately
-  and not used for tuning, reach the right answer, including many ways of
-  asking for contact details ("how can I contact you", "whats ur no",
-  "email?", "ph no?"). 61 browser checks cover the assistant and the brief
-  form, multiple choices and the real "Send by email" and WhatsApp flows
-  included, and 16 more cover form hydration.
+- **Assistant:** 316 test messages reach the right answer, bar one: 139 single
+  questions, 57 turns of longer chats, and 120 new messages in four batches.
+  The batches were written before it had seen them; on first contact it got
+  82%, 80%, 72% and 95% right, and the causes of the misses were fixed. Expect
+  real visitors to find gaps too. 61 browser checks cover the panel and the
+  brief form, and 16 more the form's hydration.
 - **Layout:** no sideways scrolling on any page at 320, 390, 768, 1024 and
   1440 px (55 checks), the legal pages and `?package=` links included (18).
 - **GitHub Pages export** (44 checks): built with `GITHUB_PAGES=true` and

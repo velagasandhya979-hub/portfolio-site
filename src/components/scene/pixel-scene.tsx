@@ -6,6 +6,8 @@ import { SHAPES, span, type ShapeName, type Voxel } from "@/components/scene/sha
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const smooth = (v: number) => v * v * (3 - 2 * v);
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const ZERO = [1, 0, 1, 0];
 
 type Quat = [number, number, number, number];
 /** One place where the cubes gather: a shape in a slot, or the hero's ground (no shape). */
@@ -36,7 +38,8 @@ function facing(yaw: number, pitch: number): Quat {
  * from the bands, so they follow the theme. It starts once the page has loaded
  * and the browser is idle, stops in a hidden tab, and away from the hero draws
  * only while something moves. If a device can't keep up it lowers its own
- * resolution. With reduced motion everything is drawn still, in its place.
+ * resolution, then draws every other frame. On a computer without a graphics
+ * chip the landscape rests, and moves only with the pointer and the scroll. With reduced motion everything is drawn still, in its place.
  * Without WebGL the slots simply stay empty.
  */
 export function PixelScene() {
@@ -52,6 +55,7 @@ export function PixelScene() {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const hero = document.querySelector<HTMLElement>("main [data-landscape]");
 
+    let stopped = false;
     let renderer: Renderer | null = null;
     let stations: Station[] = [];
     let bands: Band[] = [];
@@ -71,6 +75,8 @@ export function PixelScene() {
     let frameId = 0;
     let last = 0;
     let slow = 0;
+    let skip = false; // draw every other frame
+    let odd = false;
     let time = 40;
     const pointer = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, px: -1, py: -1, on: 0, heat: 0 };
     const ripple = { x: 0, z: 0, radius: 0 };
@@ -177,97 +183,144 @@ export function PixelScene() {
 
     const colourAt = (pageY: number) => bands.find((b) => pageY >= b.top && pageY < b.bottom) ?? bands[bands.length - 1];
 
-    /** A cube of a formed shape: its place on screen, size and rotation. */
-    function formed(station: Station, i: number, top: number) {
+    /** A station as it stands this frame: measured once, then used for every cube. */
+    function pose(station: Station, top: number) {
       const r = station.el.getBoundingClientRect();
-      const [cx, cy] = [r.left + r.width / 2, r.top + r.height / 2 - top];
-      if (!station.shape) {
-        // The hero's ground: spread over the right and bottom, no size until they lift off.
-        return { x: r.left + r.width * (0.35 + 0.62 * seeds[i * 6]), y: r.bottom - top - r.height * 0.34 * seeds[i * 6 + 1], z: 0, size: 0, turn: facing(0, 0), accent: false };
-      }
-      const v = station.shape[i] ?? station.shape[Math.floor(seeds[i * 6] * station.shape.length)];
-      const unit = r.width / station.span;
       const across = clamp01((r.top + r.height / 2) / window.innerHeight);
       const still = !motion.matches;
       const yaw = still ? -0.55 : -0.5 + (0.5 - across) * 2.1 + (pointer.sx - 0.5) * 0.7;
       const pitch = still ? 0.32 : 0.3 + (across - 0.5) * 0.5 - (pointer.sy - 0.5) * 0.4;
-      const [sy, cyaw, sp, cp] = [Math.sin(yaw), Math.cos(yaw), Math.sin(pitch), Math.cos(pitch)];
-      const x = v.x * cyaw + v.z * sy;
-      const z = v.z * cyaw - v.x * sy;
       return {
-        x: cx + x * unit,
-        y: cy + (v.y * cp - z * sp) * unit,
-        z: (v.y * sp + z * cp) * unit,
-        size: station.shape[i] ? unit * 0.9 : 0,
-        turn: facing(yaw, pitch),
-        accent: v.accent,
+        shape: station.shape,
+        left: r.left,
+        wide: r.width,
+        tall: r.height,
+        bottom: r.bottom - top,
+        cx: r.left + r.width / 2,
+        cy: r.top + r.height / 2 - top,
+        unit: r.width / station.span,
+        sy: Math.sin(yaw),
+        cy2: Math.cos(yaw),
+        sp: Math.sin(pitch),
+        cp: Math.cos(pitch),
+        turn: station.shape ? facing(yaw, pitch) : facing(0, 0),
       };
     }
+    type Pose = ReturnType<typeof pose>;
+    type Cube = { x: number; y: number; z: number; size: number; accent: boolean };
+    const [here, there]: Cube[] = [0, 1].map(() => ({ x: 0, y: 0, z: 0, size: 0, accent: false }));
 
-    function write(slot: number, x: number, y: number, z: number, size: number, turn: Quat, tint: Vec3) {
-      data.set([x, y, z, size, ...turn, ...tint], slot * FLOATS);
+    /** Puts one cube of a formed shape into `out`: its place on screen and its size. */
+    function formed(p: Pose, i: number, out: Cube) {
+      if (!p.shape) {
+        // The hero's ground: spread over the right and bottom, no size until they lift off.
+        out.x = p.left + p.wide * (width < 640 ? 0.7 + 0.28 * seeds[i * 6] : 0.45 + 0.52 * seeds[i * 6]);
+        out.y = p.bottom - p.tall * 0.34 * seeds[i * 6 + 1];
+        out.z = 0;
+        out.size = 0;
+        out.accent = false;
+        return;
+      }
+      const v = p.shape[i] ?? p.shape[Math.floor(seeds[i * 6] * p.shape.length)];
+      const z = v.z * p.cy2 - v.x * p.sy;
+      out.x = p.cx + (v.x * p.cy2 + v.z * p.sy) * p.unit;
+      out.y = p.cy + (v.y * p.cp - z * p.sp) * p.unit;
+      out.z = (v.y * p.sp + z * p.cp) * p.unit;
+      out.size = p.shape[i] ? p.unit * 0.9 : 0;
+      out.accent = v.accent;
     }
 
-    /** Places every travelling cube for this frame. */
+    /** Places every travelling cube for this frame and returns how many there are. */
     function place(top: number) {
       const from = Math.max(0, Math.min(stations.length - 1, Math.floor(progress)));
-      const to = Math.min(stations.length - 1, from + 1);
       const part = progress < 0 ? 1 + progress : progress - from;
+      // Still in the hero's ground: nothing has lifted off yet.
+      if (part === 0 && !stations[from].shape) return 0;
+      const to = Math.min(stations.length - 1, from + 1);
+      const a = pose(stations[from], top);
+      const b = progress < 0 ? a : pose(stations[to], top);
+      const pageTop = top + window.scrollY;
       // The spiral runs down the free margin at the right, on the way to the next shape.
-      const slot = stations[to].el.getBoundingClientRect();
-      const margin = Math.max(10, stations[to].shape ? width - slot.right : 40);
+      const narrow = width < 640;
+      const margin = Math.max(10, b.shape ? width - b.left - b.wide : 40);
       const radius = Math.min(46, Math.max(4, margin * 0.36 - 3));
       const axis = width - Math.max(radius + 5, margin / 2);
       const tall = height * 0.42;
-      const bead = width < 640 ? 4.5 : 9;
+      const bead = narrow ? 4.5 : 9;
+      const scrollTurn = window.scrollY * 0.006;
 
       for (let i = 0; i < count; i += 1) {
-        const [s0, s1, s2, s3] = [seeds[i * 6], seeds[i * 6 + 1], seeds[i * 6 + 2], seeds[i * 6 + 3]];
+        const s0 = seeds[i * 6];
+        const s1 = seeds[i * 6 + 1];
+        const s2 = seeds[i * 6 + 2];
+        const s3 = seeds[i * 6 + 3];
         // Each cube leaves and arrives at its own moment, so they stream.
         const leave = progress < 0 ? 1 : smooth(clamp01((part * 2 - s0 * 0.45) / 0.55));
         const arrive = progress < 0 ? smooth(clamp01((part - s0 * 0.45) / 0.55)) : smooth(clamp01((part * 2 - 1 - s1 * 0.45) / 0.55));
-        const a = formed(stations[from], i, top);
-        const b = progress < 0 ? a : formed(stations[to], i, top);
+        formed(a, i, here);
+        formed(b, i, there);
 
-        const turnRound = s2 * 6.283 + window.scrollY * 0.006 + (s1 - 0.5) * 9;
-        const hx = axis + Math.cos(turnRound) * radius;
+        const around = s2 * 6.283 + scrollTurn + (s1 - 0.5) * 9;
+        const hx = axis + Math.cos(around) * radius;
         const hy = height * 0.5 + (s1 - 0.5) * 2 * tall;
-        const hz = Math.sin(turnRound) * radius;
+        const hz = Math.sin(around) * radius;
         const away = leave * (1 - arrive);
-        const lift = Math.sin(Math.PI * leave) * (width < 640 ? 70 : 170) * s3 * (1 - arrive) + Math.sin(Math.PI * arrive) * 210 * s3;
-        const mix = (p: number, h: number, q: number, out = leave, into = arrive) => (p + (h - p) * out) * (1 - into) + q * into;
+        const lift = Math.sin(Math.PI * leave) * (narrow ? 70 : 170) * s3 * (1 - arrive) + Math.sin(Math.PI * arrive) * (narrow ? 70 : 210) * s3;
         // Out to the margin first and in from it last, so they fly past the text rather than over it.
-        const [outX, inX] = [smooth(clamp01(leave * 2.4)), smooth(clamp01((arrive - 0.5) * 2))];
-        const [outY, inY] = [leave * leave, smooth(clamp01(arrive * 1.7))];
+        const outX = smooth(clamp01(leave * 2.4));
+        const inX = smooth(clamp01((arrive - 0.5) * 2));
+        const outY = leave * leave;
+        const inY = smooth(clamp01(arrive * 1.7));
+        const x = mix(mix(here.x, hx, outX), there.x, inX);
+        const y = mix(mix(here.y, hy, outY), there.y, inY);
+        const z = mix(mix(here.z, hz, leave), there.z, arrive) + lift;
+        const size = mix(mix(here.size, bead * (0.6 + s3 * 0.7), leave), there.size, arrive);
 
-        const spin = away * (2 + s3 * 5) + window.scrollY * 0.004 * away;
-        const tumble = facing(spin, spin * (s2 - 0.3));
-        const rest = arrive > 0.5 ? b : a;
-        const w = 1 - Math.min(1, away * 1.6);
-        let turn = rest.turn.map((q, k) => q * w + tumble[k] * (1 - w)) as Quat;
-        const length = Math.hypot(...turn) || 1;
-        turn = turn.map((q) => q / length) as Quat;
+        // Formed cubes share the shape's rotation; flying ones tumble.
+        const turn = arrive > 0.5 ? b.turn : a.turn;
+        const loose = Math.min(1, away * 1.6);
+        const spin = (away * (2 + s3 * 5) + scrollTurn * 0.66 * away) / 2;
+        const roll = spin * (s2 - 0.3);
+        const [c1, n1, c2, n2] = loose ? [Math.cos(spin), Math.sin(spin), Math.cos(roll), Math.sin(roll)] : ZERO;
+        const qx = mix(turn[0], n2 * c1, loose);
+        const qy = mix(turn[1], c2 * n1, loose);
+        const qz = mix(turn[2], n2 * n1, loose);
+        const qw = mix(turn[3], c2 * c1, loose);
+        const length = Math.sqrt(qx * qx + qy * qy + qz * qz + qw * qw) || 1;
 
-        const y = mix(a.y, hy, b.y, outY, inY);
-        const band = colourAt(y + top + window.scrollY);
-        const settled = rest.accent ? band.accent : band.body;
+        const band = colourAt(y + pageTop);
+        const rest = (arrive > 0.5 ? there : here).accent ? band.accent : band.body;
         const flying = s2 > 0.62 ? band.accent : s2 > 0.36 ? band.flight : band.body;
-        write(i, mix(a.x, hx, b.x, outX, inX), y, mix(a.z, hz, b.z) + lift, mix(a.size, bead * (0.6 + s3 * 0.7), b.size), turn, blend(settled, flying, Math.min(1, away * 1.5)));
+        const lit = Math.min(1, away * 1.5);
+        const at = i * FLOATS;
+        data[at] = x;
+        data[at + 1] = y;
+        data[at + 2] = z;
+        data[at + 3] = size;
+        data[at + 4] = qx / length;
+        data[at + 5] = qy / length;
+        data[at + 6] = qz / length;
+        data[at + 7] = qw / length;
+        for (let k = 0; k < 3; k += 1) data[at + 8 + k] = mix(rest[k], flying[k], lit);
       }
       return count;
     }
 
     /** Reduced motion: every shape on screen, still. */
     function placeStill(top: number) {
-      const near = stations.filter((s) => s.shape && s.el.getBoundingClientRect().bottom > -80 && s.el.getBoundingClientRect().top < window.innerHeight + 80);
+      const near = stations.filter((s) => {
+        const r = s.el.getBoundingClientRect();
+        return s.shape && r.bottom > -80 && r.top < window.innerHeight + 80;
+      });
       const total = near.reduce((n, s) => n + s.shape!.length, 0);
       if (data.length < total * FLOATS) data = new Float32Array(total * FLOATS);
       let slot = 0;
       for (const station of near) {
+        const p = pose(station, top);
         for (let i = 0; i < station.shape!.length; i += 1) {
-          const c = formed(station, i, top);
-          const band = colourAt(c.y + top + window.scrollY);
-          write(slot, c.x, c.y, c.z, c.size, c.turn, c.accent ? band.accent : band.body);
+          formed(p, i, here);
+          const band = colourAt(here.y + top + window.scrollY);
+          data.set([here.x, here.y, here.z, here.size, ...p.turn, ...(here.accent ? band.accent : band.body)], slot * FLOATS);
           slot += 1;
         }
       }
@@ -341,8 +394,12 @@ export function PixelScene() {
     }
 
     function tick(now: number) {
-      const gap = now - last;
-      const dt = Math.min(gap, 64) / 1000;
+      if (skip && (odd = !odd)) {
+        frameId = requestAnimationFrame(tick);
+        return;
+      }
+      const gap = (now - last) / (skip ? 2 : 1);
+      const dt = Math.min(now - last, 64) / 1000;
       last = now;
       // Too slow for a while (small phones, no graphics chip): draw fewer pixels.
       if (gap < 400) slow = slow * 0.95 + gap * 0.05;
@@ -350,6 +407,9 @@ export function PixelScene() {
         quality = Math.max(0.5, quality * 0.8);
         slow = 16;
         measure();
+      } else if (slow > 30 && !skip) {
+        skip = true;
+        slow = 16;
       }
 
       const ease = 1 - Math.exp(-dt * 7);
@@ -364,8 +424,8 @@ export function PixelScene() {
       time += dt;
 
       draw();
-      const moving = goal !== progress || Math.abs(dx) + Math.abs(dy) > 0.002;
-      frameId = heroOnScreen() || moving ? requestAnimationFrame(tick) : 0;
+      const moving = goal !== progress || Math.abs(dx) + Math.abs(dy) > 0.002 || Math.abs(dh) > 0.01 || ripple.radius > 0;
+      frameId = moving || (renderer?.fast && heroOnScreen()) ? requestAnimationFrame(tick) : 0;
     }
 
     function wake() {
@@ -417,8 +477,14 @@ export function PixelScene() {
     // The theme switch changes the band colours.
     const theme = new MutationObserver(relayout);
 
-    const setUp = () => {
-      renderer = createRenderer(canvas);
+    const setUp = async () => {
+      const made = await createRenderer(canvas);
+      if (stopped) {
+        made?.gl.getExtension("WEBGL_lose_context")?.loseContext();
+        return;
+      }
+      renderer = made;
+      if (renderer && !renderer.fast) quality = 0.5;
       grid.key = "";
       if (!renderer) return;
       measure();
@@ -433,13 +499,12 @@ export function PixelScene() {
     };
 
     // Start once the page is loaded and the browser is idle.
-    let stopped = false;
     let idleId = 0;
     const idleApi = typeof window.requestIdleCallback === "function";
     const begin = () => {
       if (stopped || (!hero && !document.querySelector("main [data-journey]"))) return;
       layer.append(canvas);
-      setUp();
+      void setUp();
       const main = document.querySelector("main");
       if (main) resize.observe(main);
       resize.observe(layer);

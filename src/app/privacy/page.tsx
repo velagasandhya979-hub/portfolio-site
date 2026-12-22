@@ -57,7 +57,9 @@ export default function PrivacyPage() {
       <LegalBlock id="assistant" title="The quick-answers assistant">
         <p>
           It runs entirely in your browser and answers from this site&rsquo;s own pages. What you
-          type isn&rsquo;t sent anywhere or saved, and it&rsquo;s gone when you close the page.
+          type isn&rsquo;t sent anywhere or saved, and it&rsquo;s gone when you close the page. If you tap
+          its WhatsApp button, a short summary of what you asked about opens in your own WhatsApp,
+          and nothing goes out until you press send.
         </p>
       </LegalBlock>
 

@@ -148,9 +148,9 @@ function program(gl: WebGL2RenderingContext, vertex: string) {
     gl.attachShader(made, shader);
   }
   gl.linkProgram(made);
-  if (!gl.getProgramParameter(made, gl.LINK_STATUS)) return null;
   const uniforms = new Map<string, WebGLUniformLocation | null>();
   return {
+    made,
     use: () => gl.useProgram(made),
     at: (name: string) => {
       if (!uniforms.has(name)) uniforms.set(name, gl.getUniformLocation(made, name));
@@ -190,18 +190,35 @@ function batch(gl: WebGL2RenderingContext, corners: WebGLBuffer, sizes: number[]
   };
 }
 
-/** Sets up both programs, or returns null when this device can't run them. */
-export function createRenderer(canvas: HTMLCanvasElement) {
+/**
+ * Sets up both programs, or returns null when this device can't run them.
+ * `fast` is false when there is no graphics chip and the processor would have
+ * to draw every frame. The shaders compile in the background where the browser
+ * can do that, so the page never freezes while they are prepared.
+ */
+export async function createRenderer(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
   if (!gl) return null;
+  // Small steps with a breath in between: each is quick, so taps and scrolling get through.
+  const breath = () => new Promise((resolve) => setTimeout(resolve, 30));
+  await breath();
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const chip = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  await breath();
   const cubes = program(gl, CUBES);
   const land = program(gl, LAND);
-  if (!cubes || !land) return null;
+  const background = gl.getExtension("KHR_parallel_shader_compile");
+  if (background) {
+    const done = () => [cubes, land].every((p) => gl.isContextLost() || gl.getProgramParameter(p.made, background.COMPLETION_STATUS_KHR));
+    while (!done()) await breath();
+  }
+  if (![cubes, land].every((p) => gl.getProgramParameter(p.made, gl.LINK_STATUS))) return null;
+  await breath();
   const corners = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, corners);
   gl.bufferData(gl.ARRAY_BUFFER, cube(), gl.STATIC_DRAW);
   gl.enable(gl.DEPTH_TEST);
-  return { gl, cubes, land, cubeBatch: batch(gl, corners, [4, 4, 3]), landBatch: batch(gl, corners, [2]) };
+  return { gl, fast: !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip), cubes, land, cubeBatch: batch(gl, corners, [4, 4, 3]), landBatch: batch(gl, corners, [2]) };
 }
 
-export type Renderer = NonNullable<ReturnType<typeof createRenderer>>;
+export type Renderer = NonNullable<Awaited<ReturnType<typeof createRenderer>>>;

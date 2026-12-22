@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "icons": "node scripts/make-icons.mjs",
+    "chat:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/chat-check.mjs",
     "docs": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/docs.mjs",
     "docs:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/docs-check.mjs"
   },
