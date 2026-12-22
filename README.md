@@ -510,7 +510,7 @@ a real phone). Everything below passed, in both themes wherever colour matters.
   hidden without JavaScript.
 - **3D scene** (55 checks): on five screen sizes and at five scroll positions,
   not one pixel of a cube is behind the hero text; each section's object is
-  built; it stops drawing away from the hero, never takes clicks and is hidden
+  built, and in 216 views at six widths none of them touches text; it stops drawing away from the hero, never takes clicks and is hidden
   from screen readers; it stands still with reduced motion, rests without a
   graphics chip, and the page works without WebGL.
 - **Behaviour** (124 checks): navigation (Experiments included), the mobile

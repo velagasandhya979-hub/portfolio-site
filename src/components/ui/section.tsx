@@ -17,7 +17,7 @@ type SectionProps = ComponentPropsWithoutRef<"section"> & {
  * dark theme. The colour sits on a layer under the section (see band-section
  * in globals.css), so the 3D pixel scene can sit between it and the content.
  */
-export function Section({ tone = "base", className = "", journey, journeyClassName = "mt-2 size-24 lg:mt-3 lg:size-32", children, ...rest }: SectionProps) {
+export function Section({ tone = "base", className = "", journey, journeyClassName = "mt-1.5 size-20 lg:mt-3 lg:size-24 xl:size-32", children, ...rest }: SectionProps) {
   return (
     <section data-band={tone} className={`band-section ${className}`} {...rest}>
       {journey ? (

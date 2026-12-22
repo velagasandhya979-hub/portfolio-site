@@ -198,7 +198,8 @@ export function PixelScene() {
         bottom: r.bottom - top,
         cx: r.left + r.width / 2,
         cy: r.top + r.height / 2 - top,
-        unit: r.width / station.span,
+        // A little smaller than its space: turning and leaning make it wider.
+        unit: r.width / (station.span * 1.16),
         sy: Math.sin(yaw),
         cy2: Math.cos(yaw),
         sp: Math.sin(pitch),
