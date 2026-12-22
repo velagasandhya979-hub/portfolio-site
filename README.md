@@ -31,9 +31,9 @@ white, gradients, transparency or shadows: light blue-grey and graphite with
 one ember accent (the "Cool Grey" palette, see "Colour system"). There is a
 **light and a dark theme**; every section, the hero included, follows the
 theme, so the page always reads as one piece. The first screen is the studio's
-name drawn by fine flowing pixels that react to the pointer, and as you scroll
-a few of those pixels travel down the page and form a small icon above each
-section (see "Motion"). Layout patterns are
+name drawn by fine flowing pixels beside a 3D landscape of cubes, and as you
+scroll the cubes fly down the page and build a 3D object for each section (see
+"Motion"). Layout patterns are
 taken from Wise, Notion, Linear, Framer, Ueno, Basecamp, Designjoy and Brittany
 Chiang's portfolio.
 
@@ -273,14 +273,15 @@ the site shows the light theme.
 
 Rules:
 
-- **No gradients, no transparency, no shadows, no filters.** Hover states swap
+- **No gradients, no transparency, no shadows, no filters.** (The 3D cubes are
+  the exception: their sides are shades of these colours.) Hover states swap
   one palette colour for another. Depth comes from 1px lines and frames.
 - **Bands.** A section sets `data-band="base" | "alt" | "ember"` (use the
   `Section` component): the page background, the alternate one, or the ember
   call-to-action band. Each band takes its text, muted, rule, accent, focus-ring
   and button colours from the theme as CSS variables. A `Section` paints its
-  colour on a layer underneath it (`band-section`), so the background pixel
-  journey can pass between the colour and the content.
+  colour on a layer underneath it (`band-section`), so the 3D scene can sit
+  between the colour and the content.
 - **Components use band colours, not palette names**: `text-fg`, `text-muted`,
   `text-accent`, `bg-surface`, `bg-raised` (cards and boxes on a band),
   `border-line`. The only fixed pairing is ink text on an ember fill (5.5:1 in
@@ -293,7 +294,7 @@ Rules:
   blocks in `globals.css`, plus the hex values in `icon.svg` (then
   `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
   `manifest.ts` and the `themeColor` in `layout.tsx`. The hero name and the
-  pixel journey read their colours from the bands, so they follow on their own.
+  3D scene read their colours from the bands, so they follow on their own.
   (The favicon and app icons still use the earlier, near-identical ink.)
 
 Typography: **Instrument Sans** for headings and body, **JetBrains Mono** for
@@ -339,26 +340,29 @@ Deliberately restrained, and nothing waits on JavaScript to become visible.
   and the browser is idle, pauses off screen or in a hidden tab, runs at 30
   frames a second on touch screens (sleeping between waves) and draws a still
   name with `prefers-reduced-motion`.
-- **Pixel journey** (`pixel-journey.tsx`, mounted in `app/template.tsx`): a
-  subtle background animation tied to scrolling. A few dozen pixels peel off
-  the hero name as you scroll, drift along the edge of the screen (trailing a
-  little when you scroll fast) and gather into a small pixel icon in the empty
-  space above each section's heading, then scatter again. A section asks for
-  an icon with `data-journey="<name>"`: `gear` (How We Work, About), `browser`
-  (work), `blocks` (services), `chat` (chatbot, contact), `network` (advanced
-  chatbots), `funnel` (lead collection), `question` (FAQ), `growth` (the call
-  to action) and `spark` (every page header). Past the last icon the pixels
-  stay in it and scroll away with it. Icons are drawn in the band's hairline
-  colour with a few ember pixels (tone-on-tone clay on the ember band), and
-  pixels only light up while they fly. One canvas on a sticky, screen-sized
-  layer between the sections' colour and their content, so it never covers
-  text, cards or buttons; it draws only while you scroll or while pixels are
-  settling. With reduced motion nothing travels: each icon is drawn in its
-  place.
+- **3D pixel scene** (`scene/pixel-scene.tsx`, mounted in `app/template.tsx`):
+  one WebGL canvas, written by hand (`scene/gl.ts`), so no 3D library is
+  downloaded. Everything in it is a shaded cube.
+  - *Landscape:* in the hero, cubes roll like waves beside and below the name,
+    rise and light up in ember under the pointer, and send out a ring where
+    you click or tap. Scrolling flies over them. The land flattens and breaks
+    up around every `[data-landscape-clear]` block, so no cube is behind text.
+  - *Journey:* as you scroll, cubes lift off the landscape, spiral down the
+    free margin on the right and build a 3D object at the top right of a
+    section, which turns as you scroll past and leans to the pointer. A section
+    asks for one with `<Section journey="gear">`; the shapes are in
+    `scene/shapes.ts`, and `journeyClassName` sets the size of its space.
+  - The canvas sits between the sections' colour and their content, never takes
+    clicks, and away from the hero draws only while something moves. A device
+    that can't keep up lowers its own resolution. With reduced motion
+    everything stands still; without WebGL the spaces stay empty.
+- **Depth on screenshots** (`motion/depth.tsx`): project screens lean back as
+  they enter, stand up in the middle of the screen, tip away as they leave and
+  turn towards the mouse, with the phone standing in front.
 - **Page headers** use a short CSS fade-and-rise.
 - **Scroll reveals** (`motion/reveal.tsx`): the server HTML hides nothing.
   After the page loads, only blocks that are still below the fold are hidden,
-  and each fades in once as it scrolls into view. Keyboard focus reveals a
+  and each swings up out of the page once as it scrolls into view. Keyboard focus reveals a
   block at once, and printing shows everything.
 - **Motion** (`LazyMotion`, small bundle) runs the mobile menu, the assistant
   panel and the Experiments page.

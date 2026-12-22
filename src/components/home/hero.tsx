@@ -23,20 +23,20 @@ export function Hero() {
   const words = site.tagline.split(" ").map((word) => word.replace(/\.$/, ""));
 
   return (
-    <Section tone="base" aria-labelledby="hero-title" className="overflow-hidden">
+    <Section tone="base" aria-labelledby="hero-title" className="overflow-hidden" data-landscape>
       <ParticleName />
 
       <div className="wrap flex min-h-[calc(100svh-4.5rem)] flex-col lg:min-h-[min(calc(100svh-4.5rem),62rem)]">
-        <div className="flex flex-1 flex-col justify-center pb-12 pt-14 sm:pt-20 lg:py-16">
+        <div className="flex flex-1 flex-col pb-12 pt-12 sm:justify-center sm:pt-20 lg:py-16">
           <h1 id="hero-title">
             <span className="sr-only">{site.name}</span>
             <span aria-hidden="true" data-particle-text className="hero-name block">
-              <span className="block">PIXEL</span>
-              <span className="block">STUDIOS</span>
+              <span data-landscape-clear className="block w-fit">PIXEL</span>
+              <span data-landscape-clear className="block w-fit">STUDIOS</span>
             </span>
           </h1>
 
-          <div className="mt-8 max-w-[36rem] sm:mt-10">
+          <div data-landscape-clear="text" className="mt-8 w-fit max-w-[36rem] sm:mt-10">
             <p className="title-md rise" style={delay(200)}>
               {words.map((word, i) => (
                 <span key={word}>
@@ -61,10 +61,11 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Three columns so the scroll cue sits in the centre: the floating
-            "Questions?" button covers the bottom-right corner of the screen. */}
+        {/* Only as wide as its text: the 3D landscape fills the rest of the
+            bottom edge, and the floating "Questions?" button the corner. */}
         <div
-          className="rise flex items-center gap-6 border-t rule sm:grid sm:grid-cols-[1fr_auto_1fr] py-5 font-mono text-xs uppercase tracking-[0.14em]"
+          data-landscape-clear
+          className="rise flex w-fit items-center gap-10 py-6 font-mono text-xs uppercase tracking-[0.14em]"
           style={delay(480)}
         >
           {site.available ? (

@@ -17,7 +17,7 @@ export function Faq({
   title?: string;
 }) {
   return (
-    <Section tone={tone} aria-labelledby="faq-title" className="section-y" data-journey="question">
+    <Section tone={tone} aria-labelledby="faq-title" className="section-y" journey="question">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">

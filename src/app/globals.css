@@ -232,8 +232,8 @@
 }
 
 /* A page section (components/ui/section.tsx): the same colours, but the
-   section's colour is painted on a layer underneath it, so the pixel journey
-   (components/pixel-journey.tsx, z-index -1) can travel between the colour
+   section's colour is painted on a layer underneath it, so the 3D pixel scene
+   (components/scene/pixel-scene.tsx, z-index -1) can sit between the colour
    and the content. Cards and boxes inside keep their own colour above it. */
 @utility band-section {
   position: relative;
@@ -249,9 +249,9 @@
   }
 }
 
-/* The pixel journey's layer (components/pixel-journey.tsx): one screen tall,
+/* The 3D pixel scene's layer (components/scene/pixel-scene.tsx): one screen tall,
    taking no room in the page (the negative margin cancels its height). */
-@utility journey-layer {
+@utility scene-layer {
   height: 100vh;
   height: 100lvh;
   margin-bottom: -100vh;
@@ -399,18 +399,20 @@
 }
 
 /* Scroll reveal (components/motion/reveal.tsx). Content is visible by default;
-   JavaScript only hides blocks that are still below the fold, then fades them
-   in. Layered so a component's own utilities still win. */
+   JavaScript only hides blocks that are still below the fold, then swings them
+   up out of the depth of the page. Layered so a component's own utilities still win. */
 @layer components {
   [data-reveal="hidden"] {
     opacity: 0;
-    transform: translate3d(0, 1rem, 0);
+    transform: perspective(75rem) translate3d(0, 3rem, -7rem) rotateX(14deg);
+    transform-origin: 50% 100%;
   }
 
   [data-reveal="shown"] {
+    transform-origin: 50% 100%;
     transition:
-      opacity 0.6s var(--ease-out-soft),
-      transform 0.6s var(--ease-out-soft);
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.9s var(--ease-out-soft);
     transition-delay: var(--reveal-delay, 0s);
   }
 

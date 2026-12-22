@@ -14,7 +14,7 @@ const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 /** Top of every inner page: label, big title, one-sentence intro. */
 export function PageHeader({ label, title, intro, children }: PageHeaderProps) {
   return (
-    <Section tone="alt" className="border-b rule" data-journey="spark">
+    <Section tone="alt" className="border-b rule" journey="spark" journeyClassName="mt-1 size-20 sm:size-24 lg:mt-14 lg:size-36 xl:mt-12 xl:size-56">
       <div className="wrap pb-14 pt-14 sm:pb-20 sm:pt-20">
         <p className="eyebrow rise">{label}</p>
         <h1 className="title-xl rise mt-5 max-w-3xl" style={delay(80)}>

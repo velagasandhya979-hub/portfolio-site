@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { withBasePath } from "@/lib/base-path";
+import { Depth } from "@/components/motion/depth";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { CheckList } from "@/components/ui/check-list";
@@ -17,7 +18,7 @@ export function ChatbotSpotlight() {
   const example = getProject("chandra-estates");
 
   return (
-    <Section tone="alt" aria-labelledby="chatbot-title" className="section-y overflow-hidden" data-journey="chat">
+    <Section tone="alt" aria-labelledby="chatbot-title" className="section-y overflow-hidden" journey="chat">
       <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-6">
           <p className="eyebrow">AI chatbots</p>
@@ -50,6 +51,7 @@ export function ChatbotSpotlight() {
         <Reveal delay={0.1} className="lg:col-span-6">
           <figure className="mx-auto w-full max-w-[26rem]">
             {/* Cropped to the conversation: the rest of the real panel is empty space. */}
+            <Depth side="right">
             <div className="aspect-square overflow-hidden rounded-[1.1rem] border-4 border-paper bg-paper">
               <Image
                 src={withBasePath("/work/chandra-estates/assistant-panel.webp")}
@@ -60,6 +62,7 @@ export function ChatbotSpotlight() {
                 className="block size-full object-cover object-top"
               />
             </div>
+            </Depth>
             <figcaption className="muted mt-4 text-center text-sm leading-relaxed">
               A real answer from the AI assistant on the {example?.name ?? "Chandra Estates"} demo site, built with Botpress.
             </figcaption>
