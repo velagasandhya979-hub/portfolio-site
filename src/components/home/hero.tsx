@@ -23,20 +23,20 @@ export function Hero() {
   const words = site.tagline.split(" ").map((word) => word.replace(/\.$/, ""));
 
   return (
-    <Section tone="base" aria-labelledby="hero-title" className="overflow-hidden" data-landscape>
+    <Section tone="base" aria-labelledby="hero-title" className="overflow-hidden">
       <ParticleName />
 
       <div className="wrap flex min-h-[calc(100svh-4.5rem)] flex-col lg:min-h-[min(calc(100svh-4.5rem),62rem)]">
-        <div className="flex flex-1 flex-col pb-12 pt-12 sm:justify-center sm:pt-20 lg:py-16">
+        <div className="flex flex-1 flex-col pb-12 pt-12 min-[60rem]:justify-center min-[60rem]:py-16">
           <h1 id="hero-title">
             <span className="sr-only">{site.name}</span>
             <span aria-hidden="true" data-particle-text className="hero-name block">
-              <span data-landscape-clear className="block w-fit">PIXEL</span>
-              <span data-landscape-clear className="block w-fit">STUDIOS</span>
+              <span className="block w-fit">PIXEL</span>
+              <span className="block w-fit">STUDIOS</span>
             </span>
           </h1>
 
-          <div data-landscape-clear="text" className="mt-8 w-fit max-w-[36rem] sm:mt-10">
+          <div data-film-hero className="mt-8 w-fit max-w-[36rem] sm:mt-10">
             <p className="title-md rise" style={delay(200)}>
               {words.map((word, i) => (
                 <span key={word}>
@@ -58,30 +58,27 @@ export function Hero() {
                 See my work
               </ButtonLink>
             </div>
+            {/* Close to the buttons on small screens, at the bottom edge on wide ones. */}
+            <div
+              className="rise mt-7 flex w-fit items-center gap-10 font-mono text-xs uppercase tracking-[0.14em] min-[60rem]:absolute min-[60rem]:bottom-7 min-[60rem]:mt-0"
+              style={delay(480)}
+            >
+              {site.available ? (
+                <p className="flex items-center gap-3">
+                  <span aria-hidden="true" className="pulse-pixel size-2 bg-ember" />
+                  Taking new projects
+                </p>
+              ) : (
+                <p className="muted">{site.tagline}</p>
+              )}
+              <a href="#how-we-work" className="hidden items-center gap-3 rounded-sm sm:flex">
+                Scroll
+                <span aria-hidden="true" className="scroll-cue relative block h-5 w-2 overflow-hidden">
+                  <span className="absolute left-0 top-0 block size-2 bg-[var(--pixel)]" />
+                </span>
+              </a>
+            </div>
           </div>
-        </div>
-
-        {/* Only as wide as its text: the 3D landscape fills the rest of the
-            bottom edge, and the floating "Questions?" button the corner. */}
-        <div
-          data-landscape-clear
-          className="rise flex w-fit items-center gap-10 py-6 font-mono text-xs uppercase tracking-[0.14em]"
-          style={delay(480)}
-        >
-          {site.available ? (
-            <p className="flex items-center gap-3">
-              <span aria-hidden="true" className="pulse-pixel size-2 bg-ember" />
-              Taking new projects
-            </p>
-          ) : (
-            <p className="muted">{site.tagline}</p>
-          )}
-          <a href="#how-we-work" className="hidden items-center gap-3 rounded-sm sm:flex">
-            Scroll
-            <span aria-hidden="true" className="scroll-cue relative block h-5 w-2 overflow-hidden">
-              <span className="absolute left-0 top-0 block size-2 bg-[var(--pixel)]" />
-            </span>
-          </a>
         </div>
       </div>
     </Section>

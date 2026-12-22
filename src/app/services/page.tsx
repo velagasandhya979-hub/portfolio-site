@@ -11,18 +11,8 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { CheckList } from "@/components/ui/check-list";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
-import type { ShapeName } from "@/components/scene/shapes";
-import type { ServiceSlug } from "@/lib/pricing";
 import { services } from "@/lib/services";
 
-// The 3D object the pixel scene builds beside each service.
-const serviceIcon: Record<ServiceSlug, ShapeName> = {
-  website: "browser",
-  "basic-chatbot": "chat",
-  "advanced-chatbot": "network",
-  "lead-setup": "funnel",
-  automation: "gear",
-};
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
@@ -54,7 +44,6 @@ export default function ServicesPage() {
           id={service.slug}
           aria-labelledby={`${service.slug}-title`}
           className="section-y"
-          journey={serviceIcon[service.slug]}
         >
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">

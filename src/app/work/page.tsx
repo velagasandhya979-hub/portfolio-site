@@ -22,7 +22,7 @@ export default function WorkPage() {
         intro="Websites designed and built end to end, both live today. Each case study shows real screens and describes only what was actually built."
       />
 
-      <Section tone="base" aria-label="Projects" className="section-y" journey="browser">
+      <Section tone="base" aria-label="Projects" className="section-y">
         <div className="wrap flex flex-col gap-20 sm:gap-24">
           {projects.map((project, i) => (
             <ProjectRow key={project.slug} project={project} flip={i % 2 === 1} headingLevel={2} />

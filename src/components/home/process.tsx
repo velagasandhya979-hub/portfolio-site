@@ -62,7 +62,7 @@ export function Process({ note, tone = "base" }: { note?: string; tone?: Tone })
   }, []);
 
   return (
-    <Section tone={tone} id="how-we-work" aria-labelledby="process-title" className="section-y" journey="gear" journeyClassName="mt-2 size-24 lg:mt-7 lg:size-52">
+    <Section tone={tone} id="how-we-work" aria-labelledby="process-title" className="section-y">
       <div className="wrap">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
@@ -71,7 +71,7 @@ export function Process({ note, tone = "base" }: { note?: string; tone?: Tone })
               How We Work
             </h2>
           </div>
-          <p className="prose-copy lg:col-span-5 lg:mt-28">
+          <p className="prose-copy lg:col-span-5">
             Seven stages, from the first conversation to support after launch. You always know what
             happens next, and nothing is built until you have agreed the plan.
           </p>

@@ -6,7 +6,7 @@ import { projects } from "@/lib/projects";
 
 export function SelectedWork() {
   return (
-    <Section tone="alt" id="work" aria-labelledby="work-title" className="section-y" journey="browser" journeyClassName="mt-2 size-24 lg:mt-7 lg:size-52">
+    <Section tone="alt" id="work" aria-labelledby="work-title" className="section-y">
       <div className="wrap">
         <Reveal className="flex flex-col items-start gap-6">
           <div>

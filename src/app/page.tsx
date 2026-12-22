@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ChatbotSpotlight } from "@/components/home/chatbot-spotlight";
 import { ContactCta } from "@/components/home/contact-cta";
+import { Chapters } from "@/components/film/chapters";
+import { Film } from "@/components/film/film";
 import { Faq } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
 import { Offerings } from "@/components/home/offerings";
@@ -29,7 +31,10 @@ const homeFaq = faqItems(["time", "provide", "chatbot", "revisions", "internatio
 export default function HomePage() {
   return (
     <main id="main" className="flex-1">
-      <Hero />
+      <Film>
+        <Hero />
+        <Chapters />
+      </Film>
       <Process />
       <SelectedWork />
       <Offerings />

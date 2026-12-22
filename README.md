@@ -31,9 +31,8 @@ white, gradients, transparency or shadows: light blue-grey and graphite with
 one ember accent (the "Cool Grey" palette, see "Colour system"). There is a
 **light and a dark theme**; every section, the hero included, follows the
 theme, so the page always reads as one piece. The first screen is the studio's
-name drawn by fine flowing pixels beside a 3D landscape of cubes, and as you
-scroll the cubes fly down the page and build a 3D object for each section (see
-"Motion"). Layout patterns are
+name drawn by fine flowing pixels beside a 3D laptop, and scrolling plays a 3D
+film of what the studio does, on real client screens (see "Motion"). Layout patterns are
 taken from Wise, Notion, Linear, Framer, Ueno, Basecamp, Designjoy and Brittany
 Chiang's portfolio.
 
@@ -275,14 +274,14 @@ the site shows the light theme.
 
 Rules:
 
-- **No gradients, no transparency, no shadows, no filters.** (The 3D cubes are
-  the exception: their sides are shades of these colours.) Hover states swap
+- **No gradients, no transparency, no shadows, no filters.** (The 3D film is
+  the exception: its objects are lit and cast real shadows.) Hover states swap
   one palette colour for another. Depth comes from 1px lines and frames.
 - **Bands.** A section sets `data-band="base" | "alt" | "ember"` (use the
   `Section` component): the page background, the alternate one, or the ember
   call-to-action band. Each band takes its text, muted, rule, accent, focus-ring
   and button colours from the theme as CSS variables. A `Section` paints its
-  colour on a layer underneath it (`band-section`), so the 3D scene can sit
+  colour on a layer underneath it (`band-section`), so the 3D film can sit
   between the colour and the content.
 - **Components use band colours, not palette names**: `text-fg`, `text-muted`,
   `text-accent`, `bg-surface`, `bg-raised` (cards and boxes on a band),
@@ -296,7 +295,7 @@ Rules:
   blocks in `globals.css`, plus the hex values in `icon.svg` (then
   `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
   `manifest.ts` and the `themeColor` in `layout.tsx`. The hero name and the
-  3D scene read their colours from the bands, so they follow on their own.
+  3D film read their colours from the bands, so they follow on their own.
   (The favicon and app icons still use the earlier, near-identical ink.)
 
 Typography: **Instrument Sans** for headings and body, **JetBrains Mono** for
@@ -342,22 +341,25 @@ Deliberately restrained, and nothing waits on JavaScript to become visible.
   and the browser is idle, pauses off screen or in a hidden tab, runs at 30
   frames a second on touch screens (sleeping between waves) and draws a still
   name with `prefers-reduced-motion`.
-- **3D pixel scene** (`scene/pixel-scene.tsx`, mounted in `app/template.tsx`):
-  one WebGL canvas, written by hand (`scene/gl.ts`), so no 3D library is
-  downloaded. Everything in it is a shaded cube.
-  - *Landscape:* in the hero, cubes roll like waves beside and below the name,
-    rise and light up in ember under the pointer, and send out a ring where
-    you click or tap. Scrolling flies over them. The land flattens and breaks
-    up around every `[data-landscape-clear]` block, so no cube is behind text.
-  - *Journey:* as you scroll, cubes lift off the landscape, spiral down the
-    free margin on the right and build a 3D object at the top right of a
-    section, which turns as you scroll past and leans to the pointer. A section
-    asks for one with `<Section journey="gear">`; the shapes are in
-    `scene/shapes.ts`, and `journeyClassName` sets the size of its space.
-  - The canvas sits between the sections' colour and their content, never takes
-    clicks, and away from the hero draws only while something moves. A device
-    that can't keep up lowers its own resolution. With reduced motion
-    everything stands still; without WebGL the spaces stay empty.
+- **The 3D film** (`film/`, home page only): a laptop with the studio's mark
+  turns, opens on a real client's store, the page lifts apart into its layers,
+  a phone flies out, chat replies pop up, an enquiry travels along a line of
+  steps, and the camera pulls back on all of it.
+  - *Scrolling is the timeline.* A canvas sticks to the screen while the hero
+    and six chapters (`film/chapters.tsx`) scroll over it. Nothing takes over
+    the scrolling, and the words are ordinary page text.
+  - *Directing it:* `film/scene.ts` holds the camera, laptop and phone moves as
+    tables of keys. Whole numbers are chapters. `film/models.ts` builds the
+    objects in code; the screens are the real screenshots in `public/work`.
+  - *Framing:* the camera measures the free space beside (or, on phones, above)
+    the text and steps back until everything fits. Words fade with the camera.
+  - *Loading:* the opening shot shows at once as a picture (`poster-*.webp`,
+    rendered from the scene). The engine (three.js, about 150 KB compressed)
+    loads when the browser is idle. Without a graphics chip it waits for the
+    first scroll or mouse move. With reduced motion, or without WebGL or
+    JavaScript, each chapter shows a still picture instead.
+  - Change the laptop, its colours or the first camera key, and the posters
+    must be rendered again.
 - **Depth on screenshots** (`motion/depth.tsx`): project screens lean back as
   they enter, stand up in the middle of the screen, tip away as they leave and
   turn towards the mouse, with the phone standing in front.
@@ -482,37 +484,42 @@ the privacy rules and the legal note are in
 
 ## Verification
 
-Last full pass: 22 December 2026, after the 3D scene and the new assistant, on
+Last full pass: 22 December 2026, after the 3D film, on
 a production build, in Chromium only (not yet tested in Safari, Firefox or on
 a real phone). Everything below passed, in both themes wherever colour matters.
 
 - **Build:** the production build, lint and the type check.
-- **Lighthouse**, home page. The test machine has no graphics chip, so the
-  processor draws the 3D; there the landscape rests instead of moving on its
-  own, and these scores measure that version.
-  - Mobile: Performance 81–89 (94–96 before the 3D), Largest Contentful Paint
-    1.7 s with DevTools throttling and 2.8–3.6 s simulated, layout shift 0.
-    Accessibility, Best Practices and SEO 100.
+- **Lighthouse**, home page. The test machine has no graphics chip, and there
+  the film starts with the first scroll or mouse move, so these scores cover
+  the page up to that moment.
+  - Mobile: Performance 82–88 (94–96 before any 3D), Largest Contentful Paint
+    2.9–3.6 s simulated, layout shift 0. Accessibility, Best Practices and SEO
+    100.
   - Desktop: 100 in all four categories.
-  - The scene's own code takes about 2 ms a frame on a processor slowed down
-    four times (the drawing itself left out, as a phone's graphics chip does it).
-- **Contrast**, in each theme: 2,532 text nodes on 11 pages at desktop and
-  phone widths, 2,249 on the legal pages, and 364 state checks (hover, focus
+  - The film's own code takes 1–2 ms a frame on a processor slowed down four
+    times (the drawing left out, as a phone's graphics chip does it).
+  - Without a graphics chip a frame takes about 20 ms at phone size and 35–50 ms
+    at desktop size, after one stall of about 1.5 s when the film starts. If a
+    device stays far too slow, the film steps aside for the still pictures.
+- **Contrast**, in each theme: 2,572 text nodes on 11 pages at desktop and
+  phone widths, 2,249 on the legal pages, and 366 state checks (hover, focus
   rings, the open assistant, the brief form's choices, errors and
   confirmations), all at WCAG AA or better, checked after every scroll reveal
   has run (section colours read from their underlayer).
 - **Palette:** every computed colour on every page, section underlayers
   included, is one of the theme's seven tokens, with no white, gradients,
-  transparency, shadows or filters.
+  transparency, shadows or filters, except the film's opening picture.
 - **Theme switch** (23 checks): the first paint follows the system setting;
   the switch changes the theme, saves the choice, keeps it after a reload and
   on other pages, works from the keyboard and repaints the pixel name. It is
   hidden without JavaScript.
-- **3D scene** (55 checks): on five screen sizes and at five scroll positions,
-  not one pixel of a cube is behind the hero text; each section's object is
-  built, and in 216 views at six widths none of them touches text; it stops drawing away from the hero, never takes clicks and is hidden
-  from screen readers; it stands still with reduced motion, rests without a
-  graphics chip, and the page works without WebGL.
+- **3D film** (17 checks): it stops drawing off screen and starts again, never
+  takes clicks, is hidden from screen readers, survives a theme switch and
+  leaving the page, and gives way to still pictures with reduced motion,
+  without WebGL or JavaScript, and on a device that is too slow. In 280 views
+  at seven screen sizes nothing 3D is behind readable text; the closest are the
+  laptop's corner at the edge of the pixel name's line, and on a portrait
+  tablet one label while it is still fading in.
 - **Behaviour** (124 checks): navigation (Experiments included), the mobile
   menu, the FAQ, all links, the assistant, the brief form (including
   `?package=` for every service and the combo) and the no-JavaScript
