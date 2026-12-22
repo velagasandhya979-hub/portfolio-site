@@ -106,7 +106,7 @@ export const plans: Plan[] = [
     slug: "website-maintenance",
     name: "Website Maintenance",
     for: "websites",
-    price: { type: "monthly", min: 15, max: 30 },
+    price: { type: "monthly", min: 20, max: 30 },
     coverage: ["Minor updates", "Content updates", "Basic fixes", "Maintenance checks", "Small adjustments"],
     notes: [
       "Not unlimited development: new pages, major features and redesigns are charged separately.",
@@ -135,7 +135,7 @@ export const plans: Plan[] = [
     slug: "care-plus",
     name: "Care+ Maintenance",
     for: "AI chatbots",
-    price: { type: "monthly", min: 35 },
+    price: { type: "monthly", min: 30 },
     coverage: [
       "Chatbot maintenance",
       "Integration maintenance",
