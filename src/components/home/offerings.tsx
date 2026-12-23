@@ -43,9 +43,9 @@ const rows: Row[] = [
  */
 export function Offerings() {
   return (
-    <Section tone="base" id="services" aria-labelledby="offer-title" className="section-y" data-journey="blocks">
+    <Section tone="base" id="services" aria-labelledby="offer-title" className="section-y">
       <div className="wrap">
-        <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <Reveal className="flex flex-col items-start gap-6">
           <h2 id="offer-title" className="title-xl max-w-3xl">
             I can help you with
           </h2>

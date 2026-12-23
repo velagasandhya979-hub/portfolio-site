@@ -62,7 +62,7 @@ export function Process({ note, tone = "base" }: { note?: string; tone?: Tone })
   }, []);
 
   return (
-    <Section tone={tone} id="how-we-work" aria-labelledby="process-title" className="section-y" data-journey="gear">
+    <Section tone={tone} id="how-we-work" aria-labelledby="process-title" className="section-y">
       <div className="wrap">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">

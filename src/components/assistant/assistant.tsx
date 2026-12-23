@@ -4,11 +4,12 @@ import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { ASSISTANT_OPEN_EVENT } from "@/components/assistant/assistant-trigger";
-import { answer, greeting, suggestions, type AssistantReply } from "@/lib/assistant";
+import { greeting, suggestions, type AssistantReply } from "@/lib/assistant";
+import { converse, emptyMemory, type Memory } from "@/lib/conversation";
 
 type Message = { id: number; from: "bot" | "user"; reply: AssistantReply };
 
-const MAX_LENGTH = 200;
+const MAX_LENGTH = 400;
 
 function ChatIcon({ className = "" }: { className?: string }) {
   return (
@@ -28,9 +29,11 @@ function CloseIcon({ className = "" }: { className?: string }) {
 }
 
 /**
- * "Quick answers": a small, honest site assistant. It matches keywords
- * against this site's own content (src/lib/assistant.ts). Nothing typed here
- * leaves the browser: no API, no storage, no tracking.
+ * "Quick answers": a small, honest site assistant. It answers from this site's
+ * own content (src/lib/assistant.ts) and remembers the conversation while the
+ * page is open (src/lib/conversation.ts). Nothing typed here leaves the
+ * browser unless the visitor opens WhatsApp or email themselves: no API, no
+ * storage, no tracking.
  */
 export function Assistant() {
   const [open, setOpen] = useState(false);
@@ -39,6 +42,7 @@ export function Assistant() {
   const [draft, setDraft] = useState("");
   const [typing, setTyping] = useState(false);
 
+  const memory = useRef<Memory>(emptyMemory);
   const nextId = useRef(1);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
@@ -57,7 +61,9 @@ export function Assistant() {
 
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      setMessages((list) => [...list, { id: nextId.current++, from: "bot", reply: answer(text) }]);
+      const result = converse(text, memory.current);
+      memory.current = result.memory;
+      setMessages((list) => [...list, { id: nextId.current++, from: "bot", reply: result.reply }]);
       setTyping(false);
     }, 450);
   }
@@ -111,7 +117,9 @@ export function Assistant() {
     }
   }
 
-  const remaining = suggestions.filter((item) => !asked.includes(item));
+  // Follow-ups to the last answer first, then the general questions.
+  const followUps = messages[messages.length - 1]?.reply.next ?? [];
+  const remaining = [...new Set([...followUps, ...suggestions])].filter((item) => !asked.includes(item));
 
   return (
     <>
@@ -168,7 +176,7 @@ export function Assistant() {
                   </p>
                 ) : (
                   <div key={message.id} className="max-w-[92%] self-start">
-                    <p className="rounded-lg rounded-bl-sm bg-raised px-3.5 py-2.5 text-[0.925rem] leading-relaxed text-fg [overflow-wrap:anywhere]">
+                    <p className="rounded-lg rounded-bl-sm whitespace-pre-line bg-raised px-3.5 py-2.5 text-[0.925rem] leading-relaxed text-fg [overflow-wrap:anywhere]">
                       {message.reply.text}
                     </p>
                     {message.reply.links?.length ? (
@@ -242,7 +250,7 @@ export function Assistant() {
                 maxLength={MAX_LENGTH}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
-                placeholder="Ask about prices, contact, timelines…"
+                placeholder="Ask anything, or describe your business…"
                 className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-surface px-3.5 text-[0.95rem] text-fg placeholder:text-muted focus-visible:border-fg"
               />
               <button
@@ -257,7 +265,7 @@ export function Assistant() {
               </button>
             </form>
             <p className="px-4 pb-3 text-[0.72rem] leading-snug text-muted">
-              Answers come from this site. Nothing you type is sent or stored.
+              Answers come from this site. Nothing is sent unless you open WhatsApp or email.
             </p>
           </m.div>
         ) : null}

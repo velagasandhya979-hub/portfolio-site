@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/home/contact-cta";
+import { Depth } from "@/components/motion/depth";
 import { Reveal } from "@/components/motion/reveal";
 import { BrowserFrame } from "@/components/ui/browser-frame";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -120,16 +121,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <Section tone="base" className="pt-14 sm:pt-20">
         <div className="wrap">
           <Reveal>
-            <div className="relative sm:pb-16 sm:pr-16">
+            <Depth side="centre">
+            <div className="relative [transform-style:preserve-3d] sm:pb-16 sm:pr-16">
               <BrowserFrame label={project.domain}>
                 <ShotImage shot={project.cover} sizes="(min-width: 1280px) 1100px, 92vw" preload />
               </BrowserFrame>
-              <div className="absolute bottom-0 right-0 hidden w-[20%] sm:block">
+              <div className="absolute bottom-0 right-0 hidden w-[20%] sm:block [transform:translateZ(70px)]">
                 <PhoneFrame>
                   <ShotImage shot={project.phone} sizes="230px" />
                 </PhoneFrame>
               </div>
             </div>
+            </Depth>
           </Reveal>
         </div>
 

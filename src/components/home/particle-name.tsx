@@ -420,6 +420,6 @@ export function ParticleName() {
   }, []);
 
   // z-index -1: above the hero's colour layer and the background pixel
-  // journey, below the hero's text (see band-section in globals.css).
+  // film, below the hero's text (see band-section in globals.css).
   return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 size-full" />;
 }

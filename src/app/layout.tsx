@@ -93,6 +93,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Lets Next.js open new pages at the top instead of gliding there.
+      data-scroll-behavior="smooth"
       data-theme="light"
       className={`${sans.variable} ${mono.variable} h-full`}
       suppressHydrationWarning

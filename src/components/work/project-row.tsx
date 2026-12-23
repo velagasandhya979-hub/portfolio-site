@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Depth } from "@/components/motion/depth";
 import { Reveal } from "@/components/motion/reveal";
 import { BrowserFrame } from "@/components/ui/browser-frame";
 import { Arrow, ButtonLink } from "@/components/ui/button-link";
@@ -27,20 +28,22 @@ export function ProjectRow({
     <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <Reveal className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
         <Link href={caseStudy} tabIndex={-1} aria-hidden="true" className="group block">
-          <div className="relative sm:pb-12 sm:pr-12">
+          <Depth side={flip ? "right" : "left"}>
+          <div className="relative [transform-style:preserve-3d] sm:pb-12 sm:pr-12">
             <div className="transition-transform duration-300 ease-out-soft group-hover:-translate-y-1">
               <BrowserFrame label={project.domain}>
                 <ShotImage shot={project.cover} sizes="(min-width: 1024px) 55vw, 100vw" />
               </BrowserFrame>
             </div>
             <div
-              className="absolute bottom-0 right-0 hidden w-[23%] transition-transform duration-300 ease-out-soft group-hover:-translate-y-2 sm:block"
+              className="absolute bottom-0 right-0 hidden w-[23%] sm:block [transform:translateZ(70px)]"
             >
               <PhoneFrame>
                 <ShotImage shot={project.phone} sizes="180px" />
               </PhoneFrame>
             </div>
           </div>
+          </Depth>
         </Link>
       </Reveal>
 

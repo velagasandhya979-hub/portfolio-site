@@ -18,6 +18,8 @@ getting in touch:
   chatbot combo, each with what it includes, and starting prices on the
   services and pricing pages. The home page shows no prices on purpose: it
   leads with the work and the offer.
+- **Four projects**: one client site (Sandya Silks) and three demos, always
+  labelled as demos (Chandra Estates, Ironvale gym, Lumora Dental).
 - **Clear terms**: Terms, Privacy and Refund & Cancellation pages, and a set of
   client documents for running a project (see `documents/README.md`).
 - **A working demo** of the chatbot service: the real chatbot on the Chandra
@@ -31,9 +33,8 @@ white, gradients, transparency or shadows: light blue-grey and graphite with
 one ember accent (the "Cool Grey" palette, see "Colour system"). There is a
 **light and a dark theme**; every section, the hero included, follows the
 theme, so the page always reads as one piece. The first screen is the studio's
-name drawn by fine flowing pixels that react to the pointer, and as you scroll
-a few of those pixels travel down the page and form a small icon above each
-section (see "Motion"). Layout patterns are
+name drawn by fine flowing pixels beside a 3D laptop, and scrolling plays a 3D
+film of what the studio does, on real client screens (see "Motion"). Layout patterns are
 taken from Wise, Notion, Linear, Framer, Ueno, Basecamp, Designjoy and Brittany
 Chiang's portfolio.
 
@@ -58,6 +59,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run lint`  | Run ESLint                                           |
 | `npm run icons` | Rebuild the favicon and app icons from `icon.svg`    |
 | `npm run docs`  | Make client documents (see `documents/README.md`)    |
+| `npm run chat:check` | Self-check for the site assistant's answers       |
 | `npm run docs:check` | Self-check for the document generator          |
 
 > This repo uses a Next.js version with breaking changes. Read the bundled docs
@@ -224,8 +226,9 @@ src/
     ├── pricing.ts                 # every price (site, assistant and documents)
     ├── projects.ts                # project data and screenshots
     ├── services.ts                # services, How We Work steps, FAQ
-    └── assistant.ts               # the site assistant's answers (no AI, no network)
-public/work/                       # real screenshots of the two live sites (WebP)
+    ├── assistant.ts               # the site assistant's answers (no AI, no network)
+    └── conversation.ts            # its memory, suggestions, budgets and estimates
+public/work/                       # real screenshots of the live projects (WebP)
 public/icon-*.png                  # manifest icons (generated)
 assets/fonts/                      # Instrument Sans for the share image and documents + licence
 scripts/make-icons.mjs             # builds every bitmap icon from icon.svg
@@ -273,14 +276,15 @@ the site shows the light theme.
 
 Rules:
 
-- **No gradients, no transparency, no shadows, no filters.** Hover states swap
+- **No gradients, no transparency, no shadows, no filters.** (The 3D film is
+  the exception: its objects are lit and cast real shadows.) Hover states swap
   one palette colour for another. Depth comes from 1px lines and frames.
 - **Bands.** A section sets `data-band="base" | "alt" | "ember"` (use the
   `Section` component): the page background, the alternate one, or the ember
   call-to-action band. Each band takes its text, muted, rule, accent, focus-ring
   and button colours from the theme as CSS variables. A `Section` paints its
-  colour on a layer underneath it (`band-section`), so the background pixel
-  journey can pass between the colour and the content.
+  colour on a layer underneath it (`band-section`), so the 3D film can sit
+  between the colour and the content.
 - **Components use band colours, not palette names**: `text-fg`, `text-muted`,
   `text-accent`, `bg-surface`, `bg-raised` (cards and boxes on a band),
   `border-line`. The only fixed pairing is ink text on an ember fill (5.5:1 in
@@ -293,7 +297,7 @@ Rules:
   blocks in `globals.css`, plus the hex values in `icon.svg` (then
   `npm run icons`), `share-image.png/route.tsx`, `global-error.tsx`,
   `manifest.ts` and the `themeColor` in `layout.tsx`. The hero name and the
-  pixel journey read their colours from the bands, so they follow on their own.
+  3D film read their colours from the bands, so they follow on their own.
   (The favicon and app icons still use the earlier, near-identical ink.)
 
 Typography: **Instrument Sans** for headings and body, **JetBrains Mono** for
@@ -339,26 +343,32 @@ Deliberately restrained, and nothing waits on JavaScript to become visible.
   and the browser is idle, pauses off screen or in a hidden tab, runs at 30
   frames a second on touch screens (sleeping between waves) and draws a still
   name with `prefers-reduced-motion`.
-- **Pixel journey** (`pixel-journey.tsx`, mounted in `app/template.tsx`): a
-  subtle background animation tied to scrolling. A few dozen pixels peel off
-  the hero name as you scroll, drift along the edge of the screen (trailing a
-  little when you scroll fast) and gather into a small pixel icon in the empty
-  space above each section's heading, then scatter again. A section asks for
-  an icon with `data-journey="<name>"`: `gear` (How We Work, About), `browser`
-  (work), `blocks` (services), `chat` (chatbot, contact), `network` (advanced
-  chatbots), `funnel` (lead collection), `question` (FAQ), `growth` (the call
-  to action) and `spark` (every page header). Past the last icon the pixels
-  stay in it and scroll away with it. Icons are drawn in the band's hairline
-  colour with a few ember pixels (tone-on-tone clay on the ember band), and
-  pixels only light up while they fly. One canvas on a sticky, screen-sized
-  layer between the sections' colour and their content, so it never covers
-  text, cards or buttons; it draws only while you scroll or while pixels are
-  settling. With reduced motion nothing travels: each icon is drawn in its
-  place.
+- **The 3D film** (`film/`, home page only): a laptop with the studio's mark
+  turns, opens on a real client's store, the page lifts apart into its layers,
+  a phone flies out, chat replies pop up, an enquiry travels along a line of
+  steps, and the camera pulls back on all of it.
+  - *Scrolling is the timeline.* A canvas sticks to the screen while the hero
+    and six chapters (`film/chapters.tsx`) scroll over it. Nothing takes over
+    the scrolling, and the words are ordinary page text.
+  - *Directing it:* `film/scene.ts` holds the camera, laptop and phone moves as
+    tables of keys. Whole numbers are chapters. `film/models.ts` builds the
+    objects in code; the screens are the real screenshots in `public/work`.
+  - *Framing:* the camera measures the free space beside (or, on phones, above)
+    the text and steps back until everything fits. Words fade with the camera.
+  - *Loading:* the opening shot shows at once as a picture (`poster-*.webp`,
+    rendered from the scene). The engine (three.js, about 150 KB compressed)
+    loads when the browser is idle. Without a graphics chip it waits for the
+    first scroll or mouse move. With reduced motion, or without WebGL or
+    JavaScript, each chapter shows a still picture instead.
+  - Change the laptop, its colours or the first camera key, and the posters
+    must be rendered again.
+- **Depth on screenshots** (`motion/depth.tsx`): project screens lean back as
+  they enter, stand up in the middle of the screen, tip away as they leave and
+  turn towards the mouse, with the phone standing in front.
 - **Page headers** use a short CSS fade-and-rise.
 - **Scroll reveals** (`motion/reveal.tsx`): the server HTML hides nothing.
   After the page loads, only blocks that are still below the fold are hidden,
-  and each fades in once as it scrolls into view. Keyboard focus reveals a
+  and each swings up out of the page once as it scrolls into view. Keyboard focus reveals a
   block at once, and printing shows everything.
 - **Motion** (`LazyMotion`, small bundle) runs the mobile menu, the assistant
   panel and the Experiments page.
@@ -388,7 +398,8 @@ to or stored on this site.
 
 ## The site assistant
 
-`src/components/assistant/assistant.tsx` and `src/lib/assistant.ts`. A
+`src/components/assistant/assistant.tsx`, `src/lib/assistant.ts` (the answers)
+and `src/lib/conversation.ts` (the conversation around them). A
 "Questions?" button opens a small panel that answers common questions about
 contact details, services, prices, timelines, work, process, payments,
 refunds, privacy and the studio itself, with buttons to the right page, or
@@ -402,6 +413,17 @@ straight to email and WhatsApp.
   number"), plurals, endings and small typos ("contcat", "pricng") still
   count, and phrases weigh more than single words. Price questions are
   answered by the service they are about ("how much is a chatbot?").
+- **Conversation** (`conversation.ts`): it answers up to three questions in one
+  message; remembers what is being discussed, so "and how long?" or "what's
+  included?" work; suggests a package for a kind of business; checks a budget;
+  adds up starting prices, using the combo when it applies; and leaves out
+  what the visitor already has or doesn't want.
+- **Handover:** once it knows what someone wants, a "WhatsApp this" button
+  opens their own WhatsApp with a short summary. They press send themselves.
+- Every amount is worked out from `pricing.ts`, so change prices there only.
+  Run `npm run chat:check` after changing prices, services or answers.
+- **Adding real AI later** needs a small server for the API key (a static site
+  can't keep one secret). `converse()` is the one function to replace.
 - Questions it can't match get "I'm not sure I understood that", with the
   email address and WhatsApp number, so nobody is left at a dead end.
 - **To add an answer**, add a topic to `topics` in `src/lib/assistant.ts`
@@ -464,57 +486,60 @@ the privacy rules and the legal note are in
 
 ## Verification
 
-Last full pass: 21 December 2026, after the Cool Grey palette, the
-fine-pixel hero name and the scroll pixel journey, on a production build, in
-Chromium only (not yet tested in Safari or Firefox). Everything below passed,
-in both themes wherever colour matters.
+Last full pass: 22 December 2026, after the 3D film; the pages, layout,
+contrast, assistant and export checks again on 23 December, after the Ironvale
+and Lumora case studies. All on
+a production build, in Chromium only (not yet tested in Safari, Firefox or on
+a real phone). Everything below passed, in both themes wherever colour matters.
 
 - **Build:** the production build, lint and the type check.
-- **Lighthouse**, mobile, home page:
-  - DevTools throttling (slow 4G, 4× slower CPU), three runs: Performance
-    94–95, Largest Contentful Paint 1.6–1.7 s, Total Blocking Time
-    240–260 ms, layout shift 0. The pixel name and the journey start only once
-    the page has loaded and the browser is idle.
-  - Simulated throttling (what PageSpeed Insights uses), five runs:
-    Performance 95–96 in four (one cold run scored 90), and 100 for
-    Accessibility, Best Practices and SEO. Largest Contentful Paint 2.7 s
-    (3.4 s in the cold run), layout shift 0.
+- **Lighthouse**, home page. The test machine has no graphics chip, and there
+  the film starts with the first scroll or mouse move, so these scores cover
+  the page up to that moment.
+  - Mobile: Performance 82–88 (94–96 before any 3D), Largest Contentful Paint
+    2.9–3.6 s simulated, layout shift 0. Accessibility, Best Practices and SEO
+    100.
   - Desktop: 100 in all four categories.
-  - Other pages were last measured on 11 December: `/pricing`, `/contact`,
-    `/services` and `/terms` scored 94–97 (simulated).
-- **Contrast**, in each theme: 2,532 text nodes on 11 pages at desktop and
-  phone widths, 2,249 on the legal pages, and 364 state checks (hover, focus
+  - The film's own code takes 1–2 ms a frame on a processor slowed down four
+    times (the drawing left out, as a phone's graphics chip does it).
+  - Without a graphics chip a frame takes about 20 ms at phone size and 35–50 ms
+    at desktop size, after one stall of about 1.5 s when the film starts. If a
+    device stays far too slow, the film steps aside for the still pictures.
+- **Contrast**, in each theme: 3,008 text nodes on 13 pages at desktop and
+  phone widths, 2,249 on the legal pages, and 366 state checks (hover, focus
   rings, the open assistant, the brief form's choices, errors and
   confirmations), all at WCAG AA or better, checked after every scroll reveal
   has run (section colours read from their underlayer).
 - **Palette:** every computed colour on every page, section underlayers
   included, is one of the theme's seven tokens, with no white, gradients,
-  transparency, shadows or filters.
+  transparency, shadows or filters, except the film's opening picture.
 - **Theme switch** (23 checks): the first paint follows the system setting;
   the switch changes the theme, saves the choice, keeps it after a reload and
   on other pages, works from the keyboard and repaints the pixel name. It is
   hidden without JavaScript.
-- **Pixel journey** (15 checks): hidden while you're at the top of the home
-  page (the pixels sit in the name), appears as you scroll, stops drawing once
-  the pixels settle, never takes clicks and is hidden from screen readers;
-  every inner page draws its header icon; with reduced motion the icons are
-  drawn in place and nothing moves on its own.
-- **Behaviour** (124 checks): navigation (Experiments included), the mobile
+- **3D film** (17 checks): it stops drawing off screen and starts again, never
+  takes clicks, is hidden from screen readers, survives a theme switch and
+  leaving the page, and gives way to still pictures with reduced motion,
+  without WebGL or JavaScript, and on a device that is too slow. In 280 views
+  at seven screen sizes nothing 3D is behind readable text; the closest are the
+  laptop's corner at the edge of the pixel name's line, and on a portrait
+  tablet one label while it is still fading in.
+- **Behaviour** (134 checks): navigation (Experiments included), the mobile
   menu, the FAQ, all links, the assistant, the brief form (including
   `?package=` for every service and the combo) and the no-JavaScript
   fallbacks. The hero has no prices, screenshots or "recent work" line and no
   dot grid; the pixel name animates, screen readers still read "Pixel
-  Studios", and reduced motion gets one still frame. 50 more checks cover the
+  Studios", and reduced motion gets one still frame. 60 more checks cover the
   scroll reveals.
-- **Assistant:** 92 test questions, plus 47 held-out ones written separately
-  and not used for tuning, reach the right answer, including many ways of
-  asking for contact details ("how can I contact you", "whats ur no",
-  "email?", "ph no?"). 61 browser checks cover the assistant and the brief
-  form, multiple choices and the real "Send by email" and WhatsApp flows
-  included, and 16 more cover form hydration.
+- **Assistant:** 316 test messages reach the right answer, bar one: 139 single
+  questions, 57 turns of longer chats, and 120 new messages in four batches.
+  The batches were written before it had seen them; on first contact it got
+  82%, 80%, 72% and 95% right, and the causes of the misses were fixed. Expect
+  real visitors to find gaps too. 61 browser checks cover the panel and the
+  brief form, and 16 more the form's hydration.
 - **Layout:** no sideways scrolling on any page at 320, 390, 768, 1024 and
-  1440 px (55 checks), the legal pages and `?package=` links included (18).
-- **GitHub Pages export** (44 checks): built with `GITHUB_PAGES=true` and
+  1440 px (65 checks), the legal pages and `?package=` links included (18).
+- **GitHub Pages export** (48 checks): built with `GITHUB_PAGES=true` and
   served under `/portfolio-site/` like Pages does: every page, asset and link
   works, the sitemap lists every page once, the theme switch and the pixel
   name work, and no client document is in the export.

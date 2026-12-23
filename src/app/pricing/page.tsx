@@ -32,7 +32,7 @@ export default function PricingPage() {
         </ButtonLink>
       </PageHeader>
 
-      <Section tone="base" aria-labelledby="services-title" className="section-y" data-journey="blocks">
+      <Section tone="base" aria-labelledby="services-title" className="section-y">
         <div className="wrap">
           <h2 id="services-title" className="sr-only">
             Services
