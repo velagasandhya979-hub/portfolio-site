@@ -51,6 +51,7 @@ const chats = [
   [["Will my site rank #1 on google?", ["No, and"]]],
   [["how much is a website? can you cook biryani?", [`$${website}`, "couldn’t answer"]]],
   [["asdf qwer", ["not sure I understood", "@gmail.com"]]],
+  [["show me your work", ["Ironvale", "Lumora", "demo project"]]],
 ];
 
 let checked = 0;
@@ -69,5 +70,11 @@ for (const chat of chats) {
     for (const link of result.reply.links ?? []) assert.match(link.href, /^(\/|mailto:|https:\/\/wa\.me\/)/);
     checked += 1;
   }
+}
+// A gym, a dentist and a property business are each shown the demo made for them.
+for (const [message, page] of [["I run a gym", "ironvale-gym"], ["I am a dentist, what do you suggest?", "lumora-dental"], ["I have a real estate business", "chandra-estates"]]) {
+  const { reply } = converse(message, emptyMemory);
+  assert.ok(reply.links?.some((link) => link.href === `/work/${page}`), `"${message}" should link to ${page}`);
+  checked += 1;
 }
 console.log(`Assistant self-check passed (${checked} messages).`);

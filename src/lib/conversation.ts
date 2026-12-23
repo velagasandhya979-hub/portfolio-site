@@ -53,11 +53,15 @@ type Business = { words: RegExp; name: string; why: string; needs: ServiceSlug[]
 
 const sandya: AssistantLink = { label: "See Sandya Silks", href: "/work/sandya-silks" };
 const chandra: AssistantLink = { label: "See Chandra Estates", href: "/work/chandra-estates" };
+const ironvale: AssistantLink = { label: "See the Ironvale gym demo", href: "/work/ironvale-gym" };
+const lumora: AssistantLink = { label: "See the Lumora dental demo", href: "/work/lumora-dental" };
 
 const BUSINESSES: Business[] = [
   { words: /\b(restaurants?|cafes?|coffee shop|bakery|bakeries|food truck|catering|cloud kitchen|bar|pub)s?\b/, name: "a food business", why: "the website covers your menu, photos, location and bookings, and the chatbot answers the questions guests keep asking", needs: ["website", "basic-chatbot"] },
   { words: /\b(real estate|realtors?|property|properties|realty|estate agents?|builders?)s?\b/, name: "a property business", why: "the website holds searchable listings, and the chatbot answers buyers’ first questions", needs: ["website", "basic-chatbot"], example: chandra },
-  { words: /\b(clinics?|dentists?|dental|doctors?|hospital|physio|salons?|spa|barbers?|gym|fitness|yoga|vet)s?\b/, name: "an appointment business", why: "the website shows your services and takes booking requests, and the chatbot handles opening hours, prices and other everyday questions", needs: ["website", "basic-chatbot"] },
+  { words: /\b(gym|fitness|yoga|crossfit)s?\b/, name: "a gym or fitness studio", why: "the website shows your services and takes booking requests, and the chatbot handles opening hours, prices and other everyday questions", needs: ["website", "basic-chatbot"], example: ironvale },
+  { words: /\b(dentists?|dental|orthodontists?|clinics?)\b/, name: "a clinic", why: "the website shows your services and takes booking requests, and the chatbot handles opening hours, prices and other everyday questions", needs: ["website", "basic-chatbot"], example: lumora },
+  { words: /\b(doctors?|hospital|physio|salons?|spa|barbers?|vet)s?\b/, name: "an appointment business", why: "the website shows your services and takes booking requests, and the chatbot handles opening hours, prices and other everyday questions", needs: ["website", "basic-chatbot"] },
   { words: /\b(hotels?|resort|homestay|travel|tours?|tourism|guest house)s?\b/, name: "a travel business", why: "the website shows your rooms or trips and takes enquiries, and the chatbot answers guests’ common questions", needs: ["website", "basic-chatbot"] },
   { words: /\b(schools?|tutors?|tuition|coaching|academy|courses?|college|training)s?\b/, name: "an education business", why: "the website covers your courses and enquiries, and the chatbot answers questions about timings, fees and admissions", needs: ["website", "basic-chatbot"] },
   { words: /\b((?:i|we) sell|boutiques?|bookstore|florist|clothing|clothes|sarees?|saris?|jewell?ery|fashion|furniture|grocery|retail|shop|store|ecommerce|e commerce)s?\b/, name: "a shop", why: "a catalogue with filters and an easy way to order or enquire", needs: ["website"], example: sandya },

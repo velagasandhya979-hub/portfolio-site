@@ -139,7 +139,7 @@ function maintenanceReply(): AssistantReply {
 function workReply(): AssistantReply {
   const lines = projects.map((p) => `${p.name}: ${p.line.replace(/\.$/, "")} (${p.kind.toLowerCase()})`);
   return {
-    text: `Two recent projects, both live: ${lines.join("; ")}.`,
+    text: `${projects.length} projects, all live: ${lines.join("; ")}.`,
     links: [...projects.map((p) => ({ label: p.name, href: `/work/${p.slug}` })), { label: "All work", href: "/work" }],
   };
 }
@@ -311,7 +311,7 @@ const topics: Topic[] = [
   },
   {
     id: "work",
-    keywords: ["your work", "see the demo", "see a demo", "a demo", "demo of", "chatbot demo", "live demo", "see your work", "portfolio", "example", "examples", "projects", "case study", "case studies", "sandya", "silks", "chandra", "estates", "previous work", "past work", "samples", "show me", "demo", "clients"],
+    keywords: ["your work", "see the demo", "see a demo", "a demo", "demo of", "chatbot demo", "live demo", "see your work", "portfolio", "example", "examples", "projects", "case study", "case studies", "sandya", "silks", "chandra", "estates", "ironvale", "lumora", "previous work", "past work", "samples", "show me", "demo", "clients"],
     reply: workReply,
   },
   {

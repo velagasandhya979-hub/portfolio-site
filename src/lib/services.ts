@@ -217,11 +217,11 @@ export const processSteps = [
   },
 ] as const;
 
-/** Only technologies used in real projects (this site, Sandya Silks, Chandra Estates). */
+/** Only technologies used in real projects (this site and those in projects.ts). */
 export const capabilities = [
   {
     title: "Design & front end",
-    items: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Motion"],
+    items: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Motion", "Three.js"],
   },
   {
     title: "Back end & data",

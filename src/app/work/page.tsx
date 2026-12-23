@@ -9,7 +9,7 @@ import { projects } from "@/lib/projects";
 export const metadata: Metadata = pageMetadata({
   title: "Work",
   description:
-    "Selected projects: Sandya Silks, an online saree boutique, and Chandra Estates, a real estate demo with an AI assistant.",
+    "Selected projects: Sandya Silks, an online saree boutique, plus demo sites for a real estate business, a gym and a dental clinic.",
   path: "/work",
 });
 
@@ -19,7 +19,7 @@ export default function WorkPage() {
       <PageHeader
         label="Work"
         title="Selected work."
-        intro="Websites designed and built end to end, both live today. Each case study shows real screens and describes only what was actually built."
+        intro="Websites designed and built end to end, all live today: one for a client, and demos that show what’s possible for other businesses. Each case study shows real screens and describes only what was actually built."
       />
 
       <Section tone="base" aria-label="Projects" className="section-y">

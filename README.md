@@ -18,6 +18,8 @@ getting in touch:
   chatbot combo, each with what it includes, and starting prices on the
   services and pricing pages. The home page shows no prices on purpose: it
   leads with the work and the offer.
+- **Four projects**: one client site (Sandya Silks) and three demos, always
+  labelled as demos (Chandra Estates, Ironvale gym, Lumora Dental).
 - **Clear terms**: Terms, Privacy and Refund & Cancellation pages, and a set of
   client documents for running a project (see `documents/README.md`).
 - **A working demo** of the chatbot service: the real chatbot on the Chandra
@@ -226,7 +228,7 @@ src/
     ├── services.ts                # services, How We Work steps, FAQ
     ├── assistant.ts               # the site assistant's answers (no AI, no network)
     └── conversation.ts            # its memory, suggestions, budgets and estimates
-public/work/                       # real screenshots of the two live sites (WebP)
+public/work/                       # real screenshots of the live projects (WebP)
 public/icon-*.png                  # manifest icons (generated)
 assets/fonts/                      # Instrument Sans for the share image and documents + licence
 scripts/make-icons.mjs             # builds every bitmap icon from icon.svg
@@ -484,7 +486,9 @@ the privacy rules and the legal note are in
 
 ## Verification
 
-Last full pass: 22 December 2026, after the 3D film, on
+Last full pass: 22 December 2026, after the 3D film; the pages, layout,
+contrast, assistant and export checks again on 23 December, after the Ironvale
+and Lumora case studies. All on
 a production build, in Chromium only (not yet tested in Safari, Firefox or on
 a real phone). Everything below passed, in both themes wherever colour matters.
 
@@ -501,7 +505,7 @@ a real phone). Everything below passed, in both themes wherever colour matters.
   - Without a graphics chip a frame takes about 20 ms at phone size and 35–50 ms
     at desktop size, after one stall of about 1.5 s when the film starts. If a
     device stays far too slow, the film steps aside for the still pictures.
-- **Contrast**, in each theme: 2,572 text nodes on 11 pages at desktop and
+- **Contrast**, in each theme: 3,008 text nodes on 13 pages at desktop and
   phone widths, 2,249 on the legal pages, and 366 state checks (hover, focus
   rings, the open assistant, the brief form's choices, errors and
   confirmations), all at WCAG AA or better, checked after every scroll reveal
@@ -520,12 +524,12 @@ a real phone). Everything below passed, in both themes wherever colour matters.
   at seven screen sizes nothing 3D is behind readable text; the closest are the
   laptop's corner at the edge of the pixel name's line, and on a portrait
   tablet one label while it is still fading in.
-- **Behaviour** (124 checks): navigation (Experiments included), the mobile
+- **Behaviour** (134 checks): navigation (Experiments included), the mobile
   menu, the FAQ, all links, the assistant, the brief form (including
   `?package=` for every service and the combo) and the no-JavaScript
   fallbacks. The hero has no prices, screenshots or "recent work" line and no
   dot grid; the pixel name animates, screen readers still read "Pixel
-  Studios", and reduced motion gets one still frame. 50 more checks cover the
+  Studios", and reduced motion gets one still frame. 60 more checks cover the
   scroll reveals.
 - **Assistant:** 316 test messages reach the right answer, bar one: 139 single
   questions, 57 turns of longer chats, and 120 new messages in four batches.
@@ -534,8 +538,8 @@ a real phone). Everything below passed, in both themes wherever colour matters.
   real visitors to find gaps too. 61 browser checks cover the panel and the
   brief form, and 16 more the form's hydration.
 - **Layout:** no sideways scrolling on any page at 320, 390, 768, 1024 and
-  1440 px (55 checks), the legal pages and `?package=` links included (18).
-- **GitHub Pages export** (44 checks): built with `GITHUB_PAGES=true` and
+  1440 px (65 checks), the legal pages and `?package=` links included (18).
+- **GitHub Pages export** (48 checks): built with `GITHUB_PAGES=true` and
   served under `/portfolio-site/` like Pages does: every page, asset and link
   works, the sitemap lists every page once, the theme switch and the pixel
   name work, and no client document is in the export.
