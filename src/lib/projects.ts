@@ -151,7 +151,7 @@ export const projects: Project[] = [
     status: "Live demo",
     role: "Design, development and chatbot setup",
     year: "2026",
-    liveUrl: "https://velagasandhya979-hub.github.io/chandras-real-estate-site/",
+    liveUrl: "https://chandras-real-estate-site.vercel.app",
     features: [
       "Twelve sample properties in four categories, loaded from a data file",
       "Category filters, a price filter, sorting and search by name or location",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
       "A demo enquiry form, clearly marked as not sending anything",
       "Respects the visitor’s reduced-motion setting",
     ],
-    stack: ["HTML", "CSS", "JavaScript", "JSON", "Botpress", "GitHub Pages"],
+    stack: ["HTML", "CSS", "JavaScript", "JSON", "Botpress", "Vercel"],
     cover: desktop(
       "/work/chandra-estates/home.webp",
       "Chandra Estates home page: the name in large serif type beside a photo of a house at dusk.",

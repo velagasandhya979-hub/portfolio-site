@@ -106,10 +106,14 @@ Open [http://localhost:3000](http://localhost:3000).
    Client Service Agreement are templates, not legal advice. Have them reviewed
    by a qualified professional, such as a lawyer, before you rely on them.
 
-## Deploy on GitHub Pages
+## Deploy on GitHub Pages (turned off)
+
+The site now runs on Vercel: <https://portfolio-site-pearl-tau-67.vercel.app>.
+GitHub Pages was unpublished and its workflow disabled on 26 December 2026. The
+notes below apply only if it is switched on again.
 
 `.github/workflows/deploy-pages.yml` builds the site as static files and
-publishes it to `https://velagasandhya979-hub.github.io/portfolio-site/`.
+publishes it under the repository's `github.io` address.
 
 1. Repo **Settings → Pages → Source: GitHub Actions** (one time).
 2. Merge the work into `main`. Every push to `main` deploys; you can also run
@@ -564,7 +568,7 @@ a real phone). Everything below passed, in both themes wherever colour matters.
   really charge.
 - **Trust without a name:** the site shows no personal name, so client
   reviews, a short intro video or a photo on the About page would help.
-- This site and the Chandra Estates demo are hosted on GitHub Pages, so their
-  addresses show the GitHub account name. A custom domain (or a Vercel
-  deploy) would hide it and look more professional.
+- **Vercel plan:** the free Hobby plan is for non-commercial use. A site that
+  sells services needs the paid plan or another host. A custom domain would
+  also look more professional.
 - **Test** in Safari, Firefox and Microsoft Word.
