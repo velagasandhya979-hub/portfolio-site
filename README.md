@@ -108,7 +108,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy on GitHub Pages (turned off)
 
-The site now runs on Vercel: <https://portfolio-site-pearl-tau-67.vercel.app>.
+The site now runs on Vercel: <https://pixel-studios-site.vercel.app>.
 GitHub Pages was unpublished and its workflow disabled on 26 December 2026. The
 notes below apply only if it is switched on again.
 
