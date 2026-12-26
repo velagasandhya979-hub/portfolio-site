@@ -229,7 +229,7 @@ export const capabilities = [
   },
   {
     title: "Chatbots & launch",
-    items: ["Botpress", "FAQ & knowledge setup", "Vercel", "Render", "GitHub Pages"],
+    items: ["Botpress", "FAQ & knowledge setup", "Vercel", "Render"],
   },
 ] as const;
 
