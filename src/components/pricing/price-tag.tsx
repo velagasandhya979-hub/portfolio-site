@@ -32,7 +32,7 @@ export function PriceTag({
       ) : startsAt(price) ? (
         <p className="muted mb-1.5 text-sm font-semibold">Starting from</p>
       ) : null}
-      <p className={`flex flex-wrap items-baseline gap-x-1.5${alignRight ? " sm:justify-end" : ""}`}>
+      <p className={`flex flex-wrap items-baseline gap-x-1.5 ${alignRight ? "sm:justify-end" : ""}`}>
         <span
           className={
             size === "lg"

@@ -139,7 +139,9 @@ export function Assistant() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="band fixed inset-x-3 bottom-[5.25rem] z-40 flex outline-none max-h-[min(38rem,calc(100dvh-7rem))] flex-col overflow-hidden rounded-xl border border-fg sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem]"
+            // 11rem leaves room for the top bar and the round button. On short
+            // screens the chat covers the whole screen, top bar included.
+            className="band fixed inset-x-3 bottom-[5.25rem] z-40 flex outline-none max-h-[min(38rem,100dvh-11rem)] flex-col overflow-hidden rounded-xl border border-fg sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem] short:inset-2 short:z-[60] short:max-h-none short:w-auto"
           >
             <div data-band="alt" className="band flex items-start justify-between gap-4 px-5 py-4">
               <div>
@@ -163,7 +165,7 @@ export function Assistant() {
               role="log"
               aria-live="polite"
               aria-label="Conversation"
-              className="flex min-h-40 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-5"
+              className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-5"
             >
               {messages.map((message) =>
                 message.from === "user" ? (
