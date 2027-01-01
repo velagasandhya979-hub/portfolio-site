@@ -377,6 +377,8 @@ Deliberately restrained, and nothing waits on JavaScript to become visible.
   After the page loads, only blocks that are still below the fold are hidden,
   and each swings up out of the page once as it scrolls into view. Keyboard focus reveals a
   block at once, and printing shows everything.
+- **Links within a page** glide to their place. Back, reload and opening
+  another page go straight there (`motion/providers.tsx`).
 - **Motion** (`LazyMotion`, small bundle) runs the mobile menu, the assistant
   panel and the Experiments page.
 - `prefers-reduced-motion` is respected: animations collapse, scroll reveals

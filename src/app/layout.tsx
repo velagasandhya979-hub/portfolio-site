@@ -120,7 +120,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <SiteNav />
-          <div id="page-content" className="flex flex-1 flex-col">
+          {/* Inert while the menu is open. Isolated, so nothing in it (the chat) covers the menu. */}
+          <div id="page-content" className="flex flex-1 flex-col inert:isolate">
             {children}
             <SiteFooter />
             <Assistant />

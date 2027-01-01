@@ -158,8 +158,13 @@
 
   html {
     background-color: var(--t-surface);
-    scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+  }
+
+  /* Set for a moment when a link within the page is followed (MotionProvider).
+     Always on, Back and reload would glide too, from the top of the page. */
+  html[data-glide] {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -189,7 +194,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
+    html[data-glide] {
       scroll-behavior: auto;
     }
 
@@ -213,6 +218,9 @@
    running text is held to about 65 characters a line.
    Spacing: multiples of 8px (4px for fine adjustments).
    ------------------------------------------------------------------ */
+
+/* Screens with little height: mostly phones held sideways. */
+@custom-variant short (@media (max-height: 30rem));
 
 /* One page column for the whole site. */
 @utility wrap {
