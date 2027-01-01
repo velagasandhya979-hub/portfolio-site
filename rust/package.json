@@ -1,0 +1,9 @@
+{
+  "name": "pixel-studios-rust-styles",
+  "private": true,
+  "description": "Only the Tailwind command that turns styles/site.css into CSS.",
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "tailwindcss": "4.3.3"
+  }
+}

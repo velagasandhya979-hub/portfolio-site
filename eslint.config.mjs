@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Rust copy of this site (its build output).
+    "rust/**",
   ]),
 ]);
 

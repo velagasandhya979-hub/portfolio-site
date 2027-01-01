@@ -169,6 +169,9 @@ The old `/work/chandras-estates` address redirects permanently to
 | Page titles, descriptions, link previews | each page's `metadata`, `src/lib/metadata.ts` |
 | Social-share image                       | `src/app/share-image.png/route.tsx`                 |
 
+`rust/` holds a separate copy of the whole site written in Rust (see its README).
+The live site doesn't use it, and a change in one is not a change in the other.
+
 **Prices** (`src/lib/pricing.ts`) are in US dollars. A price with a top end
 (a range such as `$180–$900`, or a monthly range) is shown only as where it
 starts: "Starting from $180". A fixed monthly fee (Care+, $35/month) and a quote

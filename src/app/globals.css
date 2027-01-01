@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The Rust copy of this site has its own styles. */
+@source not "../../rust";
 
 /* ------------------------------------------------------------------
    Design tokens: "Cool Grey". Solid colours only: light blue-grey and

@@ -1,0 +1,729 @@
+@import "./fonts.css";
+@import "tailwindcss" source(none);
+@source "../gen/src";
+@source "../web/src";
+@source "../core/src";
+
+/* ------------------------------------------------------------------
+   Design tokens: "Cool Grey". Solid colours only: light blue-grey and
+   graphite, with one vivid ember (the logo's orange; blue-grey is its
+   opposite colour, so it stands out most). No white, no gradients, no
+   transparent tints, no coloured shadows.
+
+     ink     #15181C  light theme: text · dark theme: page background
+     night   #1C2025  dark theme: alternate sections
+     paper   #E1E5EA  light theme: page background · dark theme: text
+     mist    #D4D9E0  light theme: alternate sections and cards
+     stone   #4A525D  light theme: secondary text
+     ash     #B6BEC8  light theme: hairlines · dark theme: secondary text
+     slate   #323840  dark theme: hairlines
+     ember   #FF5024  the action colour: buttons, pixels, highlights
+     clay    #CC7240  second warm accent, for illustration only (never text)
+
+   Each theme uses seven of these. Tailwind's default colours are switched
+   off below (`--color-*: initial`), so they are the only colours the
+   utilities can produce.
+
+   Two themes, light and dark (see "Themes" below). Every section is a
+   "band" (base, alt or ember) that takes its colours from the theme, so
+   the hero and every other section always match. Measured contrast (WCAG):
+     light: ink on paper 14.1 · ink on mist 12.6 · stone on paper 6.3 · stone on mist 5.6
+     dark:  paper on ink 14.1 · paper on night 12.9 · ash on ink 9.5 · ash on night 8.7
+            ember on ink 5.5 · ember on night 5.0
+     both:  ink on ember 5.5
+   Rules that follow from it: ember is text only in the dark theme (on paper
+   it is 2.6), otherwise a fill with ink text on it. Never paper text on
+   ember (2.6), stone and slate never carry text on a dark surface, clay
+   never carries text.
+   ------------------------------------------------------------------ */
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme {
+  --color-*: initial;
+
+  --color-ink: #15181c;
+  --color-night: #1c2025;
+  --color-paper: #e1e5ea;
+  --color-mist: #d4d9e0;
+  --color-stone: #4a525d;
+  --color-ash: #b6bec8;
+  --color-slate: #323840;
+  --color-ember: #ff5024;
+  --color-clay: #cc7240;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Band colours as utilities: text-fg, bg-surface, bg-raised, border-line,
+   text-muted, text-accent. They follow the band and the theme, so components
+   never name a palette colour for text, surfaces or hairlines. */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-surface: var(--bg);
+  --color-raised: var(--raised);
+  --color-line: var(--rule);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
+/* ------------------------------------------------------------------
+   Themes. Light is the default; the script in layout.tsx sets
+   data-theme="dark" on <html> before the first paint when the visitor
+   chose it, or when their system is set to dark and they haven't chosen.
+   ------------------------------------------------------------------ */
+
+:root {
+  --t-surface: var(--color-paper);
+  --t-alt: var(--color-mist);
+  --t-text: var(--color-ink);
+  --t-muted: var(--color-stone);
+  --t-line: var(--color-ash);
+  --t-accent: var(--color-ink);
+  --t-ring: var(--color-ink);
+  --t-invert-bg: var(--color-ink);
+  --t-invert-fg: var(--color-paper);
+}
+
+:root[data-theme="dark"] {
+  --t-surface: var(--color-ink);
+  --t-alt: var(--color-night);
+  --t-text: var(--color-paper);
+  --t-muted: var(--color-ash);
+  --t-line: var(--color-slate);
+  --t-accent: var(--color-ember);
+  --t-ring: var(--color-ember);
+  --t-invert-bg: var(--color-paper);
+  --t-invert-fg: var(--color-ink);
+}
+
+/* ------------------------------------------------------------------
+   Bands (section colours). "base" is the page background, "alt" the
+   alternate one, "ember" the call-to-action band. `raised` is the surface
+   for cards and boxes on that band.
+   ------------------------------------------------------------------ */
+
+:root,
+[data-band="base"],
+[data-band="alt"] {
+  --bg: var(--t-surface);
+  --raised: var(--t-alt);
+  --fg: var(--t-text);
+  --muted: var(--t-muted);
+  --rule: var(--t-line);
+  --accent: var(--t-accent);
+  --pixel: var(--color-ember);
+  --ring: var(--t-ring);
+  --btn-bg: var(--color-ember);
+  --btn-fg: var(--color-ink);
+  --btn-hover-bg: var(--t-invert-bg);
+  --btn-hover-fg: var(--t-invert-fg);
+}
+
+[data-band="alt"] {
+  --bg: var(--t-alt);
+  --raised: var(--t-surface);
+}
+
+[data-band="ember"] {
+  --bg: var(--color-ember);
+  --raised: var(--color-ember);
+  --fg: var(--color-ink);
+  --muted: var(--color-ink);
+  --rule: var(--color-ink);
+  --accent: var(--color-ink);
+  --pixel: var(--color-ink);
+  --ring: var(--color-ink);
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-paper);
+  --btn-hover-bg: var(--color-paper);
+  --btn-hover-fg: var(--color-ink);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--t-surface);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--t-surface);
+    color: var(--t-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-ink);
+  }
+
+  /* Every element already carries its band's ring colour, so buttons with
+     transition-colors don't fade the ring in from their text colour on focus. */
+  * {
+    outline-color: var(--ring, var(--color-ink));
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring, var(--color-ink));
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Layout + type helpers
+
+   Type: Instrument Sans for everything, JetBrains Mono for small labels. Sizes are
+   fluid (clamp of rem + vw, so browser zoom still scales them), on a scale
+   that is about 1.2 on phones and 1.33 on wide screens. Big headings are
+   tracked tighter (-0.02em to -0.04em), body text is never tracked, and
+   running text is held to about 65 characters a line.
+   Spacing: multiples of 8px (4px for fine adjustments).
+   ------------------------------------------------------------------ */
+
+/* One page column for the whole site. */
+@utility wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Consistent vertical rhythm between sections: 80px on phones, 144px wide. */
+@utility section-y {
+  padding-block: clamp(5rem, 3.4rem + 6.4vw, 9rem);
+}
+
+/* A section that paints its own colour theme (see [data-band] above). */
+@utility band {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* A page section (components/ui/section.tsx): the same colours, but the
+   section's colour is painted on a layer underneath it, so the 3D film
+   (components/film/film.tsx, z-index -1) can sit between the colour
+   and the content. Cards and boxes inside keep their own colour above it. */
+@utility band-section {
+  position: relative;
+  color: var(--fg);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-color: var(--bg);
+    pointer-events: none;
+  }
+}
+
+/* The 3D film's layer (components/film/film.tsx): one screen tall,
+   taking no room in the page (the negative margin cancels its height). */
+/* The same box as the film's layer, but scrolling with the page. */
+.film-stage {
+  height: 100vh;
+  height: 100lvh;
+}
+
+@utility film-layer {
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+}
+
+/* A chapter of the film: tall enough for the camera to move, with its words
+   held on screen. Wide screens put the words beside the object, phones below it. */
+.film-chapter {
+  min-height: 190vh;
+  min-height: 190svh;
+}
+
+.film-words {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: flex-end;
+  padding-block: 6rem 5.75rem;
+}
+
+.film-copy {
+  max-width: 27rem;
+}
+
+.film-title {
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.film-still {
+  position: absolute;
+  inset: 6rem 1.5rem 58% 1.5rem;
+}
+
+.film-still-tall {
+  height: 100%;
+}
+
+[data-film][data-live] .film-still {
+  visibility: hidden;
+}
+
+/* Where you are in the film: one pixel per chapter. */
+.film-marks {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-film][data-live] [data-started] .film-marks {
+  opacity: 1;
+}
+
+.film-mark {
+  transition:
+    width 0.35s var(--ease-out-soft),
+    background-color 0.2s ease;
+}
+
+.film-mark[data-on] {
+  width: 1.75rem;
+  background-color: var(--color-ember);
+}
+
+/* The film's first frame as a picture, shown at once and swapped for the live
+   scene when it is ready. Rendered from the scene itself; the numbers match its
+   opening shot. */
+.film-poster {
+  position: absolute;
+  top: 51.1%;
+  left: calc(79.6% - 32.7vh);
+  width: 65.3vh;
+  aspect-ratio: 784 / 490;
+  background: url("poster-light.webp") center / 100% 100% no-repeat;
+  animation: rise 0.9s var(--ease-out-soft) 0.25s both;
+}
+
+:root[data-theme="dark"] .film-poster {
+  background-image: url("poster-dark.webp");
+}
+
+@media (max-aspect-ratio: 95/100) {
+  .film-poster {
+    top: auto;
+    right: -3vw;
+    bottom: 4.5rem;
+    left: auto;
+    width: min(86vw, 48vh);
+  }
+}
+
+[data-film][data-live] .film-poster {
+  animation: film-out 0.35s ease 0.25s both;
+}
+
+.film-canvas {
+  animation: film-in 0.5s ease both;
+}
+
+@keyframes film-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes film-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 60rem) {
+  .film-words {
+    align-items: center;
+    padding-block: 6rem 4rem;
+  }
+
+  .film-still {
+    inset: 24% 4% auto 50%;
+  }
+
+  .film-still-tall {
+    height: 26rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-chapter {
+    min-height: 0;
+  }
+
+  .film-words {
+    position: relative;
+    min-height: 40rem;
+  }
+}
+
+@utility muted {
+  color: var(--muted);
+}
+
+@utility rule {
+  border-color: var(--rule);
+}
+
+@utility accent {
+  color: var(--accent);
+}
+
+/* Small mono label above headings, led by one square "pixel". */
+@utility eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--pixel);
+  }
+}
+
+/* The studio's name in the hero (hero.tsx). The canvas samples these exact
+   letters (font, size, spacing) and draws them as pixels; once it has
+   (data-live), the letters themselves are hidden. */
+@utility hero-name {
+  font-weight: 700;
+  font-size: clamp(3.5rem, 0.75rem + 17vw, 12.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+[data-particle-text][data-live] {
+  visibility: hidden;
+}
+
+@utility title-xl {
+  font-weight: 600;
+  font-size: clamp(2.5rem, 1.65rem + 3.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+@utility title-lg {
+  font-weight: 600;
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+@utility title-md {
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@utility lead {
+  font-size: clamp(1.0625rem, 0.99rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+@utility prose-copy {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 38rem;
+}
+
+/* ------------------------------------------------------------------
+   Entrance
+   Pure CSS so the first paint never waits on JavaScript, and content is
+   visible even if scripts fail. Reduced-motion users get the final state
+   immediately via the global rule above.
+   ------------------------------------------------------------------ */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise {
+  animation: rise 0.7s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* "Taking new projects": the ember pixel gently pulses. */
+@keyframes pulse-pixel {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.45);
+  }
+}
+
+.pulse-pixel {
+  animation: pulse-pixel 2.4s ease-in-out infinite;
+}
+
+/* "Scroll": a pixel drops through a short window, again and again. */
+@keyframes scroll-cue {
+  0% {
+    transform: translate3d(0, -0.5rem, 0);
+  }
+  70%,
+  100% {
+    transform: translate3d(0, 1.25rem, 0);
+  }
+}
+
+.scroll-cue > span {
+  animation: scroll-cue 1.8s var(--ease-out-soft) infinite;
+}
+
+@utility page-enter {
+  animation: rise 0.45s var(--ease-out-soft) both;
+}
+
+/* Scroll reveal (components/motion/reveal.tsx). Content is visible by default;
+   JavaScript only hides blocks that are still below the fold, then swings them
+   up out of the depth of the page. Layered so a component's own utilities still win. */
+@layer components {
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: perspective(75rem) translate3d(0, 3rem, -7rem) rotateX(14deg);
+    transform-origin: 50% 100%;
+  }
+
+  [data-reveal="shown"] {
+    transform-origin: 50% 100%;
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.9s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   How We Work track (components/home/process.tsx). Complete by default:
+   only once the script adds data-live does the line follow the scroll
+   (--p, 0 to 1) and each node fill as the line reaches it (data-on).
+   ------------------------------------------------------------------ */
+
+.how-fill {
+  transform-origin: top;
+}
+
+.how-node {
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+[data-live] .how-fill {
+  transform: scaleY(var(--p, 0));
+}
+
+[data-live] .how-node:not([data-on]) {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+@media (min-width: 80rem) {
+  .how-fill {
+    transform-origin: left;
+  }
+
+  [data-live] .how-fill {
+    transform: scaleX(var(--p, 0));
+  }
+}
+
+/* ------------------------------------------------------------------
+   Accordion panel (height animates via grid rows: no JS measuring)
+   ------------------------------------------------------------------ */
+
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s var(--ease-out-soft),
+    visibility 0s linear 0.35s;
+}
+
+.acc-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.35s var(--ease-out-soft),
+    visibility 0s linear 0s;
+}
+
+/* ------------------------------------------------------------------
+   Text roll (Experiments page only): label slides up, a copy rolls in
+   ------------------------------------------------------------------ */
+
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+.roll > span {
+  display: block;
+  transition: transform 0.45s var(--ease-out-soft);
+}
+
+.roll > span:last-child {
+  position: absolute;
+  inset: 0.1em 0 auto 0;
+  transform: translate3d(0, 130%, 0);
+}
+
+.roll-host:hover .roll > span:first-child,
+.roll-host:focus-visible .roll > span:first-child {
+  transform: translate3d(0, -130%, 0);
+}
+
+.roll-host:hover .roll > span:last-child,
+.roll-host:focus-visible .roll > span:last-child {
+  transform: none;
+}
+
+/* ------------------------------------------------------------------
+   Site assistant: the three "typing" dots
+   ------------------------------------------------------------------ */
+
+@keyframes typing-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.typing > span {
+  animation: typing-dot 1s ease-in-out infinite both;
+}
+
+.typing > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-parallax] {
+    transform: none !important;
+  }
+
+  .scroll-cue > span,
+  .pulse-pixel {
+    animation: none;
+  }
+}
+
+/* Things the script hides stay hidden, whatever layout class they carry. */
+[hidden] {
+  display: none !important;
+}
+
+/* The phone menu and the assistant panel arriving. */
+.menu-fade {
+  animation: film-in 0.2s ease both;
+}
+
+.panel-rise {
+  animation: panel-rise 0.22s var(--ease-out-soft) both;
+}
+
+@keyframes panel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
