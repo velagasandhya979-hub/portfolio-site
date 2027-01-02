@@ -74,8 +74,8 @@ cargo test
 ## Putting it online
 
 It runs at <https://pixel-studios-rust.vercel.app>, in its own Vercel project
-(`pixel-studios-rust`), separate from the live site. `vercel-build.sh` installs
-Rust on Vercel's machine and then runs `build.sh`. `vercel.json` holds the rest:
+(`pixel-studios-rust`), separate from the live site. `vercel-build.sh` gets
+Vercel's machine ready and then runs `build.sh`. `vercel.json` holds the rest:
 addresses without `.html`, security headers and caching.
 
 A push does not update it by itself. It has to be deployed again.
