@@ -73,7 +73,13 @@ cargo test
 
 ## Putting it online
 
-Not done yet. `vercel.json` holds the settings it needs (addresses without
-`.html`, security headers, caching). The pages name the live site as the
-original, so a second copy online doesn't compete with it on Google; set
-`SITE_URL` when building if this version ever becomes the main one.
+It runs at <https://pixel-studios-rust.vercel.app>, in its own Vercel project
+(`pixel-studios-rust`), separate from the live site. `vercel-build.sh` installs
+Rust on Vercel's machine and then runs `build.sh`. `vercel.json` holds the rest:
+addresses without `.html`, security headers and caching.
+
+A push does not update it by itself. It has to be deployed again.
+
+The pages name the live site as the original, so this copy doesn't compete with
+it on Google. Set `SITE_URL` when building if this version ever becomes the main
+one.
