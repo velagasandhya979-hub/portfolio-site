@@ -269,8 +269,9 @@ fn footer() -> Markup {
 
 fn assistant() -> Markup {
     html! {
+        // On short screens the chat covers the whole screen, top bar included.
         div id="site-assistant" tabindex="-1" role="dialog" aria-modal="false" aria-labelledby="assistant-title" data-band="base" hidden
-            class="band panel-rise fixed inset-x-3 bottom-[5.25rem] z-40 flex outline-none max-h-[clamp(17rem,100dvh-11rem,38rem)] flex-col overflow-hidden rounded-xl border border-fg sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem]" {
+            class="band panel-rise fixed inset-x-3 bottom-[5.25rem] z-40 flex outline-none max-h-[clamp(17rem,100dvh-11rem,38rem)] flex-col overflow-hidden rounded-xl border border-fg sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[24rem] short:inset-2 short:z-[60] short:max-h-none short:w-auto" {
             div data-band="alt" class="band flex items-start justify-between gap-4 px-5 py-4" {
                 div {
                     h2 id="assistant-title" class="text-base font-semibold" { "Quick answers" }
@@ -278,7 +279,7 @@ fn assistant() -> Markup {
                 }
                 button type="button" data-assistant-close aria-label="Close quick answers" class="-mr-1.5 -mt-0.5 grid size-9 shrink-0 place-items-center rounded-md transition-colors hover:bg-raised" { (close_icon("size-5")) }
             }
-            div role="log" aria-live="polite" aria-label="Conversation" data-log class="flex min-h-40 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-5" {
+            div role="log" aria-live="polite" aria-label="Conversation" data-log class="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-5" {
                 div class="max-w-[92%] self-start" {
                     p class="rounded-lg rounded-bl-sm whitespace-pre-line bg-raised px-3.5 py-2.5 text-[0.925rem] leading-relaxed text-fg [overflow-wrap:anywhere]" { (greeting().text) }
                 }
@@ -331,7 +332,8 @@ pub fn page(meta: &Meta, current: &str, site: &Site, main: Markup) -> String {
             body class="flex min-h-full flex-col" {
                 a id="skip-link" href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-surface" { "Skip to content" }
                 (nav(current))
-                div id="page-content" class="flex flex-1 flex-col" {
+                // Inert while the menu is open. Isolated, so nothing in it (the chat) covers the menu.
+                div id="page-content" class="flex flex-1 flex-col inert:isolate" {
                     div class="page-enter flex flex-1 flex-col" { (main) }
                     (footer())
                     (assistant())

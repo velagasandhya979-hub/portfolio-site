@@ -216,6 +216,9 @@
    Spacing: multiples of 8px (4px for fine adjustments).
    ------------------------------------------------------------------ */
 
+/* Screens with little height: mostly phones held sideways. */
+@custom-variant short (@media (max-height: 30rem));
+
 /* One page column for the whole site. */
 @utility wrap {
   width: 100%;
