@@ -11,4 +11,6 @@ rustup toolchain install stable --profile minimal
 rustup default stable
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.104 --locked
+# The current site stays the original, so Google doesn't see two competing copies.
+export SITE_URL="${SITE_URL:-https://pixel-studios-site.vercel.app}"
 bash build.sh
